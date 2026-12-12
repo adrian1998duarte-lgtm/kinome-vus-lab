@@ -1,0 +1,398 @@
+{
+  "academic": {
+    "fisher_conditioned_controls": [
+      {
+        "label": "WITHIN pLDDT>=70 ONLY: Direct Phosphosite Hit",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 58,
+        "path_pct": 1.45,
+        "ben_hit": 21,
+        "ben_pct": 0.45,
+        "or": 3.276,
+        "ci_95": [
+          1.965,
+          5.301
+        ],
+        "p_value": 1.0551e-06,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=70 ONLY: Direct OR Canonical Motif",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 85,
+        "path_pct": 2.13,
+        "ben_hit": 36,
+        "ben_pct": 0.77,
+        "or": 2.811,
+        "ci_95": [
+          1.889,
+          4.119
+        ],
+        "p_value": 9.459e-08,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=70 ONLY: 3D Long-Range Contact (<8A, |lin|>7)",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 212,
+        "path_pct": 5.3,
+        "ben_hit": 62,
+        "ben_pct": 1.32,
+        "or": 4.184,
+        "ci_95": [
+          3.128,
+          5.534
+        ],
+        "p_value": 8.5949e-27,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=70 ONLY: Combined Direct + Motif + 3D <8A",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 297,
+        "path_pct": 7.43,
+        "ben_hit": 98,
+        "ben_pct": 2.09,
+        "or": 3.764,
+        "ci_95": [
+          2.975,
+          4.73
+        ],
+        "p_value": 1.5997e-33,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=90 CORE ONLY: Combined Direct + Motif + 3D <8A",
+        "n_path": 3021,
+        "n_ben": 2200,
+        "path_hit": 226,
+        "path_pct": 7.48,
+        "ben_hit": 49,
+        "ben_pct": 2.23,
+        "or": 3.55,
+        "ci_95": [
+          2.576,
+          4.814
+        ],
+        "p_value": 1.6213e-18,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=70 SER/THR RESIDUES ONLY: Phosphorylated S/T vs Non-Phospho S/T",
+        "n_path": 364,
+        "n_ben": 586,
+        "path_hit": 45,
+        "path_pct": 12.36,
+        "ben_hit": 21,
+        "ben_pct": 3.58,
+        "or": 3.795,
+        "ci_95": [
+          2.203,
+          6.37
+        ],
+        "p_value": 5.6189e-07,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=70 S/T/Y RESIDUES ONLY: Phosphorylated S/T/Y vs Non-Phospho S/T/Y",
+        "n_path": 521,
+        "n_ben": 672,
+        "path_hit": 58,
+        "path_pct": 11.13,
+        "ben_hit": 21,
+        "ben_pct": 3.12,
+        "or": 3.883,
+        "ci_95": [
+          2.3,
+          6.359
+        ],
+        "p_value": 5.4838e-08,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=70 ONLY: NOVEL AlphaFold Kinome Site/Motif",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 46,
+        "path_pct": 1.15,
+        "ben_hit": 25,
+        "ben_pct": 0.53,
+        "or": 2.174,
+        "ci_95": [
+          1.327,
+          3.499
+        ],
+        "p_value": 0.0017152,
+        "sig": true
+      },
+      {
+        "label": "ALPHAMISSENSE INDEPENDENCE (pLDDT>=70 & AM<0.564): Combined Direct+Motif+3D",
+        "n_path": 340,
+        "n_ben": 3831,
+        "path_hit": 22,
+        "path_pct": 6.47,
+        "ben_hit": 75,
+        "ben_pct": 1.96,
+        "or": 3.465,
+        "ci_95": [
+          2.165,
+          5.706
+        ],
+        "p_value": 6.6494e-06,
+        "sig": true
+      },
+      {
+        "label": "ALPHAMISSENSE INDEPENDENCE (pLDDT>=70 & AM<0.564): Direct OR Motif",
+        "n_path": 340,
+        "n_ben": 3831,
+        "path_hit": 9,
+        "path_pct": 2.65,
+        "ben_hit": 31,
+        "ben_pct": 0.81,
+        "or": 3.333,
+        "ci_95": [
+          1.659,
+          7.204
+        ],
+        "p_value": 0.0040353,
+        "sig": true
+      }
+    ],
+    "multivariable_logistic_controls": [
+      {
+        "label": "Multivariable Logistic (All variants, adj. pLDDT + Gene): Combined Direct+Motif+3D",
+        "n_obs": 13295,
+        "adj_or": 2.06,
+        "ci_95": [
+          1.633,
+          2.599
+        ],
+        "z_stat": 6.092,
+        "p_value": 1.1122e-09,
+        "sig": true,
+        "plddt_beta": 1.192,
+        "gene_lo_beta": 0.896
+      },
+      {
+        "label": "Multivariable Logistic (pLDDT>=70 ONLY, adj. pLDDT + Gene): Combined Direct+Motif+3D",
+        "n_obs": 8695,
+        "adj_or": 1.772,
+        "ci_95": [
+          1.324,
+          2.373
+        ],
+        "z_stat": 3.847,
+        "p_value": 0.00011958,
+        "sig": true,
+        "plddt_beta": 0.413,
+        "gene_lo_beta": 0.922
+      },
+      {
+        "label": "Multivariable Logistic (pLDDT>=70 ONLY, adj. pLDDT + Gene): 3D Long-Range <8A",
+        "n_obs": 8695,
+        "adj_or": 2.075,
+        "ci_95": [
+          1.451,
+          2.969
+        ],
+        "z_stat": 3.996,
+        "p_value": 6.4439e-05,
+        "sig": true,
+        "plddt_beta": 0.41,
+        "gene_lo_beta": 0.924
+      },
+      {
+        "label": "Multivariable Logistic (pLDDT>=70 ONLY, adj. pLDDT + Gene): Direct Phosphosite",
+        "n_obs": 8695,
+        "adj_or": 1.325,
+        "ci_95": [
+          0.718,
+          2.444
+        ],
+        "z_stat": 0.9,
+        "p_value": 0.36825,
+        "sig": false,
+        "plddt_beta": 0.413,
+        "gene_lo_beta": 0.93
+      }
+    ]
+  },
+  "commercial": {
+    "fisher_conditioned_controls": [
+      {
+        "label": "WITHIN pLDDT>=70 ONLY: Direct Phosphosite Hit",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 26,
+        "path_pct": 0.65,
+        "ben_hit": 6,
+        "ben_pct": 0.13,
+        "or": 5.115,
+        "ci_95": [
+          2.039,
+          11.361
+        ],
+        "p_value": 5.4498e-05,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=70 ONLY: Direct OR Canonical Motif",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 40,
+        "path_pct": 1.0,
+        "ben_hit": 11,
+        "ben_pct": 0.23,
+        "or": 4.303,
+        "ci_95": [
+          2.162,
+          8.033
+        ],
+        "p_value": 3.0799e-06,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=70 ONLY: 3D Long-Range Contact (<8A, |lin|>7)",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 81,
+        "path_pct": 2.03,
+        "ben_hit": 26,
+        "ben_pct": 0.55,
+        "or": 3.713,
+        "ci_95": [
+          2.36,
+          5.694
+        ],
+        "p_value": 4.5425e-10,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=70 ONLY: Combined Direct + Motif + 3D <8A",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 121,
+        "path_pct": 3.03,
+        "ben_hit": 37,
+        "ben_pct": 0.79,
+        "or": 3.929,
+        "ci_95": [
+          2.692,
+          5.627
+        ],
+        "p_value": 3.0695e-15,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=90 CORE ONLY: Combined Direct + Motif + 3D <8A",
+        "n_path": 3021,
+        "n_ben": 2200,
+        "path_hit": 75,
+        "path_pct": 2.48,
+        "ben_hit": 19,
+        "ben_pct": 0.86,
+        "or": 2.922,
+        "ci_95": [
+          1.737,
+          4.731
+        ],
+        "p_value": 7.3418e-06,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=70 SER/THR RESIDUES ONLY: Phosphorylated S/T vs Non-Phospho S/T",
+        "n_path": 364,
+        "n_ben": 586,
+        "path_hit": 13,
+        "path_pct": 3.57,
+        "ben_hit": 6,
+        "ben_pct": 1.02,
+        "or": 3.58,
+        "ci_95": [
+          1.333,
+          8.825
+        ],
+        "p_value": 0.0083282,
+        "sig": true
+      },
+      {
+        "label": "WITHIN pLDDT>=70 S/T/Y RESIDUES ONLY: Phosphorylated S/T/Y vs Non-Phospho S/T/Y",
+        "n_path": 521,
+        "n_ben": 672,
+        "path_hit": 26,
+        "path_pct": 4.99,
+        "ben_hit": 6,
+        "ben_pct": 0.89,
+        "or": 5.83,
+        "ci_95": [
+          2.307,
+          13.034
+        ],
+        "p_value": 1.4674e-05,
+        "sig": true
+      }
+    ],
+    "multivariable_logistic_controls": [
+      {
+        "label": "Multivariable Logistic (All variants, adj. pLDDT + Gene): Combined Direct+Motif+3D",
+        "n_obs": 13295,
+        "adj_or": 3.191,
+        "ci_95": [
+          2.303,
+          4.421
+        ],
+        "z_stat": 6.971,
+        "p_value": 3.137e-12,
+        "sig": true,
+        "plddt_beta": 1.202,
+        "gene_lo_beta": 0.904
+      },
+      {
+        "label": "Multivariable Logistic (pLDDT>=70 ONLY, adj. pLDDT + Gene): Combined Direct+Motif+3D",
+        "n_obs": 8695,
+        "adj_or": 2.926,
+        "ci_95": [
+          1.861,
+          4.601
+        ],
+        "z_stat": 4.652,
+        "p_value": 3.2952e-06,
+        "sig": true,
+        "plddt_beta": 0.419,
+        "gene_lo_beta": 0.926
+      },
+      {
+        "label": "Multivariable Logistic (pLDDT>=70 ONLY, adj. pLDDT + Gene): 3D Long-Range <8A",
+        "n_obs": 8695,
+        "adj_or": 3.562,
+        "ci_95": [
+          2.071,
+          6.125
+        ],
+        "z_stat": 4.593,
+        "p_value": 4.3768e-06,
+        "sig": true,
+        "plddt_beta": 0.417,
+        "gene_lo_beta": 0.929
+      },
+      {
+        "label": "Multivariable Logistic (pLDDT>=70 ONLY, adj. pLDDT + Gene): Direct Phosphosite",
+        "n_obs": 8695,
+        "adj_or": 2.157,
+        "ci_95": [
+          0.808,
+          5.761
+        ],
+        "z_stat": 1.534,
+        "p_value": 0.12492,
+        "sig": false,
+        "plddt_beta": 0.414,
+        "gene_lo_beta": 0.93
+      }
+    ]
+  }
+}

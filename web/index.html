@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinome-VUS Lab — Explorador Científico de Hallazgos en Oncología</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
+            <span>Kinome-VUS Lab · Datos Reales (11 Dic 2026)</span>
+            <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono">41.583 variantes ClinVar</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+            Puntos Ciegos de Fosforilación en 25 Genes de Cáncer
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            Cruce empírico de <strong>AlphaFold Kinome</strong> (EMBL-EBI), <strong>AlphaFold DB v6 pLDDT</strong>, <strong>UniProtKB</strong>, <strong>AlphaMissense</strong> y <strong>ClinVar</strong>.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex items-center gap-1 bg-[var(--background)] border border-[var(--border)] p-1 rounded-xl overflow-x-auto whitespace-nowrap no-scrollbar">
+          <button id="t-stats" onclick="setTab('stats')" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Validación Estadística</button>
+          <button id="t-vus" onclick="setTab('vus')" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Top VUS (25)</button>
+          <button id="t-controls" onclick="setTab('controls')" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Rescatadas (8)</button>
+          <button id="t-genes" onclick="setTab('genes')" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">25 Genes</button>
+        </div>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-[var(--border)]">
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Enriquecimiento pLDDT ≥ 70</div>
+          <div class="text-lg sm:text-xl font-bold tabular-nums text-[var(--primary)] mt-0.5">4,70×</div>
+          <div class="text-xs font-mono text-[var(--muted-foreground)]">p = 5,08 × 10⁻⁹</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Sitios NUEVOS Kinome</div>
+          <div class="text-lg sm:text-xl font-bold tabular-nums text-[var(--success)] mt-0.5">4,56×</div>
+          <div class="text-xs font-mono text-[var(--muted-foreground)]">p = 6,37 × 10⁻⁷</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Patogénicas rescatadas</div>
+          <div class="text-lg sm:text-xl font-bold tabular-nums mt-0.5">15,4 %</div>
+          <div class="text-xs text-[var(--muted-foreground)]">8/52 perdidas por AM</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">VUS prioritarias nuevas</div>
+          <div class="text-lg sm:text-xl font-bold tabular-nums mt-0.5">137</div>
+          <div class="text-xs text-[var(--muted-foreground)]">de 30.791 VUS totales</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: STATISTICAL VALIDATION -->
+    <section id="view-stats" class="space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Odds Ratio (Escala Log): Dominios Estructurados vs. Colas Desordenadas</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Valores a la derecha de 1,0× indican enriquecimiento en mutaciones patogénicas de cáncer; a la izquierda, depleción.
+            </p>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <canvas id="or-canvas" class="w-full min-w-[420px] h-[290px] block rounded-xl border border-[var(--border)] bg-[var(--background)]"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-base sm:text-lg font-bold">Hallazgo Clave: ¿Por qué esto cambia el enfoque?</h2>
+          <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">
+            <p>
+              <strong class="text-[var(--foreground)]">1. Señal invertida en colas desordenadas:</strong> Sin filtrado estructural, los fosfositios clásicos de UniProt están sesgados hacia regiones desordenadas (<code class="font-mono text-[var(--foreground)]">pLDDT &lt; 70</code>) tolerantes a mutaciones puntuales (<strong class="text-[var(--foreground)]">OR = 0,13</strong>).
+            </p>
+            <p>
+              <strong class="text-[var(--foreground)]">2. Salto de 35× en dominios estructurados:</strong> Cuando restringimos a fosfositios y motivos dentro de dominios plegados (<code class="font-mono text-[var(--foreground)]">pLDDT ≥ 70</code>), el Odds Ratio salta a <strong class="text-[var(--primary)]">4,70× (p = 5,08 × 10⁻⁹)</strong>.
+            </p>
+            <p>
+              <strong class="text-[var(--foreground)]">3. Viabilidad comercial + impacto académico:</strong> El núcleo limpio <code class="font-mono text-[var(--foreground)]">CC BY 4.0</code> logra <strong class="text-[var(--success)]">OR = 5,46× (p = 0,00155)</strong>, y el plugin académico de <em>AlphaFold Kinome</em> multiplica por <strong class="text-[var(--foreground)]">3,6×</strong> las mutaciones detectadas (47 vs. 13).
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs space-y-1">
+            <div class="font-semibold text-[var(--primary)]">Caso estrella emparejado en STK11 (Peutz-Jeghers)</div>
+            <p class="text-[var(--muted-foreground)]">
+              La mutación patogénica conocida <strong class="text-[var(--foreground)]">STK11 R304W</strong> rompe el ancla <code class="font-mono">-3</code> del nuevo sitio <code class="font-mono">S307</code> (pLDDT 98,6). Exactamente sobre <code class="font-mono">S307</code> hallamos dos VUS clínicas (<strong class="text-[var(--foreground)]">S307N</strong> y <strong class="text-[var(--foreground)]">S307R</strong>) que AlphaMissense había subestimado (0,095 y 0,348).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TOP VUS TABLE -->
+    <section id="view-vus" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Top 25 Variantes VUS Priorizadas (Score = 100 · Sitios Nuevos · pLDDT ≥ 70)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Todas abolen directamente sitios de fosforilación <em>very high</em> recién predichos por AlphaFold Kinome que no figuraban en UniProt.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="f-gene" onchange="renderVus()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold cursor-pointer"></select>
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              <input id="f-blind" type="checkbox" onchange="renderVus()" class="accent-[var(--primary)]" />
+              <span>Solo Blindspots AlphaMissense (&lt;0,564)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)] uppercase">
+                <th class="py-2 pr-3">Gen / Variante</th>
+                <th class="py-2 px-2">Sitio Nuevo</th>
+                <th class="py-2 px-2">Quinasa Top</th>
+                <th class="py-2 px-2">Conf. Kinome</th>
+                <th class="py-2 px-2">pLDDT</th>
+                <th class="py-2 px-2">AlphaMissense</th>
+                <th class="py-2 pl-2">Etiqueta</th>
+              </tr>
+            </thead>
+            <tbody id="vus-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RESCUED PATHOGENIC CONTROLS -->
+    <section id="view-controls" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">8 Mutaciones Patogénicas Reales Subestimadas por AlphaMissense</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Variantes ya confirmadas como <strong>Pathogenic</strong> en ClinVar que AlphaMissense puntuó por debajo de 0,564 (<em>Likely Benign</em> o <em>Ambiguous</em>), pero que nuestro motor de fosforilación y motivos rescató.
+          </p>
+        </div>
+        <div id="controls-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 25 GENES OVERVIEW -->
+    <section id="view-genes" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Mapa de los 25 Genes del Panel Piloto de Oncología</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Nota técnica: proteínas &gt;2.700 aa (BRCA2, APC, ATM, NF1) no tienen entrada única F1 en AlphaFold Kinome y usan automáticamente sitios curados de UniProt.
+          </p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[660px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)] uppercase">
+                <th class="py-2 pr-2">Gen</th>
+                <th class="py-2 px-2">Vía Oncológica</th>
+                <th class="py-2 px-2 text-right">ClinVar Missense</th>
+                <th class="py-2 px-2 text-right">VUS</th>
+                <th class="py-2 px-2 text-right">Kinome HC (Nuevos)</th>
+                <th class="py-2 pl-2 text-right">VUS Directas</th>
+              </tr>
+            </thead>
+            <tbody id="genes-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const OR_TESTS = [
+      { label: "Núcleo Comercial (pLDDT≥70, CC BY 4.0)", or: 5.462, lo: 1.732, hi: 14.669, p: "p = 1.55e-3", sig: true, kind: "commercial" },
+      { label: "Estructurado (pLDDT≥70) Sitio o Motivo", or: 4.701, lo: 2.661, hi: 8.003, p: "p = 5.08e-9", sig: true, kind: "academic" },
+      { label: "Estructurado — Sitio NUEVO Kinome", or: 4.558, lo: 2.373, hi: 8.349, p: "p = 6.37e-7", sig: true, kind: "academic" },
+      { label: "Estructurado — Abolición Directa", or: 4.081, lo: 2.053, hi: 7.738, p: "p = 2.56e-5", sig: true, kind: "academic" },
+      { label: "Todas regiones — Sitio NUEVO Kinome", or: 1.838, lo: 1.145, hi: 2.942, p: "p = 0.0123", sig: true, kind: "neutral" },
+      { label: "Desordenado (pLDDT<70) Sitio o Motivo", or: 0.133, lo: 0.061, hi: 0.348, p: "p = 2.83e-8", sig: true, kind: "depleted" }
+    ];
+
+    const TOP_VUS = [
+      { gene: "STK11", variant: "S216F", site: "S216", kin: "STK11", conf: 3.98, plddt: 94.50, am: 0.9988, amCls: "LPath" },
+      { gene: "STK11", variant: "S213G", site: "S213", kin: "STK11", conf: 3.57, plddt: 87.88, am: 0.4205, amCls: "Amb" },
+      { gene: "STK11", variant: "S213R", site: "S213", kin: "STK11", conf: 3.57, plddt: 87.88, am: 0.9982, amCls: "LPath" },
+      { gene: "BRAF",  variant: "T470A", site: "T470", kin: "BRAF",  conf: 3.45, plddt: 83.56, am: 0.8954, amCls: "LPath" },
+      { gene: "TP53",  variant: "T140A", site: "T140", kin: "STK11", conf: 3.44, plddt: 97.19, am: 0.5590, amCls: "Amb" },
+      { gene: "STK11", variant: "T212A", site: "T212", kin: "STK11", conf: 3.40, plddt: 88.44, am: 0.4667, amCls: "Amb" },
+      { gene: "STK11", variant: "T212N", site: "T212", kin: "STK11", conf: 3.40, plddt: 88.44, am: 0.6042, amCls: "LPath" },
+      { gene: "STK11", variant: "T212I", site: "T212", kin: "STK11", conf: 3.40, plddt: 88.44, am: 0.7960, amCls: "LPath" },
+      { gene: "STK11", variant: "T212P", site: "T212", kin: "STK11", conf: 3.40, plddt: 88.44, am: 0.8265, amCls: "LPath" },
+      { gene: "PTEN",  variant: "T232A", site: "T232", kin: "ROCK1", conf: 3.22, plddt: 96.56, am: 0.0684, amCls: "LBen" },
+      { gene: "PTEN",  variant: "T232I", site: "T232", kin: "ROCK1", conf: 3.22, plddt: 96.56, am: 0.1720, amCls: "LBen" },
+      { gene: "PTEN",  variant: "T232K", site: "T232", kin: "ROCK1", conf: 3.22, plddt: 96.56, am: 0.7231, amCls: "LPath" },
+      { gene: "TP53",  variant: "S215C", site: "S215", kin: "AURKB", conf: 3.12, plddt: 97.88, am: 0.4744, amCls: "Amb" },
+      { gene: "VHL",   variant: "S72F",  site: "S72",  kin: "ATM",   conf: 2.95, plddt: 97.38, am: 0.9648, amCls: "LPath" },
+      { gene: "CHEK2", variant: "S357C", site: "S357", kin: "CHEK2", conf: 2.93, plddt: 93.75, am: 0.1565, amCls: "LBen" },
+      { gene: "CHEK2", variant: "S357F", site: "S357", kin: "CHEK2", conf: 2.93, plddt: 93.75, am: 0.7484, amCls: "LPath" },
+      { gene: "CHEK2", variant: "S357P", site: "S357", kin: "CHEK2", conf: 2.93, plddt: 93.75, am: 0.9357, amCls: "LPath" },
+      { gene: "VHL",   variant: "S111I", site: "S111", kin: "CHEK2", conf: 2.92, plddt: 97.31, am: 0.9915, amCls: "LPath" },
+      { gene: "CHEK2", variant: "S435L", site: "S435", kin: "CHEK2", conf: 2.89, plddt: 89.25, am: 0.1645, amCls: "LBen" },
+      { gene: "BRAF",  variant: "S679C", site: "S679", kin: "BRAF",  conf: 2.85, plddt: 96.38, am: 0.2489, amCls: "LBen" },
+      { gene: "STK11", variant: "S307N", site: "S307", kin: "STK11", conf: 2.83, plddt: 98.19, am: 0.0950, amCls: "LBen" },
+      { gene: "STK11", variant: "S307R", site: "S307", kin: "STK11", conf: 2.83, plddt: 98.19, am: 0.3476, amCls: "Amb" },
+      { gene: "CHEK2", variant: "S140G", site: "S140", kin: "CHEK2", conf: 2.79, plddt: 97.19, am: 0.9540, amCls: "LPath" },
+      { gene: "CHEK2", variant: "S140N", site: "S140", kin: "CHEK2", conf: 2.79, plddt: 97.19, am: 0.9973, amCls: "LPath" },
+      { gene: "CHEK2", variant: "S140R", site: "S140", kin: "CHEK2", conf: 2.79, plddt: 97.19, am: 0.9974, amCls: "LPath" }
+    ];
+
+    const CONTROLS = [
+      { gene: "TP53", variant: "S106R", mech: "Abolición directa de sitio NUEVO", site: "S106 (high, 2.53)", kin: "CHEK1", plddt: 97.12, am: 0.1535, amCls: "Likely Benign" },
+      { gene: "RB1", variant: "Q444L", mech: "Rompe +1 Glutamina (motivo S/T-Q ATM/ATR)", site: "S443 (high nuevo, 2.66)", kin: "ATM", plddt: 93.75, am: 0.2511, amCls: "Likely Benign" },
+      { gene: "RB1", variant: "Q444H", mech: "Rompe +1 Glutamina (motivo S/T-Q ATM/ATR)", site: "S443 (high nuevo, 2.66)", kin: "ATM", plddt: 93.75, am: 0.4826, amCls: "Ambiguous" },
+      { gene: "PTEN", variant: "D115G", mech: "Rompe +2 Ácido (motivo CK2)", site: "S113 (high nuevo, 2.49)", kin: "CSNK2A1", plddt: 98.06, am: 0.3837, amCls: "Ambiguous" },
+      { gene: "STK11", variant: "R304W", mech: "Rompe -3 Arginina (R-X-X-S autofosforilación)", site: "S307 (very high nuevo, 2.83)", kin: "STK11", plddt: 98.56, am: 0.4984, amCls: "Ambiguous" },
+      { gene: "TP53", variant: "S269I", mech: "Abolición directa de fosfositio", site: "S269 (very high, 3.16)", kin: "AURKB", plddt: 98.19, am: 0.4663, amCls: "Ambiguous" },
+      { gene: "CDKN2A", variant: "D153N", mech: "Rompe +1 Ácido (motivo CK2)", site: "S152 (curado)", kin: "CSNK2A1", plddt: 60.22, am: 0.1258, amCls: "Likely Benign" },
+      { gene: "CDKN2A", variant: "D153Y", mech: "Rompe +1 Ácido (motivo CK2)", site: "S152 (curado)", kin: "CSNK2A1", plddt: 60.22, am: 0.1422, amCls: "Likely Benign" }
+    ];
+
+    const GENES = [
+      { g: "TP53", p: "DNA Damage / Cell Cycle", tot: 1308, vus: 546, hc: 25, nov: 13, vd: 30 },
+      { g: "BRCA1", p: "DNA Repair (HR)", tot: 2679, vus: 956, hc: 23, nov: 15, vd: 22 },
+      { g: "BRCA2", p: "DNA Repair (HR)", tot: 3653, vus: 1514, hc: 0, nov: 0, vd: 6 },
+      { g: "PTEN", p: "PI3K / AKT / mTOR", tot: 1033, vus: 670, hc: 11, nov: 4, vd: 17 },
+      { g: "PIK3CA", p: "PI3K / AKT / mTOR", tot: 595, vus: 497, hc: 0, nov: 0, vd: 0 },
+      { g: "AKT1", p: "PI3K / AKT / mTOR", tot: 301, vus: 292, hc: 4, nov: 1, vd: 5 },
+      { g: "MTOR", p: "PI3K / AKT / mTOR", tot: 1080, vus: 714, hc: 5, nov: 3, vd: 1 },
+      { g: "EGFR", p: "RTK / MAPK", tot: 1359, vus: 1210, hc: 12, nov: 6, vd: 33 },
+      { g: "ERBB2", p: "RTK / MAPK", tot: 334, vus: 300, hc: 9, nov: 8, vd: 5 },
+      { g: "BRAF", p: "RAS / RAF / MAPK", tot: 550, vus: 401, hc: 26, nov: 18, vd: 13 },
+      { g: "KRAS", p: "RAS / RAF / MAPK", tot: 166, vus: 85, hc: 0, nov: 0, vd: 0 },
+      { g: "RB1", p: "Cell Cycle (CDK4/6)", tot: 1541, vus: 1312, hc: 27, nov: 13, vd: 48 },
+      { g: "APC", p: "Wnt / Beta-Catenin", tot: 4361, vus: 4032, hc: 0, nov: 0, vd: 47 },
+      { g: "CTNNB1", p: "Wnt / Beta-Catenin", tot: 129, vus: 113, hc: 17, nov: 11, vd: 1 },
+      { g: "ATM", p: "DNA Damage Checkpoint", tot: 3990, vus: 3540, hc: 0, nov: 0, vd: 3 },
+      { g: "CHEK2", p: "DNA Damage Checkpoint", tot: 1759, vus: 1614, hc: 19, nov: 14, vd: 61 },
+      { g: "CDKN2A", p: "Cell Cycle", tot: 507, vus: 392, hc: 1, nov: 1, vd: 11 },
+      { g: "VHL", p: "Hypoxia / Ubiquitination", tot: 420, vus: 271, hc: 9, nov: 9, vd: 16 },
+      { g: "STK11", p: "Energy / AMPK Signaling", tot: 943, vus: 773, hc: 10, nov: 5, vd: 26 },
+      { g: "NF1", p: "RAS / MAPK Regulation", tot: 3083, vus: 2498, hc: 0, nov: 0, vd: 9 },
+      { g: "MLH1", p: "DNA Mismatch Repair", tot: 2100, vus: 1621, hc: 2, nov: 2, vd: 7 },
+      { g: "MSH2", p: "DNA Mismatch Repair", tot: 2977, vus: 1593, hc: 2, nov: 2, vd: 3 },
+      { g: "PALB2", p: "DNA Repair (HR)", tot: 2898, vus: 2378, hc: 5, nov: 4, vd: 23 },
+      { g: "SMAD4", p: "TGF-Beta Signaling", tot: 866, vus: 781, hc: 3, nov: 3, vd: 4 },
+      { g: "ALK", p: "RTK Signaling", tot: 2951, vus: 2688, hc: 9, nov: 9, vd: 24 }
+    ];
+
+    function setTab(id) {
+      ['stats', 'vus', 'controls', 'genes'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== id);
+        const b = document.getElementById('t-' + t);
+        b.className = t === id
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      });
+      if (id === 'stats') requestAnimationFrame(drawForest);
+    }
+
+    function drawForest() {
+      const c = document.getElementById('or-canvas');
+      if (!c || c.offsetParent === null) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = c.getBoundingClientRect();
+      c.width = Math.round(rect.width * dpr);
+      c.height = Math.round(rect.height * dpr);
+      const ctx = c.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const cs = getComputedStyle(document.documentElement);
+      const fg = cs.getPropertyValue('--foreground').trim() || '#e2e8f0';
+      const muted = cs.getPropertyValue('--muted-foreground').trim() || '#94a3b8';
+      const border = cs.getPropertyValue('--border').trim() || '#334155';
+      const primary = cs.getPropertyValue('--primary').trim() || '#38bdf8';
+      const success = cs.getPropertyValue('--success').trim() || '#10b981';
+      const errCol = cs.getPropertyValue('--error').trim() || '#ef4444';
+
+      const W = rect.width, H = rect.height;
+      const padL = 228, padR = 86, padT = 22, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      ctx.clearRect(0, 0, W, H);
+
+      const minLog = Math.log10(0.05);
+      const maxLog = Math.log10(18);
+      const mapX = v => padL + ((Math.log10(Math.max(0.05, Math.min(18, v))) - minLog) / (maxLog - minLog)) * plotW;
+
+      // Grid ticks
+      [0.1, 0.5, 1, 2, 5, 10].forEach(t => {
+        const x = mapX(t);
+        ctx.strokeStyle = t === 1 ? fg : border;
+        ctx.lineWidth = t === 1 ? 1.5 : 1;
+        ctx.setLineDash(t === 1 ? [4, 4] : [2, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x, padT);
+        ctx.lineTo(x, padT + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = t === 1 ? fg : muted;
+        ctx.font = '12px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(t + '×', x, padT + plotH + 18);
+      });
+
+      const rowH = plotH / OR_TESTS.length;
+      OR_TESTS.forEach((item, i) => {
+        const y = padT + rowH * i + rowH / 2;
+        const col = item.kind === 'commercial' ? success : (item.kind === 'depleted' ? errCol : primary);
+
+        // Label left
+        ctx.fillStyle = fg;
+        ctx.font = '12px system-ui, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(item.label, padL - 10, y);
+
+        // CI whisker
+        const xLo = mapX(item.lo), xHi = mapX(item.hi), xOr = mapX(item.or);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(xLo, y);
+        ctx.lineTo(xHi, y);
+        ctx.stroke();
+
+        // Point
+        ctx.beginPath();
+        ctx.arc(xOr, y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+
+        // Value right
+        ctx.fillStyle = fg;
+        ctx.font = '700 12px ui-monospace, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${item.or.toFixed(2)}×`, W - padR + 8, y - 6);
+        ctx.fillStyle = muted;
+        ctx.font = '12px ui-monospace, monospace';
+        ctx.fillText(item.p, W - padR + 8, y + 8);
+      });
+    }
+
+    function initVusFilters() {
+      const genes = ['Todos los genes', ...Array.from(new Set(TOP_VUS.map(v => v.gene))).sort()];
+      document.getElementById('f-gene').innerHTML = genes.map(g => `<option value="${g}">${g}</option>`).join('');
+    }
+
+    function renderVus() {
+      const gSel = document.getElementById('f-gene').value;
+      const onlyBlind = document.getElementById('f-blind').checked;
+      const rows = TOP_VUS.filter(v => (gSel === 'Todos los genes' || v.gene === gSel) && (!onlyBlind || v.am < 0.564));
+      document.getElementById('vus-tbody').innerHTML = rows.map(v => {
+        const isBlind = v.am < 0.564;
+        return `
+          <tr class="hover:bg-[var(--content)]">
+            <td class="py-2.5 pr-3 font-bold">${v.gene} <span class="font-mono text-[var(--primary)]">${v.variant}</span></td>
+            <td class="py-2.5 px-2 font-mono">${v.site}</td>
+            <td class="py-2.5 px-2 font-semibold">${v.kin}</td>
+            <td class="py-2.5 px-2 font-mono tabular-nums">${v.conf.toFixed(2)}</td>
+            <td class="py-2.5 px-2 font-mono tabular-nums">${v.plddt.toFixed(1)}</td>
+            <td class="py-2.5 px-2 font-mono tabular-nums">${v.am.toFixed(3)} (${v.amCls})</td>
+            <td class="py-2.5 pl-2">
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${
+                isBlind ? 'bg-[var(--warning)] text-[var(--background)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'
+              }">${isBlind ? 'Blindspot AM' : 'Concordante'}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderControls() {
+      document.getElementById('controls-grid').innerHTML = CONTROLS.map(c => `
+        <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold">${c.gene} <span class="font-mono text-[var(--primary)]">${c.variant}</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-mono">AM: ${c.am.toFixed(3)} (${c.amCls})</span>
+          </div>
+          <div class="text-xs font-semibold">${c.mech}</div>
+          <div class="text-xs text-[var(--muted-foreground)] font-mono">Sitio: ${c.site} · Quinasa: ${c.kin} · pLDDT: ${c.plddt}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderGenes() {
+      document.getElementById('genes-tbody').innerHTML = GENES.map(x => `
+        <tr class="hover:bg-[var(--content)]">
+          <td class="py-2 pr-2 font-bold">${x.g}</td>
+          <td class="py-2 px-2 text-[var(--muted-foreground)]">${x.p}</td>
+          <td class="py-2 px-2 text-right font-mono tabular-nums">${x.tot.toLocaleString('es-ES')}</td>
+          <td class="py-2 px-2 text-right font-mono tabular-nums">${x.vus.toLocaleString('es-ES')}</td>
+          <td class="py-2 px-2 text-right font-mono tabular-nums">${x.hc} <span class="text-[var(--primary)]">(${x.nov})</span></td>
+          <td class="py-2 pl-2 text-right font-mono font-bold tabular-nums">${x.vd}</td>
+        </tr>
+      `).join('');
+    }
+
+    window.addEventListener('themechange', drawForest);
+    window.addEventListener('resize', drawForest);
+
+    initVusFilters();
+    renderVus();
+    renderControls();
+    renderGenes();
+    setTab('stats');
+  </script>
+</body>
+</html>
