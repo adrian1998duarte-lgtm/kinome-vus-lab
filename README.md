@@ -2,8 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25112188.svg)](https://doi.org/10.5281/zenodo.25112188)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Live App](https://img.shields.io/badge/Live_3D_Platform-Render-10b981.svg)](https://kinome-vus-platform.onrender.com)
 
-An open-science computational platform and interactive 3D web server (`http://127.0.0.1:8780`) built to prioritize **clinically unresolved human cancer variants (ClinVar VUS)** by combining **3D AlphaFold v6 structural gating (`pLDDT ≥ 70`)**, **true 3D Euclidean proximity (`< 8 Å`) to Ser/Thr/Tyr (`pY`) phosphosites**, **canonical & *de novo* kinase motif analysis**, and live **gnomAD + CIViC v2 + Open Targets v4** clinical/drug enrichment.
+**Live Public 3D Platform:** https://kinome-vus-platform.onrender.com
+
+An open-science computational platform and interactive 3D web server built to prioritize **clinically unresolved human cancer variants (ClinVar VUS)** by combining **3D AlphaFold v6 structural gating (`pLDDT ≥ 70`)**, **true 3D Euclidean proximity (`< 8 Å`) to Ser/Thr/Tyr (`pY`) phosphosites**, **canonical & *de novo* kinase motif analysis**, and live **gnomAD + CIViC v2 + Open Targets v4** clinical/drug enrichment.
 
 ## Key Empirical Discovery (100 Oncology Genes · 102,688 Verified ClinVar Missense Variants)
 * Unfiltered linear overlap with phosphorylation sites yields **no enrichment** (`OR = 1.00`, *p* = 0.98 commercial; `OR = 0.97`, *p* = 0.93 novel AlphaFold Kinome) because disordered-tail phosphosites (`pLDDT < 70`) are strongly depleted for pathogenic mutations (`OR = 0.26`, *p* = 3.04 × 10⁻¹⁴).
