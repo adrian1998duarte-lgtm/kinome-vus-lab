@@ -1,5 +1,8 @@
 # Kinome-VUS Lab: 3D Structural Proteogenomics & Precision Oncology VUS Platform
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25112188.svg)](https://doi.org/10.5281/zenodo.25112188)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 An open-science computational platform and interactive 3D web server (`http://127.0.0.1:8780`) built to prioritize **clinically unresolved human cancer variants (ClinVar VUS)** by combining **3D AlphaFold v6 structural gating (`pLDDT ≥ 70`)**, **true 3D Euclidean proximity (`< 8 Å`) to Ser/Thr/Tyr (`pY`) phosphosites**, **canonical & *de novo* kinase motif analysis**, and live **gnomAD + CIViC v2 + Open Targets v4** clinical/drug enrichment.
 
 ## Key Empirical Discovery (100 Oncology Genes · 102,688 Verified ClinVar Missense Variants)
