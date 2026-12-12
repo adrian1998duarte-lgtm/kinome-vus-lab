@@ -1,36 +1,45 @@
-# Kinome-VUS Lab: 3D Structural Proteogenomics & Precision Oncology VUS Platform
+# Kinome-VUS Lab v1.1: 3D Structural Proteogenomics & Precision Oncology VUS Platform
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25112188.svg)](https://doi.org/10.5281/zenodo.25112188)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25112187.svg)](https://doi.org/10.5281/zenodo.25112187)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Live App](https://img.shields.io/badge/Live_3D_Platform-Render-10b981.svg)](https://kinome-vus-platform.onrender.com)
 
 **Live Public 3D Platform:** https://kinome-vus-platform.onrender.com
 
-An open-science computational platform and interactive 3D web server built to prioritize **clinically unresolved human cancer variants (ClinVar VUS)** by combining **3D AlphaFold v6 structural gating (`pLDDT ≥ 70`)**, **true 3D Euclidean proximity (`< 8 Å`) to Ser/Thr/Tyr (`pY`) phosphosites**, **canonical & *de novo* kinase motif analysis**, and live **gnomAD + CIViC v2 + Open Targets v4** clinical/drug enrichment.
+An open-science computational platform and interactive 3D web server built to prioritize **clinically unresolved human cancer variants (ClinVar VUS)** by integrating:
+- **3D Structural Gating (`pLDDT ≥ 70`)** + **true 3D Euclidean proximity (`< 8 Å`)** to Ser/Thr/Tyr (`pY`) phosphosites
+- **Durham 3D Surface Exposure (`Neighbor Vector NV` & `CN_10A`)** separating pure exposed signaling switches from buried structural cores
+- **Sequence-Verified Experimental Cryo-EM / X-Ray 3D Fallback (RCSB PDB / PDBe, `CC0`)** unlocking full-length 3D structures for giant `>2,700 aa` oncology proteins (`ATM`, `NF1`, `APC`, `BRCA2`)
+- **Wet-Lab Functional Validation (`MaveDB` DMS, `CC0`)** supporting research-only ACMG/AMP `PS3` / `BS3` evidence tags
+- **Real Patient Somatic Tumor Recurrence (`cBioPortal MSK-IMPACT`, 10,945 tumors)** + **Commercial-Safe (`MIT`) Quantitative `Δ-Motif` Predictor** across 8 Ser/Thr & Tyrosine kinase families
+- **Live Clinical & Therapeutic Enrichment** (`ClinVar`, `gnomAD AF`, `CIViC v2`, `Open Targets v4`) + parallel batch `.vcf` (`hg38`/`hg19`) / `.csv` analysis up to **500 variants** backed by a thread-safe SQLite WAL cache.
 
-## Key Empirical Discovery (100 Oncology Genes · 102,688 Verified ClinVar Missense Variants)
-* Unfiltered linear overlap with phosphorylation sites yields **no enrichment** (`OR = 1.00`, *p* = 0.98 commercial; `OR = 0.97`, *p* = 0.93 novel AlphaFold Kinome) because disordered-tail phosphosites (`pLDDT < 70`) are strongly depleted for pathogenic mutations (`OR = 0.26`, *p* = 3.04 × 10⁻¹⁴).
-* Applying **3D structural gating (`pLDDT ≥ 70`) + long-range 3D contacts (`< 8 Å`)** unlocks a massive pathogenic cancer signal:
-  * **Academic Mode (with AlphaFold Kinome, Dec 10, 2026):** **OR = 7.57×** (`p = 1.08 × 10⁻⁵⁴`) for 3D long-range contacts and **OR = 6.81×** (`p = 2.18 × 10⁻⁷¹`) combined.
-  * **Commercial-Safe Core (`CC BY 4.0` + Public Domain only):** **OR = 7.11×** (`p = 6.91 × 10⁻³¹`) combined and **OR = 9.27×** (`p = 1.28 × 10⁻⁸`) on direct structured phosphosites.
+## Key Empirical Discoveries (100 Oncology Genes · 102,688 Verified ClinVar Missense Variants)
 
-See full reproducible tables and methodology in [`PAPER_DRAFT_PREPRINT.md`](PAPER_DRAFT_PREPRINT.md).
+1. **3D Structural Gating Unlocks the Kinome Signal:** Unfiltered linear overlap yields **no enrichment** (`OR = 1.00`, *p* = 0.98 commercial; `OR = 0.97`, *p* = 0.93 novel AlphaFold Kinome) because disordered-tail phosphosites (`pLDDT < 70`) are strongly depleted (`OR = 0.26`, *p* = 3.04 × 10⁻¹⁴). Gating on structured domains (`pLDDT ≥ 70`) + 3D long-range contacts (`< 8 Å`) achieves **OR = 7.57×** (*p* = 1.08 × 10⁻⁵⁴, Academic) and **OR = 7.11×** (*p* = 6.91 × 10⁻³¹, Commercial-Safe).
+2. **Survives Strict Reviewer #2 Confounder & Exposed-Surface Controls (Experiment A):** Strictly within structured domains (`pLDDT ≥ 70`: `OR = 3.76`, *p* = 1.60 × 10⁻³³), strictly on **pure exposed protein surfaces** (`pLDDT ≥ 70`, `NV ≥ 0.45`, `CN_10A ≤ 14`: **OR = 10.93×**, *p* = 1.23 × 10⁻⁴ commercial; **OR = 4.55×**, *p* = 2.63 × 10⁻³ among AlphaMissense blindspots), and in multivariable logistic regression adjusting for `pLDDT + NV + CN_10A + Gene` (**Adj. OR = 1.64–2.97×**, *p* = 0.0017 to 2.97 × 10⁻⁵).
+3. **Wet-Lab Experimental Confirmation of AlphaMissense Blindspots (Experiment B):** Across **39,361 real MaveDB wet-lab measurements** (`PTEN`, `TP53`, `MSH2`, `CHEK2`), Kinome-VUS Lab rescues **31 wet-lab confirmed damaging ClinVar VUS** missed by AlphaMissense (`< 0.564`), including `CHEK2 S435L`, `PTEN Y336C`, `PTEN S113R`, `TP53 T140A`, and `MSH2 S168Y` (`CHEK2` VUS Mann-Whitney *p* = 1.42 × 10⁻³).
+
+Publication-grade vector SVG figures are included in [`figures/`](figures/) and viewable directly in Tab 4 of the web app. Full methodology in [`PAPER_DRAFT_PREPRINT.md`](PAPER_DRAFT_PREPRINT.md).
 
 ## Dual-License Clean Architecture
 | Mode | Data Sources | License | Commercial SaaS Use |
 | :--- | :--- | :--- | :---: |
-| **`commercial`** (`--mode commercial`) | UniProtKB (`pS`/`pT`/`pY`), AlphaFold DB v6 `.pdb`/`pLDDT`, ClinVar, gnomAD AF, CIViC v2, Open Targets v4, 3Dmol.js | `CC BY 4.0` / `CC0` / `MIT` / `BSD-3` | **Permitted** |
+| **`commercial`** (`--mode commercial`) | UniProtKB (`pS`/`pT`/`pY`), AlphaFold DB v6 `.pdb`/`pLDDT`, RCSB/PDBe Cryo-EM/X-Ray, `MIT` Δ-Motif, ClinVar, gnomAD AF, MaveDB DMS, cBioPortal MSK-IMPACT, CIViC v2, Open Targets v4, 3Dmol.js | `CC BY 4.0` / `CC0` / `MIT` / `BSD-3` | **Permitted** |
 | **`academic`** (`--mode academic`) | Adds AlphaFold Kinome (EMBL-EBI) & AlphaMissense | `CC BY-NC 4.0` | **Non-Commercial Research Only** |
 
 ## Quickstart
 ```powershell
-# 1. Run automated unit & license-compliance tests
+# 1. Run full v1.1 automated unit, compliance, 3D & FastAPI test suite
 .\.venv\Scripts\python.exe tests\test_compliance_and_engine.py
 
 # 2. Launch interactive 3D web platform (http://127.0.0.1:8780)
 .\iniciar_web.bat
 
-# 3. Reproduce 100-gene oncology benchmarks
+# 3. Regenerate publication SVG figures
+.\.venv\Scripts\python.exe scripts\generate_publication_figures.py
+
+# 4. Reproduce 100-gene oncology benchmarks
 .\.venv\Scripts\python.exe run_pipeline.py --mode academic --panel 100
 .\.venv\Scripts\python.exe run_pipeline.py --mode commercial --panel 100
 ```

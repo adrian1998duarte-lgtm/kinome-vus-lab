@@ -7,6 +7,7 @@ __pycache__/
 
 # Raw API / PDB cache (regenerated automatically by run_pipeline.py)
 data/raw/
+data/cache/
 
 # OS & editor files
 .DS_Store

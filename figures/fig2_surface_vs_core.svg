@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" style="font-family:system-ui,-apple-system,Segoe UI,sans-serif">
+<rect width="960" height="460" fill="#0b1120" rx="14"/>
+<text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Figure 2. Pure Exposed-Surface Signaling vs. Buried Core Folding (Durham Neighbor Vector)</text>
+<text x="28" y="54" fill="#94a3b8" font-size="12">Surface exposure (NV ≥ 0.45, CN_10Å ≤ 14) isolates pure kinase-interface switches from hydrophobic-core folding destabilization</text>
+<line x1="310.0" y1="74" x2="310.0" y2="412" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="310.0" y="430" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="ui-monospace,monospace">0x</text>
+<line x1="354.2" y1="74" x2="354.2" y2="412" stroke="#f8fafc" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="354.2" y="430" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="ui-monospace,monospace">1x</text>
+<line x1="398.3" y1="74" x2="398.3" y2="412" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="398.3" y="430" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="ui-monospace,monospace">2x</text>
+<line x1="486.7" y1="74" x2="486.7" y2="412" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="486.7" y="430" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="ui-monospace,monospace">4x</text>
+<line x1="575.0" y1="74" x2="575.0" y2="412" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="575.0" y="430" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="ui-monospace,monospace">6x</text>
+<line x1="663.3" y1="74" x2="663.3" y2="412" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="663.3" y="430" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="ui-monospace,monospace">8x</text>
+<line x1="751.7" y1="74" x2="751.7" y2="412" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="751.7" y="430" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="ui-monospace,monospace">10x</text>
+<line x1="840.0" y1="74" x2="840.0" y2="412" stroke="#1e293b" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="840.0" y="430" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="ui-monospace,monospace">12x</text>
+<text x="298" y="95.3" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="600">Commercial Exposed Surface</text>
+<text x="298" y="108.1" text-anchor="end" fill="#94a3b8" font-size="11">(Direct/Motif pS/pT/pY)</text>
+<rect x="310" y="82.7" width="482.6" height="29.9" rx="5" fill="#10b981" opacity="0.9"/>
+<text x="800.6" y="101.9" fill="#f8fafc" font-size="12" font-family="ui-monospace,monospace" font-weight="700">10.93x (p = 1.23e-4)</text>
+<text x="298" y="143.6" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="600">Exposed Surface AM Blindspots</text>
+<text x="298" y="156.4" text-anchor="end" fill="#94a3b8" font-size="11">(AM &lt; 0.564, Pure Signaling)</text>
+<rect x="310" y="131.0" width="200.7" height="29.9" rx="5" fill="#f59e0b" opacity="0.9"/>
+<text x="518.7" y="150.1" fill="#f8fafc" font-size="12" font-family="ui-monospace,monospace" font-weight="700">4.54x (p = 2.63e-3)</text>
+<text x="298" y="191.8" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="600">Buried Core (pLDDT ≥ 70, CN &gt; 14)</text>
+<text x="298" y="204.7" text-anchor="end" fill="#94a3b8" font-size="11">(Academic Direct+Motif+3D)</text>
+<rect x="310" y="179.3" width="178.4" height="29.9" rx="5" fill="#38bdf8" opacity="0.9"/>
+<text x="496.4" y="198.4" fill="#f8fafc" font-size="12" font-family="ui-monospace,monospace" font-weight="700">4.04x (p = 3.89e-25)</text>
+<text x="298" y="240.1" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="600">Exposed Surface (NV ≥ 0.45, CN ≤ 14)</text>
+<text x="298" y="253.0" text-anchor="end" fill="#94a3b8" font-size="11">(Academic Direct+Motif+3D)</text>
+<rect x="310" y="227.5" width="116.6" height="29.9" rx="5" fill="#0ea5e9" opacity="0.9"/>
+<text x="434.6" y="246.7" fill="#f8fafc" font-size="12" font-family="ui-monospace,monospace" font-weight="700">2.64x (p = 2.59e-3)</text>
+<text x="298" y="288.4" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="600">Logistic Adj. (pLDDT+NV+CN+Gene)</text>
+<text x="298" y="301.3" text-anchor="end" fill="#94a3b8" font-size="11">(Commercial Combined)</text>
+<rect x="310" y="275.8" width="118.7" height="29.9" rx="5" fill="#34d399" opacity="0.9"/>
+<text x="436.7" y="295.0" fill="#f8fafc" font-size="12" font-family="ui-monospace,monospace" font-weight="700">2.69x (p = 2.969e-05)</text>
+<text x="298" y="336.7" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="600">Logistic Adj. (pLDDT+NV+CN+Gene)</text>
+<text x="298" y="349.6" text-anchor="end" fill="#94a3b8" font-size="11">(Academic Combined)</text>
+<rect x="310" y="324.1" width="72.5" height="29.9" rx="5" fill="#818cf8" opacity="0.9"/>
+<text x="390.5" y="343.3" fill="#f8fafc" font-size="12" font-family="ui-monospace,monospace" font-weight="700">1.64x (p = 0.0016558)</text>
+<text x="298" y="385.0" text-anchor="end" fill="#f8fafc" font-size="12" font-weight="600">Disordered Region Control</text>
+<text x="298" y="397.9" text-anchor="end" fill="#94a3b8" font-size="11">(pLDDT &lt; 70 Depletion)</text>
+<rect x="310" y="372.4" width="11.4" height="29.9" rx="5" fill="#f43f5e" opacity="0.9"/>
+<text x="329.4" y="391.6" fill="#f8fafc" font-size="12" font-family="ui-monospace,monospace" font-weight="700">0.26x (p = 3.04e-14)</text>
+</svg>

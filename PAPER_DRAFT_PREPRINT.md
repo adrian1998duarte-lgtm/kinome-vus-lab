@@ -1,7 +1,7 @@
 # 3D Structural Gating Transforms Phosphosite–Mutation Noise into a 6.8×–7.6× Pathogenic Signal Across 102,688 Human Cancer Variants
 
-**Date:** December 11, 2026  
-**Software & Data Repository:** `kinome_vus_lab` (v1.0.0, MIT code license with strict dual commercial/academic data compliance)
+**Date:** December 12, 2026  
+**Software & Data Repository:** `kinome_vus_lab` (v1.1.0, MIT code license with strict dual commercial/academic data compliance; Zenodo Concept DOI `10.5281/zenodo.25112187`)
 
 ---
 
@@ -114,15 +114,17 @@ Cross-referencing prioritized ClinVar VUS against published wet-lab Deep Mutatio
 
 * **VUS Prioritization:** Out of **80,783 unresolved ClinVar VUS** across the 100 oncology genes, the pipeline prioritizes **1,953 direct/motif hits** in Academic Mode (**833** on novel unannotated AlphaFold Kinome sites, **10** direct phosphomimetic `S/T/Y -> D/E` substitutions) and **1,099 strong hits** in Commercial-Safe Mode, plus thousands of newly mapped 3D long-range (`< 8 Å`) pocket candidates available in the CSV/JSON bundles.
 * **Limitations & Ethics:**
-  1. Proteins longer than ~2,700 aa (`BRCA2`, `APC`, `ATM`, `NF1`, `ROS1`) lack single-fragment AFDB models and fall back automatically to linear UniProt annotations.
-  2. AlphaFold Kinome models Ser/Thr kinases only; Tyrosine (`pY`) signaling is recovered via UniProt curated sites and de novo motif checks.
+  1. Proteins longer than ~2,700 aa (`BRCA2`, `APC`, `ATM`, `NF1`, `ROS1`) lack full-length single-fragment AlphaFold DB v6 models; as of **v1.1.0**, the live 3D engine automatically falls back to **sequence-verified experimental Cryo-EM / X-Ray structures from RCSB PDB / PDBe (`CC0`)** (`ATM 7SIC`, `NF1 7PGU`, `BRCA2 8PBC`, `APC 5IZA`), with flexible unmodeled loops transparently flagged.
+  2. AlphaFold Kinome models Ser/Thr kinases only; Tyrosine (`pY`) signaling is recovered via UniProt curated sites, de novo motif checks, and our commercial-safe (`MIT`) quantitative `Δ-Motif` consensus predictor.
   3. All outputs represent **prioritized computational research hypotheses** and do not constitute clinical diagnostic or therapeutic recommendations without functional experimental validation and formal ACMG/AMP clinical review.
 
 ---
 
-## 4. Reproducibility Commands
+## 4. Publication Figures & Reproducibility Commands
+Vector SVG figures generated directly from `data/processed/*.json` are bundled in `figures/` (`fig1_confounder_forest_plot.svg` through `fig4_gene_landscape_top20.svg`).
 ```powershell
 .\.venv\Scripts\python.exe tests\test_compliance_and_engine.py
+.\.venv\Scripts\python.exe scripts\generate_publication_figures.py
 .\.venv\Scripts\python.exe run_pipeline.py --mode academic --panel 100
 .\.venv\Scripts\python.exe run_pipeline.py --mode commercial --panel 100
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8780

@@ -30,9 +30,9 @@ def is_vcf_content(text: str, filename: str = "") -> bool:
 def parse_vcf_to_protein_variants(
     vcf_text: str,
     assembly: str = "hg38",
-    max_snvs: int = 50,
+    max_snvs: int = 500,
 ) -> tuple[list[tuple[str, str, int, str]], list[str]]:
-    """Parse VCF SNVs and resolve them to (gene, ref_aa, pos_aa, alt_aa) via MyVariant.info."""
+    """Parse VCF SNVs (chunked for large files up to 500 SNVs) and resolve to (gene, ref_aa, pos_aa, alt_aa)."""
     hgvs_ids: list[str] = []
     warnings: list[str] = []
 
@@ -49,6 +49,8 @@ def parse_vcf_to_protein_variants(
         if not pos_s.isdigit():
             continue
         chrom_clean = chrom if chrom.lower().startswith("chr") else f"chr{chrom}"
+        if chrom_clean.lower() == "chrmt":
+            chrom_clean = "chrM"
         for alt in alts.split(","):
             alt = alt.strip()
             if len(ref) == 1 and len(alt) == 1 and ref in "ACGT" and alt in "ACGT" and ref != alt:
@@ -66,14 +68,23 @@ def parse_vcf_to_protein_variants(
         f"?assembly={assembly}"
         f"&fields=clinvar.gene.symbol,clinvar.hgvs.protein,snpeff.ann,dbnsfp.genename,dbnsfp.hgvsp"
     )
-    resp = requests.post(
-        url,
-        json={"ids": hgvs_ids},
-        headers={**HEADERS, "Content-Type": "application/json"},
-        timeout=30,
-    )
-    resp.raise_for_status()
-    hits = resp.json()
+    hits: list[Any] = []
+    chunk_size = 200
+    for i in range(0, len(hgvs_ids), chunk_size):
+        chunk = hgvs_ids[i : i + chunk_size]
+        try:
+            resp = requests.post(
+                url,
+                json={"ids": chunk},
+                headers={**HEADERS, "Content-Type": "application/json"},
+                timeout=30,
+            )
+            resp.raise_for_status()
+            batch_hits = resp.json()
+            if isinstance(batch_hits, list):
+                hits.extend(batch_hits)
+        except requests.RequestException as exc:
+            warnings.append(f"MyVariant batch chunk {i // chunk_size + 1} failed ({exc}); partial results returned.")
 
     parsed: list[tuple[str, str, int, str]] = []
     seen = set()

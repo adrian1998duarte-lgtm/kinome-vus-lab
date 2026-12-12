@@ -12,10 +12,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py run_pipeline.py LICENSE CITATION.cff README.md PAPER_DRAFT_PREPRINT.md ./
 COPY src ./src
 COPY web ./web
+COPY figures ./figures
+COPY scripts ./scripts
 COPY data/processed ./data/processed
 COPY tests ./tests
 
-RUN mkdir -p data/raw
+RUN mkdir -p data/raw data/cache
 
 EXPOSE 8780
 
