@@ -1,7 +1,7 @@
 # 3D Structural Gating Transforms Phosphosite–Mutation Noise into a 6.8×–7.6× Pathogenic Signal Across 102,688 Human Cancer Variants
 
 **Date:** December 12, 2026  
-**Software & Data Repository:** `kinome_vus_lab` (v1.1.0, MIT code license with strict dual commercial/academic data compliance; Zenodo Concept DOI `10.5281/zenodo.25112187`)
+**Software & Data Repository:** `kinome_vus_lab` (v1.2.0, MIT code license with strict dual commercial/academic data compliance; Zenodo Concept DOI `10.5281/zenodo.25112187`)
 
 ---
 
@@ -90,9 +90,9 @@ To separate pure surface kinase-interface disruption from hydrophobic-core foldi
 
 ---
 
-## 2.4 Experiment B: Wet-Lab Experimental Validation in MaveDB (39,361 Measurements)
+## 2.4 Experiment B: Wet-Lab Experimental Validation in MaveDB (42,233 Measurements Across 6 Genes)
 
-Cross-referencing prioritized ClinVar VUS against published wet-lab Deep Mutational Scanning assays in **MaveDB** (`PTEN` lipid phosphatase & VAMP-seq stability, `TP53` BAX transactivation, `MSH2` human HAP1 LOF, and `CHEK2` MMS complementation; `scripts/experiment_b_mavedb_validation.py`) yielded **31 wet-lab-confirmed damaging ClinVar VUS** that **AlphaMissense under-scored (`< 0.564`)** yet our 3D Kinome engine rescued. In `CHEK2`, structured VUS hitting phosphosites/3D pockets showed significantly stronger experimental loss of function than background structured VUS (`53.5 %` vs `43.4 %` damaging, **Mann-Whitney *p* = 1.42 × 10⁻³**).
+Cross-referencing prioritized ClinVar VUS against 7 published wet-lab Deep Mutational Scanning assays in **MaveDB** (`PTEN` lipid phosphatase & VAMP-seq stability, `TP53` BAX transactivation, `MSH2` human HAP1 LOF, `CHEK2` MMS complementation, plus CDS-verified `hgvs_nt` human SGE assays for **`VHL`** Buckley *Nat Genet* and **`BRCA1`** Findlay *Nature*; `scripts/experiment_b_mavedb_validation.py`) confirmed **123 experimentally damaging ClinVar VUS** hitting 3D phosphosites/pockets, including **31 wet-lab-confirmed AlphaMissense blindspots (`< 0.564`)** plus newly unlocked `VHL S111I` (`-3.608`), `VHL S72F` (`-0.387`), `VHL N90Y` (`-2.034`), and `BRCA1 I68K` (`-1.535`). In `CHEK2`, structured VUS hitting phosphosites/3D pockets showed significantly stronger experimental loss of function than background structured VUS (`53.5 %` vs `43.4 %` damaging, **Mann-Whitney *p* = 1.42 × 10⁻³**).
 
 | ClinVar VUS | Mechanism / Site (`Kinase`) | AlphaMissense | Wet-Lab MaveDB Score | Assay Calibration (`PathMed` vs `BenMed`) |
 | :--- | :--- | :---: | :---: | :---: |

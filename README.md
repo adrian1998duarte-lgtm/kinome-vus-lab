@@ -1,4 +1,4 @@
-# Kinome-VUS Lab v1.1: 3D Structural Proteogenomics & Precision Oncology VUS Platform
+# Kinome-VUS Lab v1.2: 3D Structural Proteogenomics & Precision Oncology VUS Platform
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25112187.svg)](https://doi.org/10.5281/zenodo.25112187)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -10,7 +10,8 @@ An open-science computational platform and interactive 3D web server built to pr
 - **3D Structural Gating (`pLDDT ≥ 70`)** + **true 3D Euclidean proximity (`< 8 Å`)** to Ser/Thr/Tyr (`pY`) phosphosites
 - **Durham 3D Surface Exposure (`Neighbor Vector NV` & `CN_10A`)** separating pure exposed signaling switches from buried structural cores
 - **Sequence-Verified Experimental Cryo-EM / X-Ray 3D Fallback (RCSB PDB / PDBe, `CC0`)** unlocking full-length 3D structures for giant `>2,700 aa` oncology proteins (`ATM`, `NF1`, `APC`, `BRCA2`)
-- **Wet-Lab Functional Validation (`MaveDB` DMS, `CC0`)** supporting research-only ACMG/AMP `PS3` / `BS3` evidence tags
+- **Wet-Lab Functional Validation (`MaveDB` DMS, `CC0`)** across **6 flagship oncology genes / 7 assays / 42,233 measurements** (`PTEN`, `TP53`, `MSH2`, `CHEK2`, plus CDS-verified `hgvs_nt` translation for **`BRCA1`** and **`VHL`**) supporting research-only ACMG/AMP `PS3` / `BS3` tags
+- **One-Click Dual-License PDF Reports** (`POST /api/report/pdf`) + **Submission-Ready Academic Preprint PDF** ([`manuscript/Kinome_VUS_Lab_Preprint_v1_2.pdf`](manuscript/Kinome_VUS_Lab_Preprint_v1_2.pdf)) & Community Launch Kit ([`outreach/LAUNCH_AND_COLLABORATION_KIT.md`](outreach/LAUNCH_AND_COLLABORATION_KIT.md))
 - **Real Patient Somatic Tumor Recurrence (`cBioPortal MSK-IMPACT`, 10,945 tumors)** + **Commercial-Safe (`MIT`) Quantitative `Δ-Motif` Predictor** across 8 Ser/Thr & Tyrosine kinase families
 - **Live Clinical & Therapeutic Enrichment** (`ClinVar`, `gnomAD AF`, `CIViC v2`, `Open Targets v4`) + parallel batch `.vcf` (`hg38`/`hg19`) / `.csv` analysis up to **500 variants** backed by a thread-safe SQLite WAL cache.
 
@@ -18,7 +19,7 @@ An open-science computational platform and interactive 3D web server built to pr
 
 1. **3D Structural Gating Unlocks the Kinome Signal:** Unfiltered linear overlap yields **no enrichment** (`OR = 1.00`, *p* = 0.98 commercial; `OR = 0.97`, *p* = 0.93 novel AlphaFold Kinome) because disordered-tail phosphosites (`pLDDT < 70`) are strongly depleted (`OR = 0.26`, *p* = 3.04 × 10⁻¹⁴). Gating on structured domains (`pLDDT ≥ 70`) + 3D long-range contacts (`< 8 Å`) achieves **OR = 7.57×** (*p* = 1.08 × 10⁻⁵⁴, Academic) and **OR = 7.11×** (*p* = 6.91 × 10⁻³¹, Commercial-Safe).
 2. **Survives Strict Reviewer #2 Confounder & Exposed-Surface Controls (Experiment A):** Strictly within structured domains (`pLDDT ≥ 70`: `OR = 3.76`, *p* = 1.60 × 10⁻³³), strictly on **pure exposed protein surfaces** (`pLDDT ≥ 70`, `NV ≥ 0.45`, `CN_10A ≤ 14`: **OR = 10.93×**, *p* = 1.23 × 10⁻⁴ commercial; **OR = 4.55×**, *p* = 2.63 × 10⁻³ among AlphaMissense blindspots), and in multivariable logistic regression adjusting for `pLDDT + NV + CN_10A + Gene` (**Adj. OR = 1.64–2.97×**, *p* = 0.0017 to 2.97 × 10⁻⁵).
-3. **Wet-Lab Experimental Confirmation of AlphaMissense Blindspots (Experiment B):** Across **39,361 real MaveDB wet-lab measurements** (`PTEN`, `TP53`, `MSH2`, `CHEK2`), Kinome-VUS Lab rescues **31 wet-lab confirmed damaging ClinVar VUS** missed by AlphaMissense (`< 0.564`), including `CHEK2 S435L`, `PTEN Y336C`, `PTEN S113R`, `TP53 T140A`, and `MSH2 S168Y` (`CHEK2` VUS Mann-Whitney *p* = 1.42 × 10⁻³).
+3. **Wet-Lab Experimental Confirmation Across 6 Flagship Genes (Experiment B):** Across **42,233 real MaveDB wet-lab measurements** (`PTEN` × 2, `TP53`, `MSH2`, `CHEK2`, **`VHL`**, **`BRCA1`**), Kinome-VUS Lab confirms **123 damaging ClinVar VUS** hitting 3D phosphosites/pockets — including **31 wet-lab confirmed AlphaMissense blindspots (`< 0.564`)** such as `CHEK2 S435L`, `PTEN Y336C`, `PTEN S113R`, `TP53 T140A`, and `MSH2 S168Y`, plus newly unlocked `VHL S111I`/`S72F`/`N90Y` and `BRCA1 I68K` (`CHEK2` VUS Mann-Whitney *p* = 1.42 × 10⁻³).
 
 Publication-grade vector SVG figures are included in [`figures/`](figures/) and viewable directly in Tab 4 of the web app. Full methodology in [`PAPER_DRAFT_PREPRINT.md`](PAPER_DRAFT_PREPRINT.md).
 

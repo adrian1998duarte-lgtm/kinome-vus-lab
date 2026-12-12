@@ -376,7 +376,7 @@ def analyze_user_variants(
     results.sort(key=lambda x: x["priority_score"], reverse=True)
     return {
         "mode": mode,
-        "version": "1.1.0",
+        "version": "1.2.0",
         "license_notice": (
             "ACADEMIC RESEARCH MODE — Includes AlphaFold Kinome & AlphaMissense (CC BY-NC 4.0, Non-Commercial Only)."
             if mode == "academic"

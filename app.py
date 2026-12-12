@@ -17,7 +17,7 @@ from typing import Literal
 
 import requests
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parent
@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 from src.core.analyzer import build_unified_phosphosites
 from src.core.clients_commercial import fetch_uniprot_protein
 from src.core.live_variant_engine import analyze_user_variants, parse_variant_text_lines
+from src.core.pdf_report import build_variant_report_pdf
 from src.core.spatial_and_clinical import fetch_best_3d_structure
 from src.core.vcf_parser import is_vcf_content, parse_vcf_to_protein_variants
 
@@ -36,14 +37,20 @@ FIG_DIR = ROOT / "figures"
 
 app = FastAPI(
     title="Kinome-VUS Lab Web Platform",
-    description="3D Structural Proteogenomics & Precision Oncology VUS Platform v1.1 (Dual Commercial CC BY 4.0 / Academic CC BY-NC 4.0)",
-    version="1.1.0",
+    description="3D Structural Proteogenomics & Precision Oncology VUS Platform v1.2 (Dual Commercial CC BY 4.0 / Academic CC BY-NC 4.0)",
+    version="1.2.0",
 )
 
 
 class AnalyzeRequest(BaseModel):
     variants_text: str
     mode: Literal["commercial", "academic"] = "academic"
+
+
+class PdfReportRequest(BaseModel):
+    mode: Literal["commercial", "academic"] = "academic"
+    sample_label: str = "Kinome-VUS Live Batch"
+    results: list[dict]
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -58,8 +65,10 @@ def serve_home() -> HTMLResponse:
 def health() -> dict:
     return {
         "status": "ok",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "service": "Kinome-VUS Web Platform",
+        "mavedb_genes": ["PTEN", "TP53", "MSH2", "CHEK2", "BRCA1", "VHL"],
+        "pdf_report_enabled": True,
         "academic_report_ready": (PROC_DIR / "academic_report.json").exists(),
         "commercial_report_ready": (PROC_DIR / "commercial_report.json").exists(),
         "experiments_ready": (
@@ -216,6 +225,24 @@ def serve_figure(filename: str) -> FileResponse:
     if not fpath.exists():
         raise HTTPException(status_code=404, detail="Figure not found.")
     return FileResponse(str(fpath), media_type="image/svg+xml")
+
+
+@app.post("/api/report/pdf")
+def api_report_pdf(req: PdfReportRequest) -> Response:
+    if not req.results:
+        raise HTTPException(status_code=400, detail="No analyzed variants provided for PDF report.")
+    if len(req.results) > 500:
+        raise HTTPException(status_code=400, detail="PDF report supports up to 500 variants per batch.")
+    pdf_bytes = build_variant_report_pdf(
+        {"mode": req.mode, "results": req.results},
+        sample_label=req.sample_label,
+    )
+    fname = f"kinome_vus_report_{req.mode}.pdf"
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
 
 
 @app.get("/api/export/{mode}")

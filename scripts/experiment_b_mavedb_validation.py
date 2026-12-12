@@ -37,25 +37,68 @@ from src.core.gene_panel import ONCOLOGY_PANEL
 from src.core.spatial_and_clinical import AA3_TO_AA1, fetch_alphafold_pdb, parse_pdb_residue_coords
 from scripts.experiment_a_surface_vs_core import compute_surface_exposure
 
-HEADERS = {"User-Agent": "KinomeVUSLab-MaveDBValidation/1.0"}
+HEADERS = {"User-Agent": "KinomeVUSLab-MaveDBValidation/1.2"}
 HGVS_P3 = re.compile(r"p\.([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})$")
 HGVS_P1 = re.compile(r"^(?:p\.)?([A-Z])(\d+)([A-Z])$")
+HGVS_C_SNV = re.compile(r"(?:^|:)c\.(\d+)([ACGT])>([ACGT])$")
 
-# Exact curated MaveDB assays + direction of damaging score (lower_is_damaging or higher_is_damaging)
+CODON_TABLE = {
+    "TTT": "F", "TTC": "F", "TTA": "L", "TTG": "L", "TCT": "S", "TCC": "S", "TCA": "S", "TCG": "S",
+    "TAT": "Y", "TAC": "Y", "TAA": "*", "TAG": "*", "TGT": "C", "TGC": "C", "TGA": "*", "TGG": "W",
+    "CTT": "L", "CTC": "L", "CTA": "L", "CTG": "L", "CCT": "P", "CCC": "P", "CCA": "P", "CCG": "P",
+    "CAT": "H", "CAC": "H", "CAA": "Q", "CAG": "Q", "CGT": "R", "CGC": "R", "CGA": "R", "CGG": "R",
+    "ATT": "I", "ATC": "I", "ATA": "I", "ATG": "M", "ACT": "T", "ACC": "T", "ACA": "T", "ACG": "T",
+    "AAT": "N", "AAC": "N", "AAA": "K", "AAG": "K", "AGT": "S", "AGC": "S", "AGA": "R", "AGG": "R",
+    "GTT": "V", "GTC": "V", "GTA": "V", "GTG": "V", "GCT": "A", "GCC": "A", "GCA": "A", "GCG": "A",
+    "GAT": "D", "GAC": "D", "GAA": "E", "GAG": "E", "GGT": "G", "GGC": "G", "GGA": "G", "GGG": "G",
+}
+
+# Exact curated MaveDB assays + canonical Ensembl transcript (for hgvs_nt -> protein translation where hgvs_pro is NA)
 # Note: Direction is verified empirically against ClinVar Pathogenic vs Benign medians inside each assay!
 ASSAYS = [
-    {"gene": "PTEN",  "uniprot": "P60484", "urn": "urn:mavedb:00000054-a-1", "assay_name": "PTEN Lipid Phosphatase Activity (Mighell)"},
-    {"gene": "PTEN",  "uniprot": "P60484", "urn": "urn:mavedb:00000102-0-1", "assay_name": "PTEN VAMP-seq Protein Stability (Matreyek)"},
-    {"gene": "TP53",  "uniprot": "P04637", "urn": "urn:mavedb:00001234-c-1", "assay_name": "TP53 BAX Promoter Transactivation"},
-    {"gene": "VHL",   "uniprot": "P40337", "urn": "urn:mavedb:00000675-a-1", "assay_name": "VHL Human Saturation Genome Editing (SGE)"},
-    {"gene": "MSH2",  "uniprot": "P43246", "urn": "urn:mavedb:00000050-a-1", "assay_name": "MSH2 Human HAP1 LOF (Jia et al.)"},
-    {"gene": "BRCA1", "uniprot": "P38398", "urn": "urn:mavedb:00000097-0-2", "assay_name": "BRCA1 Human HAP1 SGE (Findlay Nature)"},
-    {"gene": "CHEK2", "uniprot": "O96017", "urn": "urn:mavedb:00001205-a-1", "assay_name": "CHEK2 Functional Complementation in MMS"},
+    {"gene": "PTEN",  "uniprot": "P60484", "urn": "urn:mavedb:00000054-a-1", "assay_name": "PTEN Lipid Phosphatase Activity (Mighell)", "cds_enst": None},
+    {"gene": "PTEN",  "uniprot": "P60484", "urn": "urn:mavedb:00000102-0-1", "assay_name": "PTEN VAMP-seq Protein Stability (Matreyek)", "cds_enst": None},
+    {"gene": "TP53",  "uniprot": "P04637", "urn": "urn:mavedb:00001234-c-1", "assay_name": "TP53 BAX Promoter Transactivation", "cds_enst": None},
+    {"gene": "VHL",   "uniprot": "P40337", "urn": "urn:mavedb:00000675-a-1", "assay_name": "VHL Human Saturation Genome Editing (Buckley)", "cds_enst": "ENST00000256474"},
+    {"gene": "MSH2",  "uniprot": "P43246", "urn": "urn:mavedb:00000050-a-1", "assay_name": "MSH2 Human HAP1 LOF (Jia et al.)", "cds_enst": None},
+    {"gene": "BRCA1", "uniprot": "P38398", "urn": "urn:mavedb:00000097-0-2", "assay_name": "BRCA1 Human HAP1 SGE (Findlay Nature)", "cds_enst": "ENST00000357654"},
+    {"gene": "CHEK2", "uniprot": "O96017", "urn": "urn:mavedb:00001205-a-1", "assay_name": "CHEK2 Functional Complementation in MMS", "cds_enst": None},
 ]
 
 
-def fetch_mavedb_scores(urn: str, cache_dir: Path) -> dict[str, float]:
-    """Download and cache MaveDB score-set CSV and map single missense variants -> float score."""
+def _fetch_verified_cds(enst_id: str, canonical_prot: str, cache_dir: Path) -> str:
+    cds_path = cache_dir / f"ensembl_cds_{enst_id}.txt"
+    if cds_path.exists():
+        cds = cds_path.read_text(encoding="utf-8").strip().upper()
+    else:
+        r = requests.get(
+            f"https://rest.ensembl.org/sequence/id/{enst_id}?type=cds",
+            headers={"Accept": "text/plain", **HEADERS},
+            timeout=25,
+        )
+        r.raise_for_status()
+        cds = r.text.strip().upper()
+        cds_path.parent.mkdir(parents=True, exist_ok=True)
+        cds_path.write_text(cds, encoding="utf-8")
+    # Strict 100% translation check against canonical UniProt sequence
+    aa_list = []
+    for i in range(0, len(cds) - 2, 3):
+        aa = CODON_TABLE.get(cds[i : i + 3], "X")
+        if aa == "*":
+            break
+        aa_list.append(aa)
+    if "".join(aa_list) != canonical_prot:
+        raise ValueError(f"CDS {enst_id} translation does not match canonical UniProt protein!")
+    return cds
+
+
+def fetch_mavedb_scores(
+    urn: str,
+    cache_dir: Path,
+    cds_enst: str | None = None,
+    canonical_prot: str | None = None,
+) -> dict[str, float]:
+    """Download and cache MaveDB score-set CSV and map single missense variants (hgvs_pro or CDS-verified hgvs_nt) -> float score."""
     safe = urn.replace(":", "_")
     cache_path = cache_dir / f"mavedb_{safe}.csv"
     if cache_path.exists():
@@ -68,6 +111,8 @@ def fetch_mavedb_scores(urn: str, cache_dir: Path) -> dict[str, float]:
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cache_path.write_text(text, encoding="utf-8")
 
+    cds_seq = _fetch_verified_cds(cds_enst, canonical_prot, cache_dir) if (cds_enst and canonical_prot) else None
+
     scores: dict[str, list[float]] = {}
     reader = csv.DictReader(io.StringIO(text))
     for row in reader:
@@ -78,20 +123,39 @@ def fetch_mavedb_scores(urn: str, cache_dir: Path) -> dict[str, float]:
             sc = float(sc_raw)
         except ValueError:
             continue
-        hgvs = (row.get("hgvs_pro") or "").strip()
-        if not hgvs or ";" in hgvs or "=" in hgvs or "Ter" in hgvs or "*" in hgvs:
-            continue
-        m3 = HGVS_P3.match(hgvs)
-        m1 = HGVS_P1.match(hgvs)
+
         var_key = None
-        if m3:
-            r3, p, a3 = m3.groups()
-            if r3 in AA3_TO_AA1 and a3 in AA3_TO_AA1 and r3 != a3:
-                var_key = f"{AA3_TO_AA1[r3]}{p}{AA3_TO_AA1[a3]}"
-        elif m1:
-            r1, p, a1 = m1.groups()
-            if r1 != a1:
-                var_key = f"{r1}{p}{a1}"
+        hgvs = (row.get("hgvs_pro") or "").strip()
+        if hgvs and hgvs != "NA" and ";" not in hgvs and "=" not in hgvs and "Ter" not in hgvs and "*" not in hgvs:
+            m3 = HGVS_P3.match(hgvs)
+            m1 = HGVS_P1.match(hgvs)
+            if m3:
+                r3, p, a3 = m3.groups()
+                if r3 in AA3_TO_AA1 and a3 in AA3_TO_AA1 and r3 != a3:
+                    var_key = f"{AA3_TO_AA1[r3]}{p}{AA3_TO_AA1[a3]}"
+            elif m1:
+                r1, p, a1 = m1.groups()
+                if r1 != a1:
+                    var_key = f"{r1}{p}{a1}"
+
+        # Fallback: exact codon translation from hgvs_nt (unlocks BRCA1 & VHL SGE!)
+        if var_key is None and cds_seq is not None:
+            nt = (row.get("hgvs_nt") or "").strip()
+            mc = HGVS_C_SNV.search(nt)
+            if mc:
+                pos_nt, r_nt, a_nt = int(mc.group(1)), mc.group(2), mc.group(3)
+                if 1 <= pos_nt <= len(cds_seq) and cds_seq[pos_nt - 1] == r_nt:
+                    aa_idx = (pos_nt - 1) // 3
+                    c_start = aa_idx * 3
+                    wt_codon = cds_seq[c_start : c_start + 3]
+                    if len(wt_codon) == 3:
+                        mut_list = list(wt_codon)
+                        mut_list[(pos_nt - 1) % 3] = a_nt
+                        wt_aa = CODON_TABLE.get(wt_codon, "X")
+                        mt_aa = CODON_TABLE.get("".join(mut_list), "X")
+                        if wt_aa not in ("*", "X") and mt_aa not in ("*", "X") and wt_aa != mt_aa:
+                            var_key = f"{wt_aa}{aa_idx + 1}{mt_aa}"
+
         if var_key:
             scores.setdefault(var_key, []).append(sc)
 
@@ -110,7 +174,8 @@ def main():
         urn = assay["urn"]
         print(f"\n=== {gene} | {assay['assay_name']} ({urn}) ===")
         try:
-            mave = fetch_mavedb_scores(urn, raw_dir)
+            canon_seq = fetch_uniprot_protein(assay["uniprot"], raw_dir)["sequence"] if assay.get("cds_enst") else None
+            mave = fetch_mavedb_scores(urn, raw_dir, cds_enst=assay.get("cds_enst"), canonical_prot=canon_seq)
         except Exception as exc:
             print(f"  ERROR fetching {urn}: {exc}")
             continue

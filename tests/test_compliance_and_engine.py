@@ -219,6 +219,15 @@ def test_live_mavedb_and_cbioportal():
     m_none = lookup_mavedb_wetlab("STK11", "S307N", RAW_DIR, DB_PATH)
     assert m_none["has_wetlab_data"] is False
 
+    # v1.2: CDS-translated hgvs_nt MaveDB wet-lab assays for BRCA1 & VHL!
+    m_vhl = lookup_mavedb_wetlab("VHL", "S111I", RAW_DIR, DB_PATH)
+    assert m_vhl["has_wetlab_data"] is True
+    assert m_vhl["any_damaging"] is True
+
+    m_brca1 = lookup_mavedb_wetlab("BRCA1", "I68K", RAW_DIR, DB_PATH)
+    assert m_brca1["has_wetlab_data"] is True
+    assert m_brca1["any_damaging"] is True
+
     s_braf = lookup_somatic_tumor_recurrence("BRAF", "V600E", 600, DB_PATH)
     assert s_braf["exact_variant_tumors"] >= 100
     assert s_braf["is_somatic_hotspot"] is True
@@ -230,12 +239,13 @@ def test_live_mavedb_and_cbioportal():
 def test_fastapi_endpoints_and_commercial_isolation():
     # Health, Home, Overview, Audit, Experiments, SVG Figures
     r_home = CLIENT.get("/")
-    assert r_home.status_code == 200 and "Kinome-VUS Web Platform v1.1" in r_home.text
+    assert r_home.status_code == 200 and "Kinome-VUS Web Platform v1.2" in r_home.text
 
     r_health = CLIENT.get("/api/health")
     assert r_health.status_code == 200
     h = r_health.json()
-    assert h["version"] == "1.1.0" and h["experiments_ready"] is True
+    assert h["version"] == "1.2.0" and h["experiments_ready"] is True and h["pdf_report_enabled"] is True
+    assert "BRCA1" in h["mavedb_genes"] and "VHL" in h["mavedb_genes"]
 
     for mode in ("academic", "commercial"):
         r_ov = CLIENT.get(f"/api/overview?mode={mode}")
@@ -321,6 +331,23 @@ def test_fastapi_endpoints_and_commercial_isolation():
     )
     assert r_up_big.status_code == 413
 
+    # v1.2 PDF Variant Report endpoint (both Commercial & Academic + empty rejection)
+    r_pdf_com = CLIENT.post(
+        "/api/report/pdf",
+        json={"mode": "commercial", "sample_label": "Commercial Test", "results": d_com["results"]},
+    )
+    assert r_pdf_com.status_code == 200
+    assert r_pdf_com.headers["content-type"] == "application/pdf"
+    assert r_pdf_com.content.startswith(b"%PDF-") and len(r_pdf_com.content) > 2000
+
+    r_pdf_aca = CLIENT.post(
+        "/api/report/pdf",
+        json={"mode": "academic", "sample_label": "Academic Test", "results": r_aca.json()["results"]},
+    )
+    assert r_pdf_aca.status_code == 200 and r_pdf_aca.content.startswith(b"%PDF-")
+
+    assert CLIENT.post("/api/report/pdf", json={"mode": "commercial", "results": []}).status_code == 400
+
 
 if __name__ == "__main__":
     tests = [
@@ -339,4 +366,4 @@ if __name__ == "__main__":
         print(f"Running {fn.__name__}...", end=" ", flush=True)
         fn()
         print("PASS")
-    print(f"\nALL {len(tests)} COMPREHENSIVE v1.1 UNIT, COMPLIANCE, 3D & API TESTS PASSED!")
+    print(f"\nALL {len(tests)} COMPREHENSIVE v1.2 UNIT, COMPLIANCE, 3D, MAVEDB & PDF API TESTS PASSED!")

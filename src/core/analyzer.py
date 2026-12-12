@@ -96,11 +96,15 @@ def _classify_motif_disruption(
     """Check whether a variant at offset `delta` from a phosphosite disrupts a canonical kinase motif."""
     if delta == 0:
         if alt in ("D", "E"):
-            return "DIRECT_PHOSPHOMIMETIC", "S/T->D/E phosphomimetic lock"
+            return "DIRECT_PHOSPHOMIMETIC", f"{ref}->{alt} phosphomimetic lock"
         if alt in ("S", "T"):
-            return "DIRECT_PHOSPHO_SWAP", "S<->T phosphosite specificity swap"
+            return "DIRECT_PHOSPHO_SWAP", f"{ref}->{alt} phosphosite specificity swap"
         if alt != "Y":
-            return "DIRECT_PHOSPHO_ABOLITION", "Direct loss of phosphorylatable S/T hydroxyl"
+            return "DIRECT_PHOSPHO_ABOLITION", (
+                "Direct loss of phosphorylatable Tyrosine (pY) hydroxyl"
+                if ref == "Y"
+                else "Direct loss of phosphorylatable S/T hydroxyl"
+            )
         return "DIRECT_PHOSPHO_SWAP", "S/T->Y kinase-class switch"
 
     group = (site.get("top_kinase_group") or "").upper()

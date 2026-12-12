@@ -154,7 +154,7 @@ def build_fig3_mavedb(exp_b: dict) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" style="font-family:system-ui,-apple-system,Segoe UI,sans-serif">',
         f'<rect width="{W}" height="{H}" fill="#0b1120" rx="14"/>',
         f'<text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Figure 3. Wet-Lab Confirmed AlphaMissense-Blindspot ClinVar VUS Rescued in MaveDB (n = {len(rescues)})</text>',
-        f'<text x="28" y="54" fill="#94a3b8" font-size="12">All variants below were scored Likely Benign / Ambiguous (&lt;0.564) by AlphaMissense, yet confirmed damaging in real wet-lab assays</text>',
+        f'<text x="28" y="54" fill="#94a3b8" font-size="12">Scored Likely Benign / Ambiguous (&lt;0.564) by AlphaMissense, yet confirmed LOF across 42,233 MaveDB wet-lab assays (6 genes incl. BRCA1 &amp; VHL)</text>',
         # Shaded AM Benign & Ambiguous zones
         f'<rect x="{mx(0):.1f}" y="{padT}" width="{mx(0.34)-mx(0):.1f}" height="{plotH}" fill="#10b981" opacity="0.10"/>',
         f'<rect x="{mx(0.34):.1f}" y="{padT}" width="{mx(0.564)-mx(0.34):.1f}" height="{plotH}" fill="#f59e0b" opacity="0.10"/>',
