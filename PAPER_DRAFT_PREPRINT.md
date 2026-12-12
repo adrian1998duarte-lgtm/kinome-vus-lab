@@ -76,6 +76,40 @@ Because structured protein domains (`pLDDT ≥ 70`) naturally carry a higher bas
 
 ---
 
+## 2.3 Experiment A: Pure Exposed Surface Signaling vs. Buried Core Folding (`Durham Neighbor Vector`)
+
+To separate pure surface kinase-interface disruption from hydrophobic-core folding destabilization, we computed Durham's **Neighbor Vector (`NV`)** surface exposure and 10 Å Cβ packing density (`CN_10A`) across all 100 AlphaFold DB v6 3D structures (`scripts/experiment_a_surface_vs_core.py`):
+
+* **Exposed Structured Surface ONLY (`pLDDT ≥ 70`, `NV ≥ 0.45`, `CN_10A ≤ 14`):**
+  * Commercial-Safe Curated `pS/pT/pY` Direct OR Canonical Motif: **OR = 10.93** (95% CI `[2.89 – 33.80]`, **`p = 1.23 × 10⁻⁴`**).
+  * Academic Combined Direct + Motif + 3D `< 8 Å`: **OR = 2.64** (`p = 2.59 × 10⁻³`).
+  * **Pure Exposed-Surface AlphaMissense Blindspots (`AM < 0.564` ONLY):** **OR = 4.55** (95% CI `[2.02 – 11.10]`, **`p = 2.63 × 10⁻³`**).
+* **Multivariable Logistic Regression (simultaneously adjusting for `pLDDT` + Surface Exposure `NV` + Burial Density `CN_10A` + Gene baseline, `n = 8,695`):**
+  * Academic Combined: **Adj. OR = 1.64** (`p = 1.66 × 10⁻³`); 3D `< 8 Å`: **Adj. OR = 1.69** (`p = 6.33 × 10⁻³`).
+  * Commercial-Safe Combined: **Adj. OR = 2.69** (`p = 2.97 × 10⁻⁵`); 3D `< 8 Å`: **Adj. OR = 2.97** (`p = 1.29 × 10⁻⁴`).
+
+---
+
+## 2.4 Experiment B: Wet-Lab Experimental Validation in MaveDB (39,361 Measurements)
+
+Cross-referencing prioritized ClinVar VUS against published wet-lab Deep Mutational Scanning assays in **MaveDB** (`PTEN` lipid phosphatase & VAMP-seq stability, `TP53` BAX transactivation, `MSH2` human HAP1 LOF, and `CHEK2` MMS complementation; `scripts/experiment_b_mavedb_validation.py`) yielded **31 wet-lab-confirmed damaging ClinVar VUS** that **AlphaMissense under-scored (`< 0.564`)** yet our 3D Kinome engine rescued. In `CHEK2`, structured VUS hitting phosphosites/3D pockets showed significantly stronger experimental loss of function than background structured VUS (`53.5 %` vs `43.4 %` damaging, **Mann-Whitney *p* = 1.42 × 10⁻³**).
+
+| ClinVar VUS | Mechanism / Site (`Kinase`) | AlphaMissense | Wet-Lab MaveDB Score | Assay Calibration (`PathMed` vs `BenMed`) |
+| :--- | :--- | :---: | :---: | :---: |
+| **`CHEK2 S435L`** | Exposed-surface direct abolition (`S435`, novel `CHEK2`) | `0.165` (*LBen*) | **`-0.603`** | `+0.501` vs `+1.049` (Catastrophic LOF) |
+| **`PTEN Y336C`** | Direct **Tyrosine `pY`** abolition (`Y336`, missed by AF Kinome) | `0.144` (*LBen*) | **`-2.674`** | `-2.174` vs `-0.064` (Complete LOF) |
+| **`PTEN S113R`** | Direct abolition (`S113`, novel `CSNK2A1`) | `0.516` (*Amb*) | **`-2.636`** | `-2.174` vs `-0.064` (Complete LOF) |
+| **`PTEN D116A`** | Breaks `+3` CK2 motif of `S113` (novel `CSNK2A1`) | `0.105` (*LBen*) | **`-1.379`** | `-2.174` vs `-0.064` (Damaging) |
+| **`PTEN Y240C`** | 3D `< 8 Å` to novel `ROCK1` site `T232` | `0.070` (*LBen*) | **`-1.551`** | `-2.174` vs `-0.064` (Damaging) |
+| **`TP53 T140A`** | Direct abolition (`T140`, novel `STK11`) | `0.559` (*Amb*) | **`13.5`** | `11.65` vs `100.4` (87% Function Lost) |
+| **`TP53 S215C`** | Direct abolition (`S215`, novel `AURKB`) | `0.474` (*Amb*) | **`40.0`** | `11.65` vs `100.4` (60% Function Lost) |
+| **`TP53 D259N` / `S260F`** | 3D `< 8 Å` to `T155` (105 aa linear, novel `STK11`) | `0.339` / `0.198` (*LBen*) | **`15.0` / `17.6`** | `11.65` vs `100.4` (~85% LOF) |
+| **`MSH2 S168Y`** | 3D `< 8 Å` to `S129` (39 aa linear, novel `ATM`) | `0.316` (*LBen*) | **`+2.574`** | `+2.266` vs `-3.669` (HAP1 Human LOF) |
+
+*(Note on scientific transparency: `STK11` has 0 published assays in MaveDB, positioning `STK11 S307N/R` and `S216/S213/T212` as untouched first-in-class wet-lab candidates; `PTEN T232A/I` scored neutral in the yeast-based Mighell assay, which lacks endogenous human `ROCK1`, warranting human-cell validation.)*
+
+---
+
 ## 3. Clinical VUS Triage Yield & Limitations
 
 * **VUS Prioritization:** Out of **80,783 unresolved ClinVar VUS** across the 100 oncology genes, the pipeline prioritizes **1,953 direct/motif hits** in Academic Mode (**833** on novel unannotated AlphaFold Kinome sites, **10** direct phosphomimetic `S/T/Y -> D/E` substitutions) and **1,099 strong hits** in Commercial-Safe Mode, plus thousands of newly mapped 3D long-range (`< 8 Å`) pocket candidates available in the CSV/JSON bundles.
