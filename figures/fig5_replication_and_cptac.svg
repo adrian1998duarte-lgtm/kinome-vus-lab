@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" style="font-family:system-ui,-apple-system,Segoe UI,sans-serif">
+<rect width="960" height="500" fill="#0b1120" rx="14"/>
+<text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Figure 5. Independent 50-Gene Replication (19,589 Variants) &amp; NCI CPTAC Tumor MS/MS (960 Tumors)</text>
+<text x="28" y="54" fill="#94a3b8" font-size="12">Left: Out-of-sample odds ratios (0% gene overlap) &amp; Exp C de novo depletion · Right: Verified MS/MS phosphosites across 8 CPTAC cancers</text>
+<text x="28" y="76" fill="#38bdf8" font-size="12" font-weight="700">A. Out-of-Sample Replication (OR)</text>
+<line x1="274.2" y1="86" x2="274.2" y2="446" stroke="#f8fafc" stroke-width="1.3" stroke-dasharray="4 4"/>
+<text x="274.2" y="462" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="ui-monospace,monospace">OR=1.0</text>
+<text x="207" y="117.3" text-anchor="end" fill="#e2e8f0" font-size="10.5" font-weight="600">50-Gene Exposed Surface (Acad.)</text>
+<rect x="215" y="97.3" width="188.9" height="27.8" fill="#10b981" rx="4"/>
+<text x="409.9" y="117.3" fill="#f8fafc" stroke="#0b1120" stroke-width="4" paint-order="stroke" font-size="10" font-family="ui-monospace,monospace">3.19x (p=0.031)</text>
+<text x="207" y="168.7" text-anchor="end" fill="#e2e8f0" font-size="10.5" font-weight="600">50-Gene 3D Structured (Acad.)</text>
+<rect x="215" y="148.7" width="183.9" height="27.8" fill="#38bdf8" rx="4"/>
+<text x="404.9" y="168.7" fill="#f8fafc" stroke="#0b1120" stroke-width="4" paint-order="stroke" font-size="10" font-family="ui-monospace,monospace">3.11x (p=2.8e-5)</text>
+<text x="207" y="220.2" text-anchor="end" fill="#e2e8f0" font-size="10.5" font-weight="600">50-Gene 3D Structured (Comm.)</text>
+<rect x="215" y="200.2" width="156.3" height="27.8" fill="#14b8a6" rx="4"/>
+<text x="377.3" y="220.2" fill="#f8fafc" stroke="#0b1120" stroke-width="4" paint-order="stroke" font-size="10" font-family="ui-monospace,monospace">2.64x (p=0.0039)</text>
+<text x="207" y="271.6" text-anchor="end" fill="#e2e8f0" font-size="10.5" font-weight="600">50-Gene 3D Contacts &lt;8Å (Acad.)</text>
+<rect x="215" y="251.6" width="167.7" height="27.8" fill="#60a5fa" rx="4"/>
+<text x="388.7" y="271.6" fill="#f8fafc" stroke="#0b1120" stroke-width="4" paint-order="stroke" font-size="10" font-family="ui-monospace,monospace">2.83x (p=0.0017)</text>
+<text x="207" y="323.0" text-anchor="end" fill="#e2e8f0" font-size="10.5" font-weight="600">50-Gene Unfiltered ±7aa (Acad.)</text>
+<rect x="215" y="303.0" width="43.1" height="27.8" fill="#94a3b8" rx="4"/>
+<text x="264.1" y="323.0" fill="#f8fafc" stroke="#0b1120" stroke-width="4" paint-order="stroke" font-size="10" font-family="ui-monospace,monospace">0.73x (p=0.011)</text>
+<text x="207" y="374.5" text-anchor="end" fill="#e2e8f0" font-size="10.5" font-weight="600">50-Gene Disordered pLDDT&lt;70</text>
+<rect x="215" y="354.5" width="11.7" height="27.8" fill="#f43f5e" rx="4"/>
+<text x="232.7" y="374.5" fill="#f8fafc" stroke="#0b1120" stroke-width="4" paint-order="stroke" font-size="10" font-family="ui-monospace,monospace">0.20x (p=0.0036)</text>
+<text x="207" y="425.9" text-anchor="end" fill="#e2e8f0" font-size="10.5" font-weight="600">Exp C: De Novo Exposed Surface</text>
+<rect x="215" y="405.9" width="12.6" height="27.8" fill="#fb7185" rx="4"/>
+<text x="233.6" y="425.9" fill="#f8fafc" stroke="#0b1120" stroke-width="4" paint-order="stroke" font-size="10" font-family="ui-monospace,monospace">0.21x (p=3.7e-9)</text>
+<line x1="538" y1="74" x2="538" y2="466" stroke="#1e293b" stroke-width="1.5"/>
+<text x="556" y="76" fill="#fbbf24" font-size="12" font-weight="700">B. NCI CPTAC Tumor MS/MS Sites (1,338 Unique)</text>
+<text x="612" y="113.8" text-anchor="end" fill="#f8fafc" font-size="11" font-weight="700">UCEC</text>
+<rect x="620" y="95.0" width="209.8" height="26.1" fill="#f59e0b" rx="4"/>
+<text x="836.8" y="113.8" fill="#e2e8f0" font-size="10" font-family="ui-monospace,monospace">1068 sites (n=81)</text>
+<text x="612" y="158.8" text-anchor="end" fill="#f8fafc" font-size="11" font-weight="700">GBM</text>
+<rect x="620" y="140.0" width="152.7" height="26.1" fill="#fb923c" rx="4"/>
+<text x="779.7" y="158.8" fill="#e2e8f0" font-size="10" font-family="ui-monospace,monospace">777 sites (n=99)</text>
+<text x="612" y="203.8" text-anchor="end" fill="#f8fafc" font-size="11" font-weight="700">PAAD</text>
+<rect x="620" y="185.0" width="142.0" height="26.1" fill="#38bdf8" rx="4"/>
+<text x="769.0" y="203.8" fill="#e2e8f0" font-size="10" font-family="ui-monospace,monospace">723 sites (n=140)</text>
+<text x="612" y="248.8" text-anchor="end" fill="#f8fafc" font-size="11" font-weight="700">BRCA</text>
+<rect x="620" y="230.0" width="106.3" height="26.1" fill="#10b981" rx="4"/>
+<text x="733.3" y="248.8" fill="#e2e8f0" font-size="10" font-family="ui-monospace,monospace">541 sites (n=122)</text>
+<text x="612" y="293.8" text-anchor="end" fill="#f8fafc" font-size="11" font-weight="700">LUAD</text>
+<rect x="620" y="275.0" width="105.3" height="26.1" fill="#a78bfa" rx="4"/>
+<text x="732.3" y="293.8" fill="#e2e8f0" font-size="10" font-family="ui-monospace,monospace">536 sites (n=110)</text>
+<text x="612" y="338.8" text-anchor="end" fill="#f8fafc" font-size="11" font-weight="700">COAD</text>
+<rect x="620" y="320.0" width="81.9" height="26.1" fill="#2dd4bf" rx="4"/>
+<text x="708.9" y="338.8" fill="#e2e8f0" font-size="10" font-family="ui-monospace,monospace">417 sites (n=110)</text>
+<text x="612" y="383.8" text-anchor="end" fill="#f8fafc" font-size="11" font-weight="700">LUSC</text>
+<rect x="620" y="365.0" width="74.1" height="26.1" fill="#f472b6" rx="4"/>
+<text x="701.1" y="383.8" fill="#e2e8f0" font-size="10" font-family="ui-monospace,monospace">377 sites (n=80)</text>
+<text x="612" y="428.8" text-anchor="end" fill="#f8fafc" font-size="11" font-weight="700">BRAIN</text>
+<rect x="620" y="410.0" width="11.2" height="26.1" fill="#94a3b8" rx="4"/>
+<text x="638.2" y="428.8" fill="#e2e8f0" font-size="10" font-family="ui-monospace,monospace">57 sites (n=218)</text>
+<text x="556" y="464" fill="#94a3b8" font-size="10">Confirms novel sites (ERBB2 S819, RB1 T774, NF2 S315, MAP2K1 S377) in real patients</text>
+</svg>

@@ -37,8 +37,8 @@ FIG_DIR = ROOT / "figures"
 
 app = FastAPI(
     title="Kinome-VUS Lab Web Platform",
-    description="3D Structural Proteogenomics, Open Conjectures & Precision Oncology VUS Platform v1.3 (Dual Commercial CC BY 4.0 / Academic CC BY-NC 4.0)",
-    version="1.3.0",
+    description="3D Structural Proteogenomics, Open Conjectures, NCI CPTAC MS/MS & Precision Oncology VUS Platform v1.3.1 (Dual Commercial CC BY 4.0 / Academic CC BY-NC 4.0)",
+    version="1.3.1",
 )
 
 
@@ -65,12 +65,13 @@ def serve_home() -> HTMLResponse:
 def health() -> dict:
     return {
         "status": "ok",
-        "version": "1.3.0",
+        "version": "1.3.1",
         "service": "Kinome-VUS Web Platform",
         "mavedb_genes": ["PTEN", "TP53", "MSH2", "CHEK2", "BRCA1", "VHL"],
         "pdf_report_enabled": True,
         "conjectures_ready": (PROC_DIR / "open_conjectures.json").exists(),
         "external_replication_ready": (PROC_DIR / "experiment_d_external_replication_50.json").exists(),
+        "cptac_ms_ready": (PROC_DIR / "experiment_e_cptac_tumor_phosphoproteomics.json").exists(),
         "academic_report_ready": (PROC_DIR / "academic_report.json").exists(),
         "commercial_report_ready": (PROC_DIR / "commercial_report.json").exists(),
         "experiments_ready": (
@@ -107,6 +108,7 @@ def get_experiments() -> JSONResponse:
         ("experiment_b_mavedb", "experiment_b_mavedb_validation.json"),
         ("experiment_c_phosphomimetic", "experiment_c_phosphomimetic_and_denovo.json"),
         ("experiment_d_replication50", "experiment_d_external_replication_50.json"),
+        ("experiment_e_cptac", "experiment_e_cptac_tumor_phosphoproteomics.json"),
     ]:
         p = PROC_DIR / fname
         payload[key] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None

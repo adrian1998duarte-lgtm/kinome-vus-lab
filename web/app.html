@@ -322,6 +322,10 @@
             <div class="flex justify-between items-center text-xs"><span class="font-bold text-white">Figura 4 — Top 20 Genes Oncológicos por Variantes VUS en Fosfositios y Motivos</span><a href="/figures/fig4_gene_landscape_top20.svg" download class="text-sky-400 underline">Descargar SVG</a></div>
             <img src="/figures/fig4_gene_landscape_top20.svg" alt="Figure 4 Gene Landscape" class="w-full rounded-lg" />
           </div>
+          <div class="subcard rounded-xl p-4 space-y-2">
+            <div class="flex justify-between items-center text-xs"><span class="font-bold text-white">Figura 5 — Replicación Externa en 50 Genes Nuevos (Exp. D), Contraste De Novo (Exp. C) y Espectrometría Tumoral NCI CPTAC (Exp. E)</span><a href="/figures/fig5_replication_and_cptac.svg" download class="text-sky-400 underline">Descargar SVG</a></div>
+            <img src="/figures/fig5_replication_and_cptac.svg" alt="Figure 5 External Replication and CPTAC" class="w-full rounded-lg" />
+          </div>
         </div>
       </div>
     </section>
@@ -348,6 +352,7 @@
           <button onclick="setConjFilter('CONFIRMED_WETLAB_PS3')" id="cf-CONFIRMED_WETLAB_PS3" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Confirmadas MaveDB (PS3)</button>
           <button onclick="setConjFilter('EXTERNAL_50GENE_DISCOVERY')" id="cf-EXTERNAL_50GENE_DISCOVERY" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Cohorte Nueva (50 Genes)</button>
           <button onclick="setConjFilter('PHOSPHOMIMETIC_LOCK')" id="cf-PHOSPHOMIMETIC_LOCK" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Fosfomiméticas (S/T/Y→D/E)</button>
+          <button onclick="setConjFilter('CPTAC_TUMOR_MS_CONFIRMED')" id="cf-CPTAC_TUMOR_MS_CONFIRMED" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">CPTAC Tumores MS/MS</button>
         </div>
 
         <div id="conj-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -449,7 +454,7 @@
 
     function setConjFilter(f) {
       CONJ_FILTER = f;
-      ['ALL', 'OPEN_FOR_WETLAB', 'CONFIRMED_WETLAB_PS3', 'EXTERNAL_50GENE_DISCOVERY', 'PHOSPHOMIMETIC_LOCK'].forEach(id => {
+      ['ALL', 'OPEN_FOR_WETLAB', 'CONFIRMED_WETLAB_PS3', 'EXTERNAL_50GENE_DISCOVERY', 'PHOSPHOMIMETIC_LOCK', 'CPTAC_TUMOR_MS_CONFIRMED'].forEach(id => {
         const el = document.getElementById('cf-' + id);
         if (!el) return;
         el.className = id === f
@@ -539,6 +544,7 @@
                 <div><strong class="text-sky-300">Protocolo experimental sugerido:</strong> <span class="text-slate-300">${escHtml(c.suggested_wetlab_protocol)}</span></div>
                 <div><strong class="text-rose-300">Criterio de falsación (refutación):</strong> <span class="text-slate-400">${escHtml(c.falsification_criterion)}</span></div>
                 <div><strong class="text-emerald-300">Estado MaveDB:</strong> <span class="text-slate-300">${escHtml(ce.mavedb_summary)}</span></div>
+                <div><strong class="text-amber-300">MS/MS Tumores (NCI CPTAC / PRIDE):</strong> <span class="text-slate-300">${escHtml(ce.cptac_ms_summary || '—')}</span></div>
               </div>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs">

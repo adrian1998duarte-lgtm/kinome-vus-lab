@@ -100,6 +100,9 @@ def main() -> None:
     exp_b = json.loads((proc_dir / "experiment_b_mavedb_validation.json").read_text(encoding="utf-8"))
     exp_c = json.loads((proc_dir / "experiment_c_phosphomimetic_and_denovo.json").read_text(encoding="utf-8"))
     exp_d = json.loads((proc_dir / "experiment_d_external_replication_50.json").read_text(encoding="utf-8"))
+    exp_e_path = proc_dir / "experiment_e_cptac_tumor_phosphoproteomics.json"
+    exp_e = json.loads(exp_e_path.read_text(encoding="utf-8")) if exp_e_path.exists() else {}
+    ms_by_gv = {(x["gene"], x["variant"]): x for x in exp_e.get("conjecture_ms_checks", [])}
 
     conjectures: list[dict[str, Any]] = []
     seen_keys: set[tuple[str, str]] = set()
@@ -132,6 +135,7 @@ def main() -> None:
         somatic: dict[str, Any] | None = None,
         drugs: list[str] | None = None,
         disease_context: list[str] | None = None,
+        cptac_override: dict[str, Any] | None = None,
     ) -> None:
         nonlocal seq_num
         k = (gene.upper(), variant.upper())
@@ -148,6 +152,18 @@ def main() -> None:
             drugs = [d["name"] for d in dt.get("drugs", [])[:4]]
 
         proto, falsify = _protocol_for_gene(gene, impact_type, phosphosite, kinase, pathway)
+        ms_chk = cptac_override or ms_by_gv.get((gene.upper(), variant.upper())) or {}
+        cptac_cohorts = ms_chk.get("cptac_cohorts", [])
+        cptac_tumors = int(ms_chk.get("cptac_total_quantified_tumors") or 0)
+        ebi_ms = bool(ms_chk.get("ebi_pride_ms_detected"))
+        if cptac_cohorts:
+            cptac_txt = f"Directly quantified by LC-MS/MS in NCI CPTAC human tumors: {', '.join(cptac_cohorts)}" + (f" ({cptac_tumors} tumors)" if cptac_tumors else "")
+        elif ebi_ms:
+            cptac_txt = "Directly confirmed by human LC-MS/MS in EMBL-EBI PRIDE / PeptideAtlas"
+        elif ms_chk.get("cptac_nearby_10aa_sites"):
+            cptac_txt = f"Nearby CPTAC MS/MS phosphosites within ±10 aa: {ms_chk['cptac_nearby_10aa_sites']}"
+        else:
+            cptac_txt = "Not yet captured in bulk CPTAC LC-MS/MS (candidate for targeted phospho-enrichment)"
         conjectures.append({
             "id": f"KVC-{seq_num:03d}",
             "category": category,
@@ -183,6 +199,10 @@ def main() -> None:
                     else "No strong linear PSSM shift (3D pocket/allosteric effect)"
                 ),
                 "open_targets_drugs": drugs,
+                "cptac_cohorts": cptac_cohorts,
+                "cptac_quantified_tumors": cptac_tumors,
+                "ebi_pride_ms_detected": ebi_ms,
+                "cptac_ms_summary": cptac_txt,
             },
             # Strictly stripped by /api/conjectures?mode=commercial!
             "academic_only_evidence": {
@@ -336,18 +356,57 @@ def main() -> None:
         if d_added >= 8:
             break
 
+    # 6. Top NCI CPTAC Human-Tumor MS/MS-Confirmed AlphaMissense Blindspots (Experiment E — 1 flagship per gene!)
+    e_added = 0
+    e_seen_genes: set[str] = set()
+    for rec in exp_e.get("top_cptac_confirmed_vus", []):
+        if not rec.get("is_am_blindspot"):
+            continue
+        if rec["gene"] in e_seen_genes:
+            continue
+        e_seen_genes.add(rec["gene"])
+        pos = int("".join(c for c in rec["variant"] if c.isdigit()))
+        spos = rec["phosphosite_pos"]
+        info = _enrich_surface_and_delta(rec["gene"], rec["uniprot"], pos, rec["variant"][0], rec["variant"][-1], spos, raw_dir)
+        com_safe = not rec["is_novel_kinome"]
+        cohorts = rec.get("cptac_cohorts", [])
+        ntum = int(rec.get("cptac_total_quantified_tumors") or 0)
+        add_card(
+            category="CPTAC_TUMOR_MS_CONFIRMED", status="OPEN_FOR_WETLAB", commercial_safe=com_safe,
+            gene=rec["gene"], uniprot=rec["uniprot"], variant=rec["variant"],
+            pathway=f"NCI CPTAC Human Tumors ({'/'.join(cohorts)})",
+            title=f"CPTAC HUMAN TUMOR MS/MS: {rec['gene']} {rec['variant']} disrupts {rec['phosphosite']} quantified in {', '.join(cohorts)} patients",
+            hypothesis=f"Direct LC-MS/MS phosphoproteomics across NCI CPTAC human tumors physically detects phosphorylation at {rec['gene']} {rec['phosphosite']} across {', '.join(cohorts)}" + (f" ({ntum} patient tumors)" if ntum else "") + f" — validating even previously unannotated sites — yet ClinVar VUS {rec['variant']} ({rec['impact_type']}) was scored Likely Benign ({rec['am']}) by AlphaMissense.",
+            impact_type=rec["impact_type"], phosphosite=rec["phosphosite"], kinase=rec["top_kinase"],
+            dist_3d=rec.get("distance_3d"), plddt=info["plddt"], zone=info["zone"], nv=info["nv"], cn=info["cn"],
+            am=rec.get("am"), am_class="LBen" if (rec.get("am") or 1) < 0.34 else "Amb",
+            novel_kinome=bool(rec.get("is_novel_kinome")), delta_motif=info["delta_motif"],
+            cptac_override={"cptac_cohorts": cohorts, "cptac_total_quantified_tumors": ntum, "ebi_pride_ms_detected": False},
+        )
+        e_added += 1
+        if e_added >= 6:
+            break
+
     out = {
-        "version": "1.3.0",
+        "version": "1.3.1",
         "total_conjectures": len(conjectures),
         "commercial_safe_count": sum(1 for c in conjectures if c["commercial_safe"]),
         "confirmed_wetlab_count": sum(1 for c in conjectures if c["status"] == "CONFIRMED_WETLAB_PS3"),
         "open_wetlab_count": sum(1 for c in conjectures if c["status"] == "OPEN_FOR_WETLAB"),
+        "cptac_ms_verified_count": sum(1 for c in conjectures if c["computational_evidence"].get("cptac_cohorts") or c["computational_evidence"].get("ebi_pride_ms_detected")),
         "experiment_c_summary": exp_c.get("enrichment_stats"),
         "experiment_d_summary": {
             "panel_size": exp_d.get("panel_size"),
             "academic_totals": exp_d.get("academic", {}).get("totals"),
             "academic_tests": exp_d.get("academic", {}).get("replication_tests"),
             "commercial_tests": exp_d.get("commercial", {}).get("replication_tests"),
+        },
+        "experiment_e_summary": {
+            "total_cptac_cohorts": exp_e.get("total_cptac_cohorts"),
+            "total_cptac_tumors": exp_e.get("total_cptac_tumors"),
+            "total_verified_cptac_sites_in_150_genes": exp_e.get("total_verified_cptac_sites_in_150_genes"),
+            "cptac_confirmed_structured_vus_count": exp_e.get("cptac_confirmed_structured_vus_count"),
+            "cptac_confirmed_am_blindspot_vus_count": exp_e.get("cptac_confirmed_am_blindspot_vus_count"),
         },
         "conjectures": conjectures,
     }

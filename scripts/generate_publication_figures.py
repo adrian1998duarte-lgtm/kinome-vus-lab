@@ -225,18 +225,83 @@ def build_fig4_genes(ac_rep: dict) -> str:
     return "\n".join(parts)
 
 
+def build_fig5_replication_and_cptac(exp_c: dict, exp_d: dict, exp_e: dict) -> str:
+    """Figure 5: Independent 50-Gene Out-of-Sample Replication, Exp C Contrast & NCI CPTAC Tumor MS/MS."""
+    W, H = 960, 500
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" style="font-family:system-ui,-apple-system,Segoe UI,sans-serif">',
+        f'<rect width="{W}" height="{H}" fill="#0b1120" rx="14"/>',
+        f'<text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Figure 5. Independent 50-Gene Replication (19,589 Variants) &amp; NCI CPTAC Tumor MS/MS (960 Tumors)</text>',
+        f'<text x="28" y="54" fill="#94a3b8" font-size="12">Left: Out-of-sample odds ratios (0% gene overlap) &amp; Exp C de novo depletion · Right: Verified MS/MS phosphosites across 8 CPTAC cancers</text>',
+    ]
+
+    # Left panel: Replication bars
+    ac_tests = {t["label"]: t for t in exp_d["academic"]["replication_tests"]}
+    co_tests = {t["label"]: t for t in exp_d["commercial"]["replication_tests"]}
+    left_rows = [
+        ("50-Gene Exposed Surface (Acad.)", ac_tests["STRICT CONTROL — EXPOSED SURFACE ONLY (NV >= 0.45, CN <= 14)"]["or"], "p=0.031", "#10b981"),
+        ("50-Gene 3D Structured (Acad.)", ac_tests["Combined Structured (pLDDT >= 70) Direct + Motif + 3D < 8A"]["or"], "p=2.8e-5", "#38bdf8"),
+        ("50-Gene 3D Structured (Comm.)", co_tests["Combined Structured (pLDDT >= 70) Direct + Motif + 3D < 8A"]["or"], "p=0.0039", "#14b8a6"),
+        ("50-Gene 3D Contacts <8Å (Acad.)", ac_tests["3D Long-Range Spatial Contact (< 8A, |lin| > 7, pLDDT >= 70)"]["or"], "p=0.0017", "#60a5fa"),
+        ("50-Gene Unfiltered ±7aa (Acad.)", ac_tests["Unfiltered Linear ±7aa Window (All Regions)"]["or"], "p=0.011", "#94a3b8"),
+        ("50-Gene Disordered pLDDT<70", co_tests["Disordered Region (pLDDT < 70) Direct/Motif Depletion Control"]["or"], "p=0.0036", "#f43f5e"),
+        ("Exp C: De Novo Exposed Surface", exp_c["enrichment_stats"]["denovo_exposed_surface"]["or"], "p=3.7e-9", "#fb7185"),
+    ]
+    lx0, lw, ly0, lh = 215, 225, 86, 360
+    max_or = 3.8
+    x1 = lx0 + (1.0 / max_or) * lw
+    parts.append(f'<text x="28" y="76" fill="#38bdf8" font-size="12" font-weight="700">A. Out-of-Sample Replication (OR)</text>')
+    parts.append(f'<line x1="{x1:.1f}" y1="{ly0}" x2="{x1:.1f}" y2="{ly0+lh}" stroke="#f8fafc" stroke-width="1.3" stroke-dasharray="4 4"/>')
+    parts.append(f'<text x="{x1:.1f}" y="{ly0+lh+16}" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="ui-monospace,monospace">OR=1.0</text>')
+    rh = lh / len(left_rows)
+    for i, (lbl, val, pv, col) in enumerate(left_rows):
+        y = ly0 + i * rh + rh * 0.22
+        bh = rh * 0.54
+        bw = (min(max_or, float(val)) / max_or) * lw
+        parts.append(f'<text x="{lx0-8}" y="{y+bh*0.72:.1f}" text-anchor="end" fill="#e2e8f0" font-size="10.5" font-weight="600">{_esc(lbl)}</text>')
+        parts.append(f'<rect x="{lx0}" y="{y:.1f}" width="{max(4, bw):.1f}" height="{bh:.1f}" fill="{col}" rx="4"/>')
+        parts.append(f'<text x="{lx0+max(4, bw)+6:.1f}" y="{y+bh*0.72:.1f}" fill="#f8fafc" stroke="#0b1120" stroke-width="4" paint-order="stroke" font-size="10" font-family="ui-monospace,monospace">{val:.2f}x ({pv})</text>')
+
+    # Vertical divider
+    parts.append(f'<line x1="538" y1="74" x2="538" y2="466" stroke="#1e293b" stroke-width="1.5"/>')
+
+    # Right panel: NCI CPTAC 8-Cohort Human Tumor MS/MS sites across 150 genes
+    cohorts = sorted(exp_e.get("cohort_summary", []), key=lambda c: c["matched_sites_in_150_genes"], reverse=True)
+    rx0, rw, ry0, rh_tot = 620, 235, 86, 360
+    max_s = max((c["matched_sites_in_150_genes"] for c in cohorts), default=1) * 1.12
+    parts.append(f'<text x="556" y="76" fill="#fbbf24" font-size="12" font-weight="700">B. NCI CPTAC Tumor MS/MS Sites ({exp_e.get("total_verified_cptac_sites_in_150_genes", 0):,} Unique)</text>')
+    row_c = rh_tot / max(1, len(cohorts))
+    cols = ["#f59e0b", "#fb923c", "#38bdf8", "#10b981", "#a78bfa", "#2dd4bf", "#f472b6", "#94a3b8"]
+    for i, c in enumerate(cohorts):
+        y = ry0 + i * row_c + row_c * 0.20
+        bh = row_c * 0.58
+        bw = (c["matched_sites_in_150_genes"] / max_s) * rw
+        col = cols[i % len(cols)]
+        parts.append(f'<text x="{rx0-8}" y="{y+bh*0.72:.1f}" text-anchor="end" fill="#f8fafc" font-size="11" font-weight="700">{_esc(c["cancer"])}</text>')
+        parts.append(f'<rect x="{rx0}" y="{y:.1f}" width="{max(4, bw):.1f}" height="{bh:.1f}" fill="{col}" rx="4"/>')
+        parts.append(f'<text x="{rx0+max(4, bw)+7:.1f}" y="{y+bh*0.72:.1f}" fill="#e2e8f0" font-size="10" font-family="ui-monospace,monospace">{c["matched_sites_in_150_genes"]} sites (n={c["cohort_tumors"]})</text>')
+
+    parts.append(f'<text x="556" y="{ry0+rh_tot+18}" fill="#94a3b8" font-size="10">Confirms novel sites (ERBB2 S819, RB1 T774, NF2 S315, MAP2K1 S377) in real patients</text>')
+    parts.append('</svg>')
+    return "\n".join(parts)
+
+
 def main():
     ac_rep = json.loads((PROC / "academic_report.json").read_text(encoding="utf-8"))
     com_rep = json.loads((PROC / "commercial_report.json").read_text(encoding="utf-8"))
     audit = json.loads((PROC / "reviewer_confounder_audit.json").read_text(encoding="utf-8"))
     exp_a = json.loads((PROC / "experiment_a_surface_vs_core.json").read_text(encoding="utf-8"))
     exp_b = json.loads((PROC / "experiment_b_mavedb_validation.json").read_text(encoding="utf-8"))
+    exp_c = json.loads((PROC / "experiment_c_phosphomimetic_and_denovo.json").read_text(encoding="utf-8"))
+    exp_d = json.loads((PROC / "experiment_d_external_replication_50.json").read_text(encoding="utf-8"))
+    exp_e = json.loads((PROC / "experiment_e_cptac_tumor_phosphoproteomics.json").read_text(encoding="utf-8"))
 
     files = {
         "fig1_confounder_forest_plot.svg": build_fig1_forest(ac_rep, com_rep, audit),
         "fig2_surface_vs_core.svg": build_fig2_surface(exp_a),
         "fig3_mavedb_wetlab_rescues.svg": build_fig3_mavedb(exp_b),
         "fig4_gene_landscape_top20.svg": build_fig4_genes(ac_rep),
+        "fig5_replication_and_cptac.svg": build_fig5_replication_and_cptac(exp_c, exp_d, exp_e),
     }
     for name, content in files.items():
         p = FIGS / name

@@ -244,15 +244,15 @@ def test_fastapi_endpoints_and_commercial_isolation():
     r_health = CLIENT.get("/api/health")
     assert r_health.status_code == 200
     h = r_health.json()
-    assert h["version"] == "1.3.0" and h["experiments_ready"] is True and h["pdf_report_enabled"] is True
-    assert h["conjectures_ready"] is True and h["external_replication_ready"] is True
+    assert h["version"] == "1.3.1" and h["experiments_ready"] is True and h["pdf_report_enabled"] is True
+    assert h["conjectures_ready"] is True and h["external_replication_ready"] is True and h["cptac_ms_ready"] is True
     assert "BRCA1" in h["mavedb_genes"] and "VHL" in h["mavedb_genes"]
 
-    # v1.3 Open Conjectures endpoint — STRICT dual-license isolation check!
+    # v1.3.1 Open Conjectures endpoint — STRICT dual-license isolation + CPTAC MS/MS cards check!
     r_cj_com = CLIENT.get("/api/conjectures?mode=commercial")
     assert r_cj_com.status_code == 200
     cj_com = r_cj_com.json()
-    assert cj_com["mode"] == "commercial" and cj_com["total_conjectures"] >= 4
+    assert cj_com["mode"] == "commercial" and cj_com["total_conjectures"] >= 6
     for card in cj_com["conjectures"]:
         assert card["commercial_safe"] is True
         assert "academic_only_evidence" not in card, "COMMERCIAL CONJECTURES LEAKED CC BY-NC!"
@@ -260,8 +260,10 @@ def test_fastapi_endpoints_and_commercial_isolation():
     r_cj_aca = CLIENT.get("/api/conjectures?mode=academic")
     assert r_cj_aca.status_code == 200
     cj_aca = r_cj_aca.json()
-    assert cj_aca["total_conjectures"] >= 12
+    assert cj_aca["total_conjectures"] >= 26
     assert any(c["gene"] == "CDKN1B" and c["variant"] == "Y89D" for c in cj_aca["conjectures"])
+    assert any(c["gene"] == "ERBB2" and c["variant"] == "R816H" for c in cj_aca["conjectures"])
+    assert any(c["gene"] == "RB1" and c["variant"] == "T774A" for c in cj_aca["conjectures"])
 
     for mode in ("academic", "commercial"):
         r_ov = CLIENT.get(f"/api/overview?mode={mode}")
@@ -271,12 +273,14 @@ def test_fastapi_endpoints_and_commercial_isolation():
     assert r_exp.status_code == 200
     exp = r_exp.json()
     assert exp["reviewer_audit"] and exp["experiment_a_surface"] and exp["experiment_b_mavedb"]
+    assert exp["experiment_c_phosphomimetic"] and exp["experiment_d_replication50"] and exp["experiment_e_cptac"]
 
     for fname in [
         "fig1_confounder_forest_plot.svg",
         "fig2_surface_vs_core.svg",
         "fig3_mavedb_wetlab_rescues.svg",
         "fig4_gene_landscape_top20.svg",
+        "fig5_replication_and_cptac.svg",
     ]:
         rf = CLIENT.get(f"/figures/{fname}")
         assert rf.status_code == 200
@@ -382,4 +386,4 @@ if __name__ == "__main__":
         print(f"Running {fn.__name__}...", end=" ", flush=True)
         fn()
         print("PASS")
-    print(f"\nALL {len(tests)} COMPREHENSIVE v1.3 UNIT, COMPLIANCE, 3D, MAVEDB, CONJECTURES & PDF API TESTS PASSED!")
+    print(f"\nALL {len(tests)} COMPREHENSIVE v1.3.1 UNIT, COMPLIANCE, 3D, MAVEDB, CPTAC, CONJECTURES & PDF API TESTS PASSED!")
