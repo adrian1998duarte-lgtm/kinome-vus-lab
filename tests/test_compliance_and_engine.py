@@ -239,13 +239,29 @@ def test_live_mavedb_and_cbioportal():
 def test_fastapi_endpoints_and_commercial_isolation():
     # Health, Home, Overview, Audit, Experiments, SVG Figures
     r_home = CLIENT.get("/")
-    assert r_home.status_code == 200 and "Kinome-VUS Web Platform v1.2" in r_home.text
+    assert r_home.status_code == 200 and "Kinome-VUS Web Platform v1.3" in r_home.text
 
     r_health = CLIENT.get("/api/health")
     assert r_health.status_code == 200
     h = r_health.json()
-    assert h["version"] == "1.2.0" and h["experiments_ready"] is True and h["pdf_report_enabled"] is True
+    assert h["version"] == "1.3.0" and h["experiments_ready"] is True and h["pdf_report_enabled"] is True
+    assert h["conjectures_ready"] is True and h["external_replication_ready"] is True
     assert "BRCA1" in h["mavedb_genes"] and "VHL" in h["mavedb_genes"]
+
+    # v1.3 Open Conjectures endpoint — STRICT dual-license isolation check!
+    r_cj_com = CLIENT.get("/api/conjectures?mode=commercial")
+    assert r_cj_com.status_code == 200
+    cj_com = r_cj_com.json()
+    assert cj_com["mode"] == "commercial" and cj_com["total_conjectures"] >= 4
+    for card in cj_com["conjectures"]:
+        assert card["commercial_safe"] is True
+        assert "academic_only_evidence" not in card, "COMMERCIAL CONJECTURES LEAKED CC BY-NC!"
+
+    r_cj_aca = CLIENT.get("/api/conjectures?mode=academic")
+    assert r_cj_aca.status_code == 200
+    cj_aca = r_cj_aca.json()
+    assert cj_aca["total_conjectures"] >= 12
+    assert any(c["gene"] == "CDKN1B" and c["variant"] == "Y89D" for c in cj_aca["conjectures"])
 
     for mode in ("academic", "commercial"):
         r_ov = CLIENT.get(f"/api/overview?mode={mode}")
@@ -366,4 +382,4 @@ if __name__ == "__main__":
         print(f"Running {fn.__name__}...", end=" ", flush=True)
         fn()
         print("PASS")
-    print(f"\nALL {len(tests)} COMPREHENSIVE v1.2 UNIT, COMPLIANCE, 3D, MAVEDB & PDF API TESTS PASSED!")
+    print(f"\nALL {len(tests)} COMPREHENSIVE v1.3 UNIT, COMPLIANCE, 3D, MAVEDB, CONJECTURES & PDF API TESTS PASSED!")

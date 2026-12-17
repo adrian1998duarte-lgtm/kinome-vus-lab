@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kinome-VUS Web Platform v1.2 — Proteogenómica Estructural 3D</title>
+  <title>Kinome-VUS Web Platform v1.3 — Proteogenómica Estructural 3D y Conjeturas Abiertas</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
   <style>
@@ -23,7 +23,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Kinome-VUS Web Platform v1.2 · DOI 10.5281/zenodo.25112187</span>
+            <span>Kinome-VUS Web Platform v1.3 · 150 Genes · Conjeturas Abiertas · DOI 10.5281/zenodo.25112187</span>
           </div>
           <h1 class="text-2xl font-bold tracking-tight mt-1 text-white">
             Proteogenómica Estructural 3D y Validación Experimental de VUS en Cáncer
@@ -61,6 +61,9 @@
           </button>
           <button id="tab-figures" onclick="switchTab('figures')" class="px-3.5 py-2 rounded-xl transition-colors">
             4. Figuras de Publicación (SVG)
+          </button>
+          <button id="tab-conjectures" onclick="switchTab('conjectures')" class="px-3.5 py-2 rounded-xl transition-colors">
+            5. Conjeturas Abiertas (KVC)
           </button>
         </div>
         <div class="flex items-center gap-2 text-xs">
@@ -323,12 +326,42 @@
       </div>
     </section>
 
+    <!-- TAB 5: OPEN FALSIFIABLE CONJECTURES (KVC CATALOG + EXP C & D) -->
+    <section id="panel-conjectures" class="hidden space-y-5">
+      <div class="card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Catálogo de Ciencia Abierta · Formato de Hipótesis Falsables</div>
+            <h2 class="text-lg font-bold text-white mt-0.5">Conjeturas Experimentales Abiertas (KVC) y Replicación Externa en 50 Genes Nuevos</h2>
+            <p id="conj-license-note" class="text-xs text-slate-400 mt-0.5">Cada ficha incluye mecanismo 3D, evidencia cuantitativa, protocolo de laboratorio húmedo sugerido y criterio explícito de refutación.</p>
+          </div>
+          <div id="conj-kpis" class="flex flex-wrap gap-2 text-xs font-mono"></div>
+        </div>
+
+        <!-- External 50-Gene Replication & Exp C Summary -->
+        <div id="conj-exp-banner" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <button onclick="setConjFilter('ALL')" id="cf-ALL" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold">Todas</button>
+          <button onclick="setConjFilter('OPEN_FOR_WETLAB')" id="cf-OPEN_FOR_WETLAB" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Abiertas para Lab</button>
+          <button onclick="setConjFilter('CONFIRMED_WETLAB_PS3')" id="cf-CONFIRMED_WETLAB_PS3" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Confirmadas MaveDB (PS3)</button>
+          <button onclick="setConjFilter('EXTERNAL_50GENE_DISCOVERY')" id="cf-EXTERNAL_50GENE_DISCOVERY" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Cohorte Nueva (50 Genes)</button>
+          <button onclick="setConjFilter('PHOSPHOMIMETIC_LOCK')" id="cf-PHOSPHOMIMETIC_LOCK" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Fosfomiméticas (S/T/Y→D/E)</button>
+        </div>
+
+        <div id="conj-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
   </div>
 
   <script>
     let APP_MODE = 'academic';
     let OVERVIEW_DATA = null;
     let EXPERIMENTS_DATA = null;
+    let CONJECTURES_DATA = null;
+    let CONJ_FILTER = 'ALL';
     let LIVE_DATA = null;
     let SELECTED_VARIANT = null;
     let GL_VIEWER = null;
@@ -338,7 +371,7 @@
       wetlab: "CHEK2 S435L\nPTEN Y336C\nPTEN S113R\nTP53 T140A\nMSH2 S168Y\nVHL S111I\nBRCA1 I68K",
       surface: "BRAF S679C\nSTK11 S307N\nSTK11 S307R\nPTEN T232A\nMAP2K2 T367N\nJAK2 T420A",
       giants: "ATM R3008H\nNF1 R1276Q\nBRCA2 S3291A\nAPC Y622C",
-      tyrosine: "ALK Y1131D\nPTEN Y336C\nEGFR Y869C\nEGFR Y1092C\nEGFR L858R"
+      tyrosine: "CDKN1B Y89D\nALK Y1131D\nPTEN Y336C\nEGFR Y869C\nEGFR Y1092C"
     };
 
     function escHtml(val) {
@@ -363,6 +396,7 @@
         : 'Cumplimiento: Uso Académico / No Comercial (añade AlphaFold Kinome & AlphaMissense CC BY-NC 4.0)';
       document.getElementById('btn-export-csv').href = `/api/export/${mode}`;
       loadOverview();
+      loadConjectures();
       renderExperiments();
       // Strict dual-license UI isolation: never leave stale academic results visible after switching to commercial mode
       if (LIVE_DATA && LIVE_DATA.mode !== mode) {
@@ -371,7 +405,7 @@
     }
 
     function switchTab(tab) {
-      ['byod', 'catalog', 'stats', 'figures'].forEach(t => {
+      ['byod', 'catalog', 'stats', 'figures', 'conjectures'].forEach(t => {
         document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('tab-' + t).className = t === tab
           ? 'px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 font-bold'
@@ -402,6 +436,120 @@
         EXPERIMENTS_DATA = await r.json();
         renderExperiments();
       } catch (e) { console.error(e); }
+    }
+
+    async function loadConjectures() {
+      try {
+        const r = await fetch(`/api/conjectures?mode=${APP_MODE}`);
+        if (!r.ok) return;
+        CONJECTURES_DATA = await r.json();
+        renderConjectures();
+      } catch (e) { console.error(e); }
+    }
+
+    function setConjFilter(f) {
+      CONJ_FILTER = f;
+      ['ALL', 'OPEN_FOR_WETLAB', 'CONFIRMED_WETLAB_PS3', 'EXTERNAL_50GENE_DISCOVERY', 'PHOSPHOMIMETIC_LOCK'].forEach(id => {
+        const el = document.getElementById('cf-' + id);
+        if (!el) return;
+        el.className = id === f
+          ? 'px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold'
+          : 'px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800';
+      });
+      renderConjectures();
+    }
+
+    function renderConjectures() {
+      if (!CONJECTURES_DATA) return;
+      document.getElementById('conj-license-note').textContent = CONJECTURES_DATA.license_notice || '';
+      document.getElementById('conj-kpis').innerHTML = `
+        <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">Total: <strong>${CONJECTURES_DATA.total_conjectures}</strong></span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-700 text-emerald-300">Confirmadas PS3: <strong>${CONJECTURES_DATA.confirmed_wetlab_count}</strong></span>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-700 text-amber-300">Abiertas para Lab: <strong>${CONJECTURES_DATA.open_wetlab_count}</strong></span>
+      `;
+
+      // Replication & Exp C banner
+      const expC = CONJECTURES_DATA.experiment_c_summary;
+      const expD = CONJECTURES_DATA.experiment_d_summary;
+      const dTests = APP_MODE === 'commercial' ? (expD?.commercial_tests || []) : (expD?.academic_tests || []);
+      const dMain = dTests.find(t => t.label.includes('Combined Structured'));
+      const dWithin = dTests.find(t => t.label.includes('Within pLDDT'));
+      const dExp = dTests.find(t => t.label.includes('EXPOSED SURFACE'));
+
+      let bannerHtml = '';
+      if (expD && dMain) {
+        bannerHtml += `
+          <div class="subcard rounded-xl p-3.5 border-l-4 border-emerald-500 space-y-1 text-xs">
+            <div class="font-bold text-emerald-300">Experimento D — Replicación Externa Independiente (${escHtml(expD.panel_size)} Genes Nuevos · 0 % Solape)</div>
+            <div class="text-slate-300">Replicado fuera de muestra en inmunología, RASopatías, TGF-β y quinasas neurodesarrollales (${APP_MODE.toUpperCase()}):
+              <strong class="text-white">3D Estructurado OR=${escHtml(dMain.or)}×</strong> (p=${escHtml(dMain.p_value)}) ·
+              ${dWithin ? `Dentro de pLDDT≥70: <strong class="text-white">OR=${escHtml(dWithin.or)}×</strong> (p=${escHtml(dWithin.p_value)})` : ''}
+              ${dExp ? ` · Superficie Expuesta: <strong class="text-white">OR=${escHtml(dExp.or)}×</strong> (p=${escHtml(dExp.p_value)})` : ''}
+            </div>
+          </div>`;
+      }
+      if (expC && expC.denovo_exposed_surface) {
+        bannerHtml += `
+          <div class="subcard rounded-xl p-3.5 border-l-4 border-amber-500 space-y-1 text-xs">
+            <div class="font-bold text-amber-300">Experimento C — Fosfomiméticas (S/T/Y→D/E) vs. Creación De Novo (Hallazgo Negativo Honesto)</div>
+            <div class="text-slate-300">
+              Las sustituciones <strong>fosfomiméticas</strong> registran <strong class="text-white">0 Benignas / 10.016</strong> (100 % Patogénicas clasificadas + VUS <code>CDKN1B Y89D</code>).
+              En cambio, crear motivos <em>de novo</em> genéricos en superficie está <strong>empobrecido (OR=${escHtml(expC.denovo_exposed_surface.or)}×, p=${escHtml(expC.denovo_exposed_surface.p_value)})</strong> — contraste de 51× frente a destruir sitios existentes (OR=10,93×).
+            </div>
+          </div>`;
+      }
+      document.getElementById('conj-exp-banner').innerHTML = bannerHtml;
+
+      const list = (CONJECTURES_DATA.conjectures || []).filter(c => {
+        if (CONJ_FILTER === 'ALL') return true;
+        if (CONJ_FILTER === 'OPEN_FOR_WETLAB' || CONJ_FILTER === 'CONFIRMED_WETLAB_PS3') return c.status === CONJ_FILTER;
+        return c.category === CONJ_FILTER;
+      });
+
+      document.getElementById('conj-grid').innerHTML = list.map(c => {
+        const ce = c.computational_evidence || {};
+        const ae = c.academic_only_evidence || null;
+        const stBadge = c.status === 'CONFIRMED_WETLAB_PS3'
+          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-600 font-mono text-[10px] font-bold">CONFIRMADA WET-LAB (PS3)</span>'
+          : '<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-600 font-mono text-[10px] font-bold">ABIERTA PARA LAB HÚMEDO</span>';
+        const amPill = (ae && ae.am_pathogenicity !== null && ae.am_pathogenicity !== undefined)
+          ? `<span class="px-1.5 py-0.5 rounded ${ae.is_am_blindspot ? 'bg-rose-500/20 text-rose-300 border border-rose-700' : 'bg-slate-800 text-slate-300'} font-mono text-[10px]">AM=${escHtml(ae.am_pathogenicity)} ${ae.is_am_blindspot ? '(CEGUERA)' : ''}</span>`
+          : '';
+        const kinTxt = (ae && ae.top_kinase_af_kinome) ? ae.top_kinase_af_kinome : (ce.kinase_commercial || 'UniProt');
+        return `
+          <article class="subcard rounded-2xl p-4 flex flex-col justify-between gap-3 border border-slate-800 hover:border-sky-700 transition-colors">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-bold text-sky-400">${escHtml(c.id)}</span>
+                  <span class="font-bold text-white text-sm">${escHtml(c.gene)} <span class="font-mono text-sky-300">${escHtml(c.variant)}</span></span>
+                </div>
+                ${stBadge}
+              </div>
+              <h3 class="text-xs font-bold text-slate-100 leading-snug">${escHtml(c.title)}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${escHtml(c.hypothesis)}</p>
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                ${zoneBadge(ce.surface_zone)}
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">Sitio: ${escHtml(ce.phosphosite)} (${escHtml(kinTxt)})</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">pLDDT=${escHtml(ce.plddt ?? '—')} · NV=${escHtml(ce.nv_exposure ?? '—')}</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">MSK=${escHtml(ce.cbioportal_exact_tumors)} (${escHtml(ce.cbioportal_codon_tumors)} codón)</span>
+                ${amPill}
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-2.5 space-y-1.5 text-[11px]">
+                <div><strong class="text-sky-300">Protocolo experimental sugerido:</strong> <span class="text-slate-300">${escHtml(c.suggested_wetlab_protocol)}</span></div>
+                <div><strong class="text-rose-300">Criterio de falsación (refutación):</strong> <span class="text-slate-400">${escHtml(c.falsification_criterion)}</span></div>
+                <div><strong class="text-emerald-300">Estado MaveDB:</strong> <span class="text-slate-300">${escHtml(ce.mavedb_summary)}</span></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs">
+              <span class="text-[11px] text-slate-400 truncate max-w-[65%]">${escHtml(c.pathway)}</span>
+              <button onclick="sendToLive3D('${escHtml(c.gene)}', '${escHtml(c.variant)}')" class="px-3 py-1 rounded-lg bg-sky-500/20 border border-sky-600 text-sky-300 hover:bg-sky-500 hover:text-slate-950 font-semibold">
+                Inspeccionar en 3D
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('') || '<div class="text-xs text-slate-400">Sin conjeturas en esta categoría para el modo actual.</div>';
     }
 
     async function runLiveAnalysis() {
@@ -709,7 +857,7 @@
     function exportCurrentJson() {
       if (!LIVE_DATA) return;
       const blob = new Blob([JSON.stringify(LIVE_DATA, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `kinome_vus_v1_1_${APP_MODE}.json`; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `kinome_vus_v1_3_${APP_MODE}.json`; a.click();
     }
 
     function exportCurrentCsv() {
@@ -789,6 +937,7 @@
       const aud = EXPERIMENTS_DATA.reviewer_audit?.[APP_MODE];
       const expA = EXPERIMENTS_DATA.experiment_a_surface?.[APP_MODE];
       const expB = EXPERIMENTS_DATA.experiment_b_mavedb;
+      const expD = EXPERIMENTS_DATA.experiment_d_replication50?.[APP_MODE];
 
       const auditRows = [];
       if (aud) {
@@ -799,11 +948,14 @@
         expA.fisher_surface_vs_core.forEach(r => auditRows.push({ label: r.label, val: `${r.or}× [${r.ci_95[0]}–${r.ci_95[1]}]`, p: r.p_value, sig: r.sig }));
         expA.logistic_surface_adjusted.forEach(r => auditRows.push({ label: r.label, val: `Adj. ${r.adj_or}× [${r.ci_95[0]}–${r.ci_95[1]}]`, p: r.p_value, sig: r.sig }));
       }
+      if (expD && expD.replication_tests) {
+        expD.replication_tests.forEach(r => auditRows.push({ label: `[Exp. D · 50 Genes Nuevos] ${r.label}`, val: `${r.or}× (${r.p_pct}% vs ${r.b_pct}%)`, p: r.p_value, sig: r.sig }));
+      }
       document.getElementById('audit-tbody').innerHTML = auditRows.map(r => `
         <tr class="hover:bg-slate-800/50">
-          <td class="py-2 pr-2 text-slate-200">${r.label}</td>
-          <td class="py-2 px-2 font-mono font-bold ${r.sig ? 'text-emerald-400' : 'text-slate-400'}">${r.val}</td>
-          <td class="py-2 pl-2 font-mono ${r.sig ? 'text-sky-400 font-bold' : 'text-slate-500'}">${r.p}</td>
+          <td class="py-2 pr-2 text-slate-200">${escHtml(r.label)}</td>
+          <td class="py-2 px-2 font-mono font-bold ${r.sig ? 'text-emerald-400' : 'text-slate-400'}">${escHtml(r.val)}</td>
+          <td class="py-2 pl-2 font-mono ${r.sig ? 'text-sky-400 font-bold' : 'text-slate-500'}">${escHtml(r.p)}</td>
         </tr>
       `).join('');
 

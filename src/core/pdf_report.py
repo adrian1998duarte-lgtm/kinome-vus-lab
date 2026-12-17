@@ -58,7 +58,7 @@ class _KinomeReportPDF(FPDF):
         self.set_xy(12, 4.5)
         self.set_font("Helvetica", "B", 13)
         self.set_text_color(255, 255, 255)
-        self.cell(125, 6, "Kinome-VUS Lab v1.2 - 3D Proteogenomics Report", ln=0)
+        self.cell(125, 6, "Kinome-VUS Lab v1.3 - 3D Proteogenomics Report", ln=0)
 
         self.set_font("Helvetica", "B", 8)
         badge = "COMMERCIAL-SAFE (CC BY 4.0 / CC0 / MIT)" if self.mode == "commercial" else "ACADEMIC MODE (INCLUDES CC BY-NC 4.0)"

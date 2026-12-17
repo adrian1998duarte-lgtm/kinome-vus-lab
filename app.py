@@ -37,8 +37,8 @@ FIG_DIR = ROOT / "figures"
 
 app = FastAPI(
     title="Kinome-VUS Lab Web Platform",
-    description="3D Structural Proteogenomics & Precision Oncology VUS Platform v1.2 (Dual Commercial CC BY 4.0 / Academic CC BY-NC 4.0)",
-    version="1.2.0",
+    description="3D Structural Proteogenomics, Open Conjectures & Precision Oncology VUS Platform v1.3 (Dual Commercial CC BY 4.0 / Academic CC BY-NC 4.0)",
+    version="1.3.0",
 )
 
 
@@ -65,10 +65,12 @@ def serve_home() -> HTMLResponse:
 def health() -> dict:
     return {
         "status": "ok",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "service": "Kinome-VUS Web Platform",
         "mavedb_genes": ["PTEN", "TP53", "MSH2", "CHEK2", "BRCA1", "VHL"],
         "pdf_report_enabled": True,
+        "conjectures_ready": (PROC_DIR / "open_conjectures.json").exists(),
+        "external_replication_ready": (PROC_DIR / "experiment_d_external_replication_50.json").exists(),
         "academic_report_ready": (PROC_DIR / "academic_report.json").exists(),
         "commercial_report_ready": (PROC_DIR / "commercial_report.json").exists(),
         "experiments_ready": (
@@ -97,16 +99,54 @@ def get_confounder_audit() -> JSONResponse:
 
 @app.get("/api/experiments")
 def get_experiments() -> JSONResponse:
-    """Return combined Reviewer #2 Audit + Experiment A (Surface vs Core) + Experiment B (MaveDB wet-lab)."""
+    """Return combined Reviewer #2 Audit + Exp A (Surface) + Exp B (MaveDB) + Exp C (Phosphomimetic/DeNovo) + Exp D (50-Gene Replication)."""
     payload: dict = {}
     for key, fname in [
         ("reviewer_audit", "reviewer_confounder_audit.json"),
         ("experiment_a_surface", "experiment_a_surface_vs_core.json"),
         ("experiment_b_mavedb", "experiment_b_mavedb_validation.json"),
+        ("experiment_c_phosphomimetic", "experiment_c_phosphomimetic_and_denovo.json"),
+        ("experiment_d_replication50", "experiment_d_external_replication_50.json"),
     ]:
         p = PROC_DIR / fname
         payload[key] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
     return JSONResponse(payload)
+
+
+@app.get("/api/conjectures")
+def get_conjectures(mode: Literal["commercial", "academic"] = Query("academic")) -> JSONResponse:
+    """Return falsifiable Open Conjectures Catalog with strict dual-license isolation."""
+    cpath = PROC_DIR / "open_conjectures.json"
+    if not cpath.exists():
+        raise HTTPException(status_code=404, detail="Open conjectures catalog not generated yet.")
+    raw = json.loads(cpath.read_text(encoding="utf-8"))
+    cards = raw.get("conjectures", [])
+    if mode == "commercial":
+        safe_cards = []
+        for c in cards:
+            if not c.get("commercial_safe"):
+                continue
+            cleaned = {k: v for k, v in c.items() if k != "academic_only_evidence"}
+            safe_cards.append(cleaned)
+        return JSONResponse({
+            "version": raw.get("version", "1.3.0"),
+            "mode": "commercial",
+            "license_notice": "COMMERCIAL-SAFE CONJECTURES — Strictly curated UniProtKB (CC BY 4.0), AlphaFold DB v6, MaveDB (CC0), cBioPortal & MIT Delta-Motif. Zero CC BY-NC data.",
+            "total_conjectures": len(safe_cards),
+            "confirmed_wetlab_count": sum(1 for c in safe_cards if c["status"] == "CONFIRMED_WETLAB_PS3"),
+            "open_wetlab_count": sum(1 for c in safe_cards if c["status"] == "OPEN_FOR_WETLAB"),
+            "experiment_c_summary": raw.get("experiment_c_summary"),
+            "experiment_d_summary": {
+                "panel_size": (raw.get("experiment_d_summary") or {}).get("panel_size"),
+                "commercial_tests": (raw.get("experiment_d_summary") or {}).get("commercial_tests"),
+            },
+            "conjectures": safe_cards,
+        })
+    return JSONResponse({
+        **raw,
+        "mode": "academic",
+        "license_notice": "ACADEMIC RESEARCH CONJECTURES — Includes AlphaFold Kinome & AlphaMissense (CC BY-NC 4.0) blindspot flags alongside wet-lab MaveDB PS3 and 50-gene external replication.",
+    })
 
 
 @app.post("/api/analyze")
