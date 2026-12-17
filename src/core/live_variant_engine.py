@@ -435,7 +435,7 @@ def analyze_user_variants(
     results.sort(key=lambda x: x["priority_score"], reverse=True)
     return {
         "mode": mode,
-        "version": "2.0.0",
+        "version": "2.1.0",
         "license_notice": (
             "ACADEMIC RESEARCH MODE — Includes AlphaFold Kinome & AlphaMissense (CC BY-NC 4.0, Non-Commercial Only) + Calibrated Bayesian OddsPath v2.0 + PDBe-KB 3D PPI/Drug."
             if mode == "academic"

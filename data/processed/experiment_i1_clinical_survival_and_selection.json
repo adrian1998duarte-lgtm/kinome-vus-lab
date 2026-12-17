@@ -1,0 +1,2331 @@
+{
+  "experiment": "Experiment I-1: Real-World Clinical Survival & Somatic Clonal Selection (>21,000 Cancer Patients)",
+  "msk_impact_2017": {
+    "cohort": "MSK-IMPACT 2017 (Metastatic Pan-Cancer)",
+    "n_studies": 1,
+    "patients_with_os": 7574,
+    "mutated_100g_patients_with_os": 5532,
+    "unique_verified_missense_variants": 11328,
+    "total_verified_missense_observations": 19967,
+    "somatic_selection_tests": [
+      {
+        "label": "Recurrence >=2 Tumors: 3D Structured Phospho (pLDDT>=70) vs Disordered Phospho (<70)",
+        "case_hits": 319,
+        "case_n": 1045,
+        "case_pct": 30.53,
+        "ctrl_hits": 99,
+        "ctrl_n": 999,
+        "ctrl_pct": 9.91,
+        "or": 3.994,
+        "ci_95": [
+          3.114,
+          5.087
+        ],
+        "p_value": 4.8583e-32,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors: Structured Phospho vs Structured Non-Phospho Background",
+        "case_hits": 319,
+        "case_n": 1045,
+        "case_pct": 30.53,
+        "ctrl_hits": 733,
+        "ctrl_n": 5932,
+        "ctrl_pct": 12.36,
+        "or": 3.117,
+        "ci_95": [
+          2.676,
+          3.631
+        ],
+        "p_value": 3.533e-44,
+        "sig": true
+      },
+      {
+        "label": "Hotspot >=5 Tumors: Structured Phospho vs Structured Non-Phospho Background",
+        "case_hits": 118,
+        "case_n": 1045,
+        "case_pct": 11.29,
+        "ctrl_hits": 184,
+        "ctrl_n": 5932,
+        "ctrl_pct": 3.1,
+        "or": 3.977,
+        "ci_95": [
+          3.128,
+          5.065
+        ],
+        "p_value": 8.4881e-26,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors (Commercial CC BY 4.0): Structured Curated Phospho vs Background",
+        "case_hits": 156,
+        "case_n": 499,
+        "case_pct": 31.26,
+        "ctrl_hits": 896,
+        "ctrl_n": 6478,
+        "ctrl_pct": 13.83,
+        "or": 2.833,
+        "ci_95": [
+          2.319,
+          3.471
+        ],
+        "p_value": 1.5897e-21,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors (EXPOSED SURFACE ONLY): Phosphosite vs Non-Phospho",
+        "case_hits": 32,
+        "case_n": 197,
+        "case_pct": 16.24,
+        "ctrl_hits": 162,
+        "ctrl_n": 1455,
+        "ctrl_pct": 11.13,
+        "or": 1.548,
+        "ci_95": [
+          1.037,
+          2.355
+        ],
+        "p_value": 0.044378,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors: Synergy (3D Phospho \u2229 PDBe-KB PPI/Drug) vs Structured Bg",
+        "case_hits": 217,
+        "case_n": 519,
+        "case_pct": 41.81,
+        "ctrl_hits": 379,
+        "ctrl_n": 4405,
+        "ctrl_pct": 8.6,
+        "or": 7.633,
+        "ci_95": [
+          6.224,
+          9.351
+        ],
+        "p_value": 7.5515e-77,
+        "sig": true
+      },
+      {
+        "label": "Hotspot >=5 Tumors: Synergy (3D Phospho \u2229 PDBe-KB PPI/Drug) vs Structured Bg",
+        "case_hits": 84,
+        "case_n": 519,
+        "case_pct": 16.18,
+        "ctrl_hits": 42,
+        "ctrl_n": 4405,
+        "ctrl_pct": 0.95,
+        "or": 20.06,
+        "ci_95": [
+          13.603,
+          29.175
+        ],
+        "p_value": 1.3952e-53,
+        "sig": true
+      }
+    ],
+    "survival_tests": [
+      {
+        "label": "S1: 3D Structured Phosphosite Mutation vs Disordered-Only Mutation (Mutated 100-Gene Cohort)",
+        "km_and_logrank": {
+          "n_case": 1921,
+          "events_case": 655,
+          "median_os_case_mo": 22.26,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.8755
+            },
+            {
+              "month": 12.0,
+              "surv": 0.7174
+            },
+            {
+              "month": 18.0,
+              "surv": 0.5804
+            },
+            {
+              "month": 24.0,
+              "surv": 0.4647
+            },
+            {
+              "month": 36.0,
+              "surv": 0.2824
+            }
+          ],
+          "n_ctrl": 340,
+          "events_ctrl": 89,
+          "median_os_ctrl_mo": null,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.897
+            },
+            {
+              "month": 12.0,
+              "surv": 0.7606
+            },
+            {
+              "month": 18.0,
+              "surv": 0.6785
+            },
+            {
+              "month": 24.0,
+              "surv": 0.592
+            },
+            {
+              "month": 36.0,
+              "surv": 0.5427
+            }
+          ],
+          "logrank_chi2": 7.96,
+          "logrank_p": 0.004781
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 2246,
+          "n_events": 739,
+          "n_cancer_strata": 33,
+          "hr": 1.275,
+          "ci_95": [
+            1.007,
+            1.615
+          ],
+          "cox_p": 0.043969,
+          "sig": true
+        }
+      },
+      {
+        "label": "S2: Synergy (3D Phosphosite \u2229 PDBe-KB PPI/Drug) vs Non-Phospho 100-Gene Mutated Patients",
+        "km_and_logrank": {
+          "n_case": 1414,
+          "events_case": 466,
+          "median_os_case_mo": 22.65,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.88
+            },
+            {
+              "month": 12.0,
+              "surv": 0.7194
+            },
+            {
+              "month": 18.0,
+              "surv": 0.5956
+            },
+            {
+              "month": 24.0,
+              "surv": 0.4772
+            },
+            {
+              "month": 36.0,
+              "surv": 0.3434
+            }
+          ],
+          "n_ctrl": 3611,
+          "events_ctrl": 1070,
+          "median_os_ctrl_mo": 26.2,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.8933
+            },
+            {
+              "month": 12.0,
+              "surv": 0.7453
+            },
+            {
+              "month": 18.0,
+              "surv": 0.6147
+            },
+            {
+              "month": 24.0,
+              "surv": 0.5302
+            },
+            {
+              "month": 36.0,
+              "surv": 0.4241
+            }
+          ],
+          "logrank_chi2": 4.175,
+          "logrank_p": 0.041014
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 4987,
+          "n_events": 1528,
+          "n_cancer_strata": 34,
+          "hr": 1.071,
+          "ci_95": [
+            0.956,
+            1.199
+          ],
+          "cox_p": 0.23631,
+          "sig": false
+        }
+      },
+      {
+        "label": "S3 (VUS-Only Patients, Zero Pathogenic Drivers): 3D Phospho/PPI/Drug VUS vs Background VUS",
+        "km_and_logrank": {
+          "n_case": 142,
+          "events_case": 52,
+          "median_os_case_mo": 19.46,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.867
+            },
+            {
+              "month": 12.0,
+              "surv": 0.6959
+            },
+            {
+              "month": 18.0,
+              "surv": 0.5365
+            },
+            {
+              "month": 24.0,
+              "surv": 0.3705
+            }
+          ],
+          "n_ctrl": 298,
+          "events_ctrl": 88,
+          "median_os_ctrl_mo": null,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.8834
+            },
+            {
+              "month": 12.0,
+              "surv": 0.7407
+            },
+            {
+              "month": 18.0,
+              "surv": 0.6307
+            },
+            {
+              "month": 24.0,
+              "surv": 0.5424
+            }
+          ],
+          "logrank_chi2": 2.209,
+          "logrank_p": 0.13725
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 405,
+          "n_events": 131,
+          "n_cancer_strata": 19,
+          "hr": 1.173,
+          "ci_95": [
+            0.806,
+            1.707
+          ],
+          "cox_p": 0.4045,
+          "sig": false
+        }
+      },
+      {
+        "label": "S4 (Commercial-Safe CC0): PDBe-KB 3D PPI / Drug-Pocket Mutation vs Disordered-Only Mutation",
+        "km_and_logrank": {
+          "n_case": 4496,
+          "events_case": 1427,
+          "median_os_case_mo": 23.64,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.8822
+            },
+            {
+              "month": 12.0,
+              "surv": 0.7301
+            },
+            {
+              "month": 18.0,
+              "surv": 0.5945
+            },
+            {
+              "month": 24.0,
+              "surv": 0.4943
+            },
+            {
+              "month": 36.0,
+              "surv": 0.3665
+            }
+          ],
+          "n_ctrl": 386,
+          "events_ctrl": 105,
+          "median_os_ctrl_mo": null,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.8903
+            },
+            {
+              "month": 12.0,
+              "surv": 0.7489
+            },
+            {
+              "month": 18.0,
+              "surv": 0.6661
+            },
+            {
+              "month": 24.0,
+              "surv": 0.5864
+            },
+            {
+              "month": 36.0,
+              "surv": 0.5187
+            }
+          ],
+          "logrank_chi2": 3.62,
+          "logrank_p": 0.057081
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 4858,
+          "n_events": 1526,
+          "n_cancer_strata": 36,
+          "hr": 1.206,
+          "ci_95": [
+            0.981,
+            1.482
+          ],
+          "cox_p": 0.075238,
+          "sig": false
+        }
+      }
+    ],
+    "recurrent_blindspot_vus_count": 10,
+    "top_recurrent_blindspot_vus": [
+      {
+        "gene": "CDKN2A",
+        "variant": "S12L",
+        "pos": 12,
+        "n_tumors": 3,
+        "clinsig": "VUS",
+        "am_score": 0.2277,
+        "plddt": 76.31,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": false,
+        "synergy_aca": true,
+        "synergy_com": true
+      },
+      {
+        "gene": "EGFR",
+        "variant": "S306L",
+        "pos": 306,
+        "n_tumors": 3,
+        "clinsig": "VUS",
+        "am_score": 0.5259,
+        "plddt": 87.62,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": false,
+        "synergy_aca": true,
+        "synergy_com": true
+      },
+      {
+        "gene": "TP53",
+        "variant": "P152T",
+        "pos": 152,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.4973,
+        "plddt": 96.88,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": true,
+        "synergy_aca": true,
+        "synergy_com": false
+      },
+      {
+        "gene": "TP53",
+        "variant": "R110C",
+        "pos": 110,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.0983,
+        "plddt": 97.81,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": true,
+        "synergy_aca": true,
+        "synergy_com": false
+      },
+      {
+        "gene": "TP53",
+        "variant": "N131S",
+        "pos": 131,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.1566,
+        "plddt": 97.44,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": true,
+        "synergy_aca": true,
+        "synergy_com": true
+      },
+      {
+        "gene": "TP53",
+        "variant": "R283H",
+        "pos": 283,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.549,
+        "plddt": 96.38,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": false,
+        "synergy_aca": true,
+        "synergy_com": true
+      },
+      {
+        "gene": "POLE",
+        "variant": "R1508C",
+        "pos": 1508,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.111,
+        "plddt": 88.19,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "CDKN2A",
+        "variant": "D14N",
+        "pos": 14,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.2632,
+        "plddt": 83.81,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "IDH1",
+        "variant": "G8S",
+        "pos": 8,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.2744,
+        "plddt": 95.25,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "STK11",
+        "variant": "I303M",
+        "pos": 303,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.5183,
+        "plddt": 98.88,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      }
+    ]
+  },
+  "tcga_pancancer_2018": {
+    "cohort": "TCGA Pan-Cancer Atlas 2018 (32 Primary Cancers)",
+    "n_studies": 32,
+    "patients_with_os": 8887,
+    "mutated_100g_patients_with_os": 4709,
+    "unique_verified_missense_variants": 11647,
+    "total_verified_missense_observations": 18449,
+    "somatic_selection_tests": [
+      {
+        "label": "Recurrence >=2 Tumors: 3D Structured Phospho (pLDDT>=70) vs Disordered Phospho (<70)",
+        "case_hits": 284,
+        "case_n": 1023,
+        "case_pct": 27.76,
+        "ctrl_hits": 94,
+        "ctrl_n": 897,
+        "ctrl_pct": 10.48,
+        "or": 3.283,
+        "ci_95": [
+          2.539,
+          4.214
+        ],
+        "p_value": 3.7472e-22,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors: Structured Phospho vs Structured Non-Phospho Background",
+        "case_hits": 284,
+        "case_n": 1023,
+        "case_pct": 27.76,
+        "ctrl_hits": 801,
+        "ctrl_n": 6361,
+        "ctrl_pct": 12.59,
+        "or": 2.668,
+        "ci_95": [
+          2.285,
+          3.118
+        ],
+        "p_value": 4.1305e-32,
+        "sig": true
+      },
+      {
+        "label": "Hotspot >=5 Tumors: Structured Phospho vs Structured Non-Phospho Background",
+        "case_hits": 91,
+        "case_n": 1023,
+        "case_pct": 8.9,
+        "ctrl_hits": 171,
+        "ctrl_n": 6361,
+        "ctrl_pct": 2.69,
+        "or": 3.534,
+        "ci_95": [
+          2.723,
+          4.607
+        ],
+        "p_value": 2.4299e-18,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors (Commercial CC BY 4.0): Structured Curated Phospho vs Background",
+        "case_hits": 134,
+        "case_n": 526,
+        "case_pct": 25.48,
+        "ctrl_hits": 951,
+        "ctrl_n": 6858,
+        "ctrl_pct": 13.87,
+        "or": 2.123,
+        "ci_95": [
+          1.729,
+          2.618
+        ],
+        "p_value": 1.6933e-11,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors (EXPOSED SURFACE ONLY): Phosphosite vs Non-Phospho",
+        "case_hits": 36,
+        "case_n": 217,
+        "case_pct": 16.59,
+        "ctrl_hits": 161,
+        "ctrl_n": 1540,
+        "ctrl_pct": 10.45,
+        "or": 1.704,
+        "ci_95": [
+          1.162,
+          2.54
+        ],
+        "p_value": 0.01101,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors: Synergy (3D Phospho \u2229 PDBe-KB PPI/Drug) vs Structured Bg",
+        "case_hits": 181,
+        "case_n": 486,
+        "case_pct": 37.24,
+        "ctrl_hits": 439,
+        "ctrl_n": 4770,
+        "ctrl_pct": 9.2,
+        "or": 5.855,
+        "ci_95": [
+          4.754,
+          7.211
+        ],
+        "p_value": 1.8313e-54,
+        "sig": true
+      },
+      {
+        "label": "Hotspot >=5 Tumors: Synergy (3D Phospho \u2229 PDBe-KB PPI/Drug) vs Structured Bg",
+        "case_hits": 64,
+        "case_n": 486,
+        "case_pct": 13.17,
+        "ctrl_hits": 40,
+        "ctrl_n": 4770,
+        "ctrl_pct": 0.84,
+        "or": 17.934,
+        "ci_95": [
+          11.889,
+          26.744
+        ],
+        "p_value": 4.4486e-41,
+        "sig": true
+      }
+    ],
+    "survival_tests": [
+      {
+        "label": "S1: 3D Structured Phosphosite Mutation vs Disordered-Only Mutation (Mutated 100-Gene Cohort)",
+        "km_and_logrank": {
+          "n_case": 1650,
+          "events_case": 594,
+          "median_os_case_mo": 60.53,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9381
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8653
+            },
+            {
+              "month": 18.0,
+              "surv": 0.7975
+            },
+            {
+              "month": 24.0,
+              "surv": 0.7441
+            },
+            {
+              "month": 36.0,
+              "surv": 0.6436
+            },
+            {
+              "month": 48.0,
+              "surv": 0.5658
+            },
+            {
+              "month": 60.0,
+              "surv": 0.5027
+            }
+          ],
+          "n_ctrl": 308,
+          "events_ctrl": 95,
+          "median_os_ctrl_mo": 90.87,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9379
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8615
+            },
+            {
+              "month": 18.0,
+              "surv": 0.7927
+            },
+            {
+              "month": 24.0,
+              "surv": 0.7513
+            },
+            {
+              "month": 36.0,
+              "surv": 0.7007
+            },
+            {
+              "month": 48.0,
+              "surv": 0.6609
+            },
+            {
+              "month": 60.0,
+              "surv": 0.6045
+            }
+          ],
+          "logrank_chi2": 3.991,
+          "logrank_p": 0.045748
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 1882,
+          "n_events": 686,
+          "n_cancer_strata": 14,
+          "hr": 1.128,
+          "ci_95": [
+            0.893,
+            1.424
+          ],
+          "cox_p": 0.31267,
+          "sig": false
+        }
+      },
+      {
+        "label": "S2: Synergy (3D Phosphosite \u2229 PDBe-KB PPI/Drug) vs Non-Phospho 100-Gene Mutated Patients",
+        "km_and_logrank": {
+          "n_case": 1196,
+          "events_case": 418,
+          "median_os_case_mo": 61.08,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9417
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8818
+            },
+            {
+              "month": 18.0,
+              "surv": 0.8112
+            },
+            {
+              "month": 24.0,
+              "surv": 0.7564
+            },
+            {
+              "month": 36.0,
+              "surv": 0.6535
+            },
+            {
+              "month": 48.0,
+              "surv": 0.5726
+            },
+            {
+              "month": 60.0,
+              "surv": 0.51
+            }
+          ],
+          "n_ctrl": 3059,
+          "events_ctrl": 993,
+          "median_os_ctrl_mo": 71.74,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.939
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8656
+            },
+            {
+              "month": 18.0,
+              "surv": 0.8059
+            },
+            {
+              "month": 24.0,
+              "surv": 0.7497
+            },
+            {
+              "month": 36.0,
+              "surv": 0.6727
+            },
+            {
+              "month": 48.0,
+              "surv": 0.6053
+            },
+            {
+              "month": 60.0,
+              "surv": 0.5409
+            }
+          ],
+          "logrank_chi2": 1.273,
+          "logrank_p": 0.25915
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 4173,
+          "n_events": 1409,
+          "n_cancer_strata": 17,
+          "hr": 1.061,
+          "ci_95": [
+            0.944,
+            1.193
+          ],
+          "cox_p": 0.32099,
+          "sig": false
+        }
+      },
+      {
+        "label": "S3 (VUS-Only Patients, Zero Pathogenic Drivers): 3D Phospho/PPI/Drug VUS vs Background VUS",
+        "km_and_logrank": {
+          "n_case": 112,
+          "events_case": 37,
+          "median_os_case_mo": 169.38,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9617
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8413
+            },
+            {
+              "month": 18.0,
+              "surv": 0.7411
+            },
+            {
+              "month": 24.0,
+              "surv": 0.6906
+            },
+            {
+              "month": 36.0,
+              "surv": 0.6612
+            },
+            {
+              "month": 48.0,
+              "surv": 0.6244
+            },
+            {
+              "month": 60.0,
+              "surv": 0.5562
+            }
+          ],
+          "n_ctrl": 290,
+          "events_ctrl": 109,
+          "median_os_ctrl_mo": 54.64,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9316
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8623
+            },
+            {
+              "month": 18.0,
+              "surv": 0.7815
+            },
+            {
+              "month": 24.0,
+              "surv": 0.6993
+            },
+            {
+              "month": 36.0,
+              "surv": 0.6308
+            },
+            {
+              "month": 48.0,
+              "surv": 0.5714
+            },
+            {
+              "month": 60.0,
+              "surv": 0.4685
+            }
+          ],
+          "logrank_chi2": 0.977,
+          "logrank_p": 0.32297
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 378,
+          "n_events": 144,
+          "n_cancer_strata": 14,
+          "hr": 0.901,
+          "ci_95": [
+            0.606,
+            1.342
+          ],
+          "cox_p": 0.60871,
+          "sig": false
+        }
+      },
+      {
+        "label": "S4 (Commercial-Safe CC0): PDBe-KB 3D PPI / Drug-Pocket Mutation vs Disordered-Only Mutation",
+        "km_and_logrank": {
+          "n_case": 3627,
+          "events_case": 1184,
+          "median_os_case_mo": 67.17,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9414
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8713
+            },
+            {
+              "month": 18.0,
+              "surv": 0.8109
+            },
+            {
+              "month": 24.0,
+              "surv": 0.7557
+            },
+            {
+              "month": 36.0,
+              "surv": 0.6677
+            },
+            {
+              "month": 48.0,
+              "surv": 0.5911
+            },
+            {
+              "month": 60.0,
+              "surv": 0.5294
+            }
+          ],
+          "n_ctrl": 335,
+          "events_ctrl": 105,
+          "median_os_ctrl_mo": 90.87,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9366
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8598
+            },
+            {
+              "month": 18.0,
+              "surv": 0.7924
+            },
+            {
+              "month": 24.0,
+              "surv": 0.7458
+            },
+            {
+              "month": 36.0,
+              "surv": 0.6934
+            },
+            {
+              "month": 48.0,
+              "surv": 0.6562
+            },
+            {
+              "month": 60.0,
+              "surv": 0.603
+            }
+          ],
+          "logrank_chi2": 0.979,
+          "logrank_p": 0.32257
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 3893,
+          "n_events": 1287,
+          "n_cancer_strata": 16,
+          "hr": 1.125,
+          "ci_95": [
+            0.912,
+            1.387
+          ],
+          "cox_p": 0.27214,
+          "sig": false
+        }
+      }
+    ],
+    "recurrent_blindspot_vus_count": 8,
+    "top_recurrent_blindspot_vus": [
+      {
+        "gene": "TP53",
+        "variant": "Q331H",
+        "pos": 331,
+        "n_tumors": 6,
+        "clinsig": "VUS",
+        "am_score": 0.3988,
+        "plddt": 95.81,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": false,
+        "synergy_aca": true,
+        "synergy_com": false
+      },
+      {
+        "gene": "MSH6",
+        "variant": "K1013N",
+        "pos": 1013,
+        "n_tumors": 3,
+        "clinsig": "VUS",
+        "am_score": 0.2006,
+        "plddt": 89.0,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "RAF1",
+        "variant": "V537I",
+        "pos": 537,
+        "n_tumors": 3,
+        "clinsig": "VUS",
+        "am_score": 0.3009,
+        "plddt": 98.25,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "TP53",
+        "variant": "N131S",
+        "pos": 131,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.1566,
+        "plddt": 97.44,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": true,
+        "synergy_aca": true,
+        "synergy_com": true
+      },
+      {
+        "gene": "FGFR3",
+        "variant": "D722N",
+        "pos": 722,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.1542,
+        "plddt": 91.62,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "BTK",
+        "variant": "R490C",
+        "pos": 490,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.2716,
+        "plddt": 74.44,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "JAK2",
+        "variant": "D569Y",
+        "pos": 569,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.3039,
+        "plddt": 80.62,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "CHEK2",
+        "variant": "R145Q",
+        "pos": 145,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.3001,
+        "plddt": 98.06,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      }
+    ]
+  },
+  "pooled_msk_tcga": {
+    "cohort": "Pooled MSK-IMPACT + TCGA Pan-Cancer (33 Cohorts)",
+    "n_studies": 33,
+    "patients_with_os": 16461,
+    "mutated_100g_patients_with_os": 10241,
+    "unique_verified_missense_variants": 21124,
+    "total_verified_missense_observations": 38416,
+    "somatic_selection_tests": [
+      {
+        "label": "Recurrence >=2 Tumors: 3D Structured Phospho (pLDDT>=70) vs Disordered Phospho (<70)",
+        "case_hits": 506,
+        "case_n": 1695,
+        "case_pct": 29.85,
+        "ctrl_hits": 215,
+        "ctrl_n": 1778,
+        "ctrl_pct": 12.09,
+        "or": 3.094,
+        "ci_95": [
+          2.59,
+          3.685
+        ],
+        "p_value": 1.0636e-38,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors: Structured Phospho vs Structured Non-Phospho Background",
+        "case_hits": 506,
+        "case_n": 1695,
+        "case_pct": 29.85,
+        "ctrl_hits": 1690,
+        "ctrl_n": 11263,
+        "ctrl_pct": 15.0,
+        "or": 2.411,
+        "ci_95": [
+          2.147,
+          2.708
+        ],
+        "p_value": 7.5352e-46,
+        "sig": true
+      },
+      {
+        "label": "Hotspot >=5 Tumors: Structured Phospho vs Structured Non-Phospho Background",
+        "case_hits": 194,
+        "case_n": 1695,
+        "case_pct": 11.45,
+        "ctrl_hits": 310,
+        "ctrl_n": 11263,
+        "ctrl_pct": 2.75,
+        "or": 4.567,
+        "ci_95": [
+          3.79,
+          5.51
+        ],
+        "p_value": 5.5033e-49,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors (Commercial CC BY 4.0): Structured Curated Phospho vs Background",
+        "case_hits": 241,
+        "case_n": 850,
+        "case_pct": 28.35,
+        "ctrl_hits": 1955,
+        "ctrl_n": 12108,
+        "ctrl_pct": 16.15,
+        "or": 2.055,
+        "ci_95": [
+          1.759,
+          2.406
+        ],
+        "p_value": 7.9085e-18,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors (EXPOSED SURFACE ONLY): Phosphosite vs Non-Phospho",
+        "case_hits": 69,
+        "case_n": 372,
+        "case_pct": 18.55,
+        "ctrl_hits": 356,
+        "ctrl_n": 2781,
+        "ctrl_pct": 12.8,
+        "or": 1.551,
+        "ci_95": [
+          1.174,
+          2.068
+        ],
+        "p_value": 0.0034967,
+        "sig": true
+      },
+      {
+        "label": "Recurrence >=2 Tumors: Synergy (3D Phospho \u2229 PDBe-KB PPI/Drug) vs Structured Bg",
+        "case_hits": 309,
+        "case_n": 764,
+        "case_pct": 40.45,
+        "ctrl_hits": 1052,
+        "ctrl_n": 8589,
+        "ctrl_pct": 12.25,
+        "or": 4.866,
+        "ci_95": [
+          4.154,
+          5.7
+        ],
+        "p_value": 2.7253e-76,
+        "sig": true
+      },
+      {
+        "label": "Hotspot >=5 Tumors: Synergy (3D Phospho \u2229 PDBe-KB PPI/Drug) vs Structured Bg",
+        "case_hits": 135,
+        "case_n": 764,
+        "case_pct": 17.67,
+        "ctrl_hits": 93,
+        "ctrl_n": 8589,
+        "ctrl_pct": 1.08,
+        "or": 19.607,
+        "ci_95": [
+          14.847,
+          25.769
+        ],
+        "p_value": 8.2496e-90,
+        "sig": true
+      }
+    ],
+    "survival_tests": [
+      {
+        "label": "S1: 3D Structured Phosphosite Mutation vs Disordered-Only Mutation (Mutated 100-Gene Cohort)",
+        "km_and_logrank": {
+          "n_case": 3571,
+          "events_case": 1249,
+          "median_os_case_mo": 41.39,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9047
+            },
+            {
+              "month": 12.0,
+              "surv": 0.7909
+            },
+            {
+              "month": 18.0,
+              "surv": 0.6963
+            },
+            {
+              "month": 24.0,
+              "surv": 0.6287
+            },
+            {
+              "month": 36.0,
+              "surv": 0.5338
+            },
+            {
+              "month": 48.0,
+              "surv": 0.4693
+            },
+            {
+              "month": 60.0,
+              "surv": 0.417
+            }
+          ],
+          "n_ctrl": 648,
+          "events_ctrl": 184,
+          "median_os_ctrl_mo": 71.21,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9167
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8128
+            },
+            {
+              "month": 18.0,
+              "surv": 0.7397
+            },
+            {
+              "month": 24.0,
+              "surv": 0.6848
+            },
+            {
+              "month": 36.0,
+              "surv": 0.6351
+            },
+            {
+              "month": 48.0,
+              "surv": 0.5992
+            },
+            {
+              "month": 60.0,
+              "surv": 0.548
+            }
+          ],
+          "logrank_chi2": 11.251,
+          "logrank_p": 0.00079599
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 4174,
+          "n_events": 1426,
+          "n_cancer_strata": 40,
+          "hr": 1.205,
+          "ci_95": [
+            1.021,
+            1.422
+          ],
+          "cox_p": 0.027611,
+          "sig": true
+        }
+      },
+      {
+        "label": "S2: Synergy (3D Phosphosite \u2229 PDBe-KB PPI/Drug) vs Non-Phospho 100-Gene Mutated Patients",
+        "km_and_logrank": {
+          "n_case": 2610,
+          "events_case": 884,
+          "median_os_case_mo": 43.2,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9086
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8003
+            },
+            {
+              "month": 18.0,
+              "surv": 0.7092
+            },
+            {
+              "month": 24.0,
+              "surv": 0.6396
+            },
+            {
+              "month": 36.0,
+              "surv": 0.5433
+            },
+            {
+              "month": 48.0,
+              "surv": 0.4761
+            },
+            {
+              "month": 60.0,
+              "surv": 0.4241
+            }
+          ],
+          "n_ctrl": 6670,
+          "events_ctrl": 2063,
+          "median_os_ctrl_mo": 52.31,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9146
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8054
+            },
+            {
+              "month": 18.0,
+              "surv": 0.7182
+            },
+            {
+              "month": 24.0,
+              "surv": 0.6562
+            },
+            {
+              "month": 36.0,
+              "surv": 0.5823
+            },
+            {
+              "month": 48.0,
+              "surv": 0.5231
+            },
+            {
+              "month": 60.0,
+              "surv": 0.4675
+            }
+          ],
+          "logrank_chi2": 4.667,
+          "logrank_p": 0.030739
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 9161,
+          "n_events": 2937,
+          "n_cancer_strata": 43,
+          "hr": 1.056,
+          "ci_95": [
+            0.974,
+            1.145
+          ],
+          "cox_p": 0.18868,
+          "sig": false
+        }
+      },
+      {
+        "label": "S3 (VUS-Only Patients, Zero Pathogenic Drivers): 3D Phospho/PPI/Drug VUS vs Background VUS",
+        "km_and_logrank": {
+          "n_case": 254,
+          "events_case": 89,
+          "median_os_case_mo": 49.25,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9086
+            },
+            {
+              "month": 12.0,
+              "surv": 0.7626
+            },
+            {
+              "month": 18.0,
+              "surv": 0.6423
+            },
+            {
+              "month": 24.0,
+              "surv": 0.5652
+            },
+            {
+              "month": 36.0,
+              "surv": 0.5427
+            },
+            {
+              "month": 48.0,
+              "surv": 0.5125
+            },
+            {
+              "month": 60.0,
+              "surv": 0.4565
+            }
+          ],
+          "n_ctrl": 588,
+          "events_ctrl": 197,
+          "median_os_ctrl_mo": 48.79,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.9076
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8061
+            },
+            {
+              "month": 18.0,
+              "surv": 0.7143
+            },
+            {
+              "month": 24.0,
+              "surv": 0.6317
+            },
+            {
+              "month": 36.0,
+              "surv": 0.5675
+            },
+            {
+              "month": 48.0,
+              "surv": 0.5141
+            },
+            {
+              "month": 60.0,
+              "surv": 0.4215
+            }
+          ],
+          "logrank_chi2": 0.276,
+          "logrank_p": 0.59905
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 805,
+          "n_events": 276,
+          "n_cancer_strata": 28,
+          "hr": 1.045,
+          "ci_95": [
+            0.8,
+            1.366
+          ],
+          "cox_p": 0.74649,
+          "sig": false
+        }
+      },
+      {
+        "label": "S4 (Commercial-Safe CC0): PDBe-KB 3D PPI / Drug-Pocket Mutation vs Disordered-Only Mutation",
+        "km_and_logrank": {
+          "n_case": 8123,
+          "events_case": 2611,
+          "median_os_case_mo": 46.78,
+          "km_case": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.909
+            },
+            {
+              "month": 12.0,
+              "surv": 0.7984
+            },
+            {
+              "month": 18.0,
+              "surv": 0.7079
+            },
+            {
+              "month": 24.0,
+              "surv": 0.6429
+            },
+            {
+              "month": 36.0,
+              "surv": 0.5603
+            },
+            {
+              "month": 48.0,
+              "surv": 0.4958
+            },
+            {
+              "month": 60.0,
+              "surv": 0.444
+            }
+          ],
+          "n_ctrl": 721,
+          "events_ctrl": 210,
+          "median_os_ctrl_mo": 65.23,
+          "km_ctrl": [
+            {
+              "month": 0.0,
+              "surv": 1.0
+            },
+            {
+              "month": 6.0,
+              "surv": 0.912
+            },
+            {
+              "month": 12.0,
+              "surv": 0.8048
+            },
+            {
+              "month": 18.0,
+              "surv": 0.7322
+            },
+            {
+              "month": 24.0,
+              "surv": 0.6764
+            },
+            {
+              "month": 36.0,
+              "surv": 0.6223
+            },
+            {
+              "month": 48.0,
+              "surv": 0.589
+            },
+            {
+              "month": 60.0,
+              "surv": 0.5412
+            }
+          ],
+          "logrank_chi2": 4.356,
+          "logrank_p": 0.036884
+        },
+        "stratified_cox_adj_cancer_tmb": {
+          "n_patients": 8752,
+          "n_events": 2813,
+          "n_cancer_strata": 44,
+          "hr": 1.168,
+          "ci_95": [
+            1.009,
+            1.353
+          ],
+          "cox_p": 0.037748,
+          "sig": true
+        }
+      }
+    ],
+    "recurrent_blindspot_vus_count": 27,
+    "top_recurrent_blindspot_vus": [
+      {
+        "gene": "TP53",
+        "variant": "Q331H",
+        "pos": 331,
+        "n_tumors": 7,
+        "clinsig": "VUS",
+        "am_score": 0.3988,
+        "plddt": 95.81,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": false,
+        "synergy_aca": true,
+        "synergy_com": false
+      },
+      {
+        "gene": "TP53",
+        "variant": "N131S",
+        "pos": 131,
+        "n_tumors": 4,
+        "clinsig": "VUS",
+        "am_score": 0.1566,
+        "plddt": 97.44,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": true,
+        "synergy_aca": true,
+        "synergy_com": true
+      },
+      {
+        "gene": "CDKN2A",
+        "variant": "S12L",
+        "pos": 12,
+        "n_tumors": 4,
+        "clinsig": "VUS",
+        "am_score": 0.2277,
+        "plddt": 76.31,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": false,
+        "synergy_aca": true,
+        "synergy_com": true
+      },
+      {
+        "gene": "RAF1",
+        "variant": "V537I",
+        "pos": 537,
+        "n_tumors": 4,
+        "clinsig": "VUS",
+        "am_score": 0.3009,
+        "plddt": 98.25,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "TP53",
+        "variant": "R110C",
+        "pos": 110,
+        "n_tumors": 3,
+        "clinsig": "VUS",
+        "am_score": 0.0983,
+        "plddt": 97.81,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": true,
+        "synergy_aca": true,
+        "synergy_com": false
+      },
+      {
+        "gene": "EGFR",
+        "variant": "S306L",
+        "pos": 306,
+        "n_tumors": 3,
+        "clinsig": "VUS",
+        "am_score": 0.5259,
+        "plddt": 87.62,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": false,
+        "synergy_aca": true,
+        "synergy_com": true
+      },
+      {
+        "gene": "TP53",
+        "variant": "R283H",
+        "pos": 283,
+        "n_tumors": 3,
+        "clinsig": "VUS",
+        "am_score": 0.549,
+        "plddt": 96.38,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": false,
+        "synergy_aca": true,
+        "synergy_com": true
+      },
+      {
+        "gene": "FGFR3",
+        "variant": "D722N",
+        "pos": 722,
+        "n_tumors": 3,
+        "clinsig": "VUS",
+        "am_score": 0.1542,
+        "plddt": 91.62,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "MSH6",
+        "variant": "K1013N",
+        "pos": 1013,
+        "n_tumors": 3,
+        "clinsig": "VUS",
+        "am_score": 0.2006,
+        "plddt": 89.0,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "CHEK2",
+        "variant": "R145Q",
+        "pos": 145,
+        "n_tumors": 3,
+        "clinsig": "VUS",
+        "am_score": 0.3001,
+        "plddt": 98.06,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "RAD51C",
+        "variant": "P21A",
+        "pos": 21,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.0853,
+        "plddt": 84.44,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": false,
+        "synergy_aca": true,
+        "synergy_com": true
+      },
+      {
+        "gene": "RAD51C",
+        "variant": "P21S",
+        "pos": 21,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.1409,
+        "plddt": 84.44,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": false,
+        "synergy_aca": true,
+        "synergy_com": true
+      },
+      {
+        "gene": "TP53",
+        "variant": "P152T",
+        "pos": 152,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.4973,
+        "plddt": 96.88,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": true,
+        "synergy_aca": true,
+        "synergy_com": false
+      },
+      {
+        "gene": "TP53",
+        "variant": "D259N",
+        "pos": 259,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.3388,
+        "plddt": 97.44,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": false,
+        "synergy_aca": true,
+        "synergy_com": false
+      },
+      {
+        "gene": "TP53",
+        "variant": "Q144L",
+        "pos": 144,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.344,
+        "plddt": 97.88,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": true,
+        "is_drug_atp": true,
+        "synergy_aca": true,
+        "synergy_com": false
+      },
+      {
+        "gene": "AKT1",
+        "variant": "R174H",
+        "pos": 174,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.0773,
+        "plddt": 94.69,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "FANCA",
+        "variant": "A349V",
+        "pos": 349,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.1225,
+        "plddt": 81.12,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "BTK",
+        "variant": "R490C",
+        "pos": 490,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.2716,
+        "plddt": 74.44,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "JAK2",
+        "variant": "D569Y",
+        "pos": 569,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.3039,
+        "plddt": 80.62,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "MAP2K2",
+        "variant": "G65S",
+        "pos": 65,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.4236,
+        "plddt": 89.81,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": true,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "JAK2",
+        "variant": "V563I",
+        "pos": 563,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.0562,
+        "plddt": 97.62,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "FH",
+        "variant": "T76M",
+        "pos": 76,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.0881,
+        "plddt": 97.94,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "POLE",
+        "variant": "R1508C",
+        "pos": 1508,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.111,
+        "plddt": 88.19,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": false,
+        "aca_phos_any": true,
+        "com_phos_struct": false,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "MSH2",
+        "variant": "K918N",
+        "pos": 918,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.2222,
+        "plddt": 85.25,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      },
+      {
+        "gene": "CDKN2A",
+        "variant": "D14N",
+        "pos": 14,
+        "n_tumors": 2,
+        "clinsig": "VUS",
+        "am_score": 0.2632,
+        "plddt": 83.81,
+        "is_struct": true,
+        "is_disordered": false,
+        "is_exposed": false,
+        "com_phos_any": true,
+        "aca_phos_any": true,
+        "com_phos_struct": true,
+        "aca_phos_struct": true,
+        "aca_phos_disord": false,
+        "is_ppi": false,
+        "is_drug_atp": false,
+        "synergy_aca": false,
+        "synergy_com": false
+      }
+    ]
+  }
+}

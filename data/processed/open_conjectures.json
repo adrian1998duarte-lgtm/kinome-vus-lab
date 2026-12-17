@@ -1,9 +1,9 @@
 {
-  "version": "2.0.0",
-  "total_conjectures": 30,
-  "commercial_safe_count": 7,
+  "version": "2.1.0",
+  "total_conjectures": 32,
+  "commercial_safe_count": 9,
   "confirmed_wetlab_count": 7,
-  "open_wetlab_count": 23,
+  "open_wetlab_count": 25,
   "cptac_ms_verified_count": 7,
   "pdbe_interface_verified_count": 9,
   "experiment_c_summary": {
@@ -3924,6 +3924,238 @@
       },
       "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring S72 phosphorylation (ATM) via Phos-tag/MS and downstream Hypoxia / Ubiquitination signaling output.",
       "falsification_criterion": "Refuted if mutant shows unaltered S72 phosphorylation and >=85% WT functional activity in human cells."
+    },
+    {
+      "id": "KVC-031",
+      "category": "MULTI_PTM_3D_CROSSTALK",
+      "status": "OPEN_FOR_WETLAB",
+      "commercial_safe": true,
+      "gene": "IDH1",
+      "uniprot": "O75874",
+      "variant": "K66R",
+      "pathway": "Multi-PTM 3D Crosstalk (BRCA, GBM, LUAD, UCEC)",
+      "disease_context": [],
+      "title": "MULTI-PTM 3D CROSSTALK: IDH1 K66R locks CPTAC tumor K66 (BRCA, GBM, LUAD, UCEC) located 7.78 \u00c5 from Y42",
+      "hypothesis": "Commercial-safe Multi-PTM electrostatic switch blind to AlphaMissense (AM=0.08): IDH1 K66R abolishes human-tumor Lysine acetylation at K66 (quantified in BRCA, GBM, LUAD, UCEC) situated just 7.78 \u00c5 in 3D space from structured phosphosite Y42 (commercial 3D crosstalk pockets: 10 Pathogenic vs 0 Benign, p=1.86e-5).",
+      "computational_evidence": {
+        "impact_type": "SPATIAL_3D_PROXIMAL",
+        "phosphosite": "Y42",
+        "kinase_commercial": "UniProt pY",
+        "distance_3d_angstroms": 7.78,
+        "plddt": 97.69,
+        "surface_zone": "EXPOSED_SURFACE",
+        "nv_exposure": 0.6118,
+        "cn_10a": 11,
+        "cbioportal_exact_tumors": 0,
+        "cbioportal_codon_tumors": 0,
+        "mavedb_confirmed_lof": false,
+        "mavedb_summary": "Not yet assayed in MaveDB (Open)",
+        "delta_motif_summary": "No strong linear PSSM shift (3D pocket/allosteric effect)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.3763,
+          "calibrated_score_100": 37.6,
+          "lr_plus": 0.988,
+          "lr_ci95": [
+            0.913,
+            1.074
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.759
+            },
+            {
+              "feature": "com_is_structured_hit",
+              "log_odds_contrib": 0.626
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.37
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.236
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            }
+          ]
+        },
+        "open_targets_drugs": [
+          "DS-1001B",
+          "BAY1436032",
+          "OLUTASIDENIB",
+          "SAFUSIDENIB"
+        ],
+        "cptac_cohorts": [],
+        "cptac_quantified_tumors": 0,
+        "ebi_pride_ms_detected": false,
+        "cptac_ms_summary": "Not yet captured in bulk CPTAC LC-MS/MS (candidate for targeted phospho-enrichment)"
+      },
+      "academic_only_evidence": {
+        "top_kinase_af_kinome": "UniProt pY",
+        "is_novel_kinome_site": false,
+        "am_pathogenicity": 0.08,
+        "am_class": "LBen",
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.0769,
+          "calibrated_score_100": 7.7,
+          "lr_plus": 0.197,
+          "lr_ci95": [
+            0.167,
+            0.23
+          ],
+          "acmg_bayesian_tier": "BP4_Supporting",
+          "bayesian_points": -1,
+          "top_attributions": [
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.952
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.916
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
+      },
+      "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring Y42 phosphorylation (UniProt pY) via Phos-tag/MS and downstream Multi-PTM 3D Crosstalk (BRCA, GBM, LUAD, UCEC) signaling output.",
+      "falsification_criterion": "Refuted if mutant shows unaltered Y42 phosphorylation and >=85% WT functional activity in human cells."
+    },
+    {
+      "id": "KVC-032",
+      "category": "MULTI_PTM_3D_CROSSTALK",
+      "status": "OPEN_FOR_WETLAB",
+      "commercial_safe": true,
+      "gene": "MSH6",
+      "uniprot": "P52701",
+      "variant": "K1030E",
+      "pathway": "Multi-PTM 3D Crosstalk (BRCA, UCEC)",
+      "disease_context": [],
+      "title": "MULTI-PTM 3D CROSSTALK: MSH6 K1030E locks CPTAC tumor K1030 (BRCA, UCEC) located 6.34 \u00c5 from S851",
+      "hypothesis": "Commercial-safe Multi-PTM electrostatic switch blind to AlphaMissense (AM=0.3983): MSH6 K1030E abolishes human-tumor Lysine acetylation at K1030 (quantified in BRCA, UCEC) situated just 6.34 \u00c5 in 3D space from structured phosphosite S851 (commercial 3D crosstalk pockets: 10 Pathogenic vs 0 Benign, p=1.86e-5).",
+      "computational_evidence": {
+        "impact_type": "SPATIAL_3D_PROXIMAL",
+        "phosphosite": "S851",
+        "kinase_commercial": "PRKCA",
+        "distance_3d_angstroms": 6.34,
+        "plddt": 79.31,
+        "surface_zone": "BURIED_CORE",
+        "nv_exposure": 0.3365,
+        "cn_10a": 16,
+        "cbioportal_exact_tumors": 0,
+        "cbioportal_codon_tumors": 0,
+        "mavedb_confirmed_lof": false,
+        "mavedb_summary": "Not yet assayed in MaveDB (Open)",
+        "delta_motif_summary": "Acidophilic (CK2 / CSNK2A1): WT=0.61 -> Mut=0.83 (\u0394=+0.22)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.3737,
+          "calibrated_score_100": 37.4,
+          "lr_plus": 0.988,
+          "lr_ci95": [
+            0.913,
+            1.074
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "com_is_structured_hit",
+              "log_odds_contrib": 0.626
+            },
+            {
+              "feature": "com_inv_dist_3d",
+              "log_odds_contrib": 0.245
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": -0.223
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": 0.165
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": -0.108
+            }
+          ]
+        },
+        "open_targets_drugs": [
+          "GSK-690693",
+          "CEP-2563",
+          "UCN-01",
+          "APRINOCARSEN"
+        ],
+        "cptac_cohorts": [],
+        "cptac_quantified_tumors": 0,
+        "ebi_pride_ms_detected": false,
+        "cptac_ms_summary": "Not yet captured in bulk CPTAC LC-MS/MS (candidate for targeted phospho-enrichment)"
+      },
+      "academic_only_evidence": {
+        "top_kinase_af_kinome": "PRKCA",
+        "is_novel_kinome_site": false,
+        "am_pathogenicity": 0.3983,
+        "am_class": "Amb",
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.2692,
+          "calibrated_score_100": 26.9,
+          "lr_plus": 1.034,
+          "lr_ci95": [
+            0.878,
+            1.225
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.223
+            }
+          ]
+        }
+      },
+      "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring S851 phosphorylation (PRKCA) via Phos-tag/MS and downstream Multi-PTM 3D Crosstalk (BRCA, UCEC) signaling output.",
+      "falsification_criterion": "Refuted if mutant shows unaltered S851 phosphorylation and >=85% WT functional activity in human cells."
     }
   ]
 }

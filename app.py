@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.core.analyzer import build_unified_phosphosites
 from src.core.clients_commercial import fetch_uniprot_protein
+from src.core.complex_export import build_complex_export_bundle
 from src.core.live_variant_engine import analyze_user_variants, parse_variant_text_lines
 from src.core.pdbe_kb_client import fetch_pdbe_kb_3d_sites
 from src.core.pdf_report import build_variant_report_pdf
@@ -38,8 +39,8 @@ FIG_DIR = ROOT / "figures"
 
 app = FastAPI(
     title="Kinome-VUS Lab Web Platform",
-    description="3D Structural Proteogenomics, PDBe-KB PPI/Drug Pockets, Calibrated Bayesian ACMG Score v2.0 & Open Conjectures (Dual Commercial CC BY 4.0 / Academic CC BY-NC 4.0)",
-    version="2.0.0",
+    description="3D Structural Proteogenomics, Clinical Survival (>21k Tumors), Multi-PTM Crosstalk, PDBe-KB PPI/Drug, Calibrated Bayesian ACMG v2.1 & 1-Click AF3/Boltz Export",
+    version="2.1.0",
 )
 
 
@@ -66,15 +67,18 @@ def serve_home() -> HTMLResponse:
 def health() -> dict:
     return {
         "status": "ok",
-        "version": "2.0.0",
+        "version": "2.1.0",
         "service": "Kinome-VUS Web Platform",
         "mavedb_genes": ["PTEN", "TP53", "MSH2", "CHEK2", "BRCA1", "VHL"],
         "pdf_report_enabled": True,
+        "af3_boltz_export_enabled": True,
         "conjectures_ready": (PROC_DIR / "open_conjectures.json").exists(),
         "external_replication_ready": (PROC_DIR / "experiment_d_external_replication_50.json").exists(),
         "cptac_ms_ready": (PROC_DIR / "experiment_e_cptac_tumor_phosphoproteomics.json").exists(),
         "pdbe_kb_ready": (PROC_DIR / "experiment_g_pdbe_ppi_and_drug_pockets.json").exists(),
         "calibrated_model_v2_ready": (PROC_DIR / "kinome_v2_calibrated_model.json").exists(),
+        "clinical_survival_ready": (PROC_DIR / "experiment_i1_clinical_survival_and_selection.json").exists(),
+        "ptm_crosstalk_ready": (PROC_DIR / "experiment_i2_ptm_crosstalk_acetyl.json").exists(),
         "academic_report_ready": (PROC_DIR / "academic_report.json").exists(),
         "commercial_report_ready": (PROC_DIR / "commercial_report.json").exists(),
         "experiments_ready": (
@@ -115,6 +119,8 @@ def get_experiments() -> JSONResponse:
         ("experiment_f_cptac_causal", "experiment_f_cptac_causal_invivo.json"),
         ("experiment_g_pdbe_ppi_drug", "experiment_g_pdbe_ppi_and_drug_pockets.json"),
         ("experiment_h_bayesian_v2", "experiment_h_calibrated_bayesian_model.json"),
+        ("experiment_i1_clinical_survival", "experiment_i1_clinical_survival_and_selection.json"),
+        ("experiment_i2_ptm_crosstalk", "experiment_i2_ptm_crosstalk_acetyl.json"),
     ]:
         p = PROC_DIR / fname
         payload[key] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
@@ -299,6 +305,57 @@ def api_report_pdf(req: PdfReportRequest) -> Response:
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
+
+
+@app.get("/api/export/af3")
+def api_export_af3(
+    gene: str = Query(...),
+    variant: str = Query(...),
+    mode: Literal["commercial", "academic"] = Query("commercial"),
+    partner: str | None = Query(None),
+    phosphosite_pos: int | None = Query(None),
+) -> Response:
+    """Download 1-click drag-and-drop AlphaFold 3 Server JSON (WT Unphos + WT Phospho PTM + Mutant)."""
+    try:
+        bundle = build_complex_export_bundle(
+            gene=gene, variant=variant, mode=mode, raw_dir=RAW_DIR,
+            partner_hint=partner, phosphosite_pos=phosphosite_pos,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    payload = json.dumps(bundle["alphafold3_server_json"], indent=2)
+    fname = f"{bundle['filename_stem']}_AlphaFold3.json"
+    return Response(
+        content=payload.encode("utf-8"),
+        media_type="application/json",
+        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
+
+
+@app.get("/api/export/boltz")
+def api_export_boltz(
+    gene: str = Query(...),
+    variant: str = Query(...),
+    mode: Literal["commercial", "academic"] = Query("commercial"),
+    partner: str | None = Query(None),
+    phosphosite_pos: int | None = Query(None),
+    state: Literal["wt", "mut"] = Query("mut"),
+) -> Response:
+    """Download 1-click Boltz-1 YAML complex definition ready for Colab T4 / GPU docking."""
+    try:
+        bundle = build_complex_export_bundle(
+            gene=gene, variant=variant, mode=mode, raw_dir=RAW_DIR,
+            partner_hint=partner, phosphosite_pos=phosphosite_pos,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    yaml_txt = bundle["boltz1_wt_yaml"] if state == "wt" else bundle["boltz1_mut_yaml"]
+    fname = f"{bundle['filename_stem']}_Boltz1_{state.upper()}.yaml"
+    return Response(
+        content=yaml_txt.encode("utf-8"),
+        media_type="text/yaml",
         headers={"Content-Disposition": f'attachment; filename="{fname}"'},
     )
 

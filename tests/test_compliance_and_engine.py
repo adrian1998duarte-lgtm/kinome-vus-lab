@@ -239,21 +239,22 @@ def test_live_mavedb_and_cbioportal():
 def test_fastapi_endpoints_and_commercial_isolation():
     # Health, Home, Overview, Audit, Experiments, SVG Figures
     r_home = CLIENT.get("/")
-    assert r_home.status_code == 200 and "Kinome-VUS Web Platform v2.0" in r_home.text
+    assert r_home.status_code == 200 and "Kinome-VUS Web Platform v2.1" in r_home.text
 
     r_health = CLIENT.get("/api/health")
     assert r_health.status_code == 200
     h = r_health.json()
-    assert h["version"] == "2.0.0" and h["experiments_ready"] is True and h["pdf_report_enabled"] is True
+    assert h["version"] == "2.1.0" and h["experiments_ready"] is True and h["pdf_report_enabled"] is True
+    assert h["af3_boltz_export_enabled"] is True and h["clinical_survival_ready"] is True and h["ptm_crosstalk_ready"] is True
     assert h["conjectures_ready"] is True and h["external_replication_ready"] is True and h["cptac_ms_ready"] is True
     assert h["pdbe_kb_ready"] is True and h["calibrated_model_v2_ready"] is True
     assert "BRCA1" in h["mavedb_genes"] and "VHL" in h["mavedb_genes"]
 
-    # v2.0 Open Conjectures endpoint — STRICT dual-license isolation + PDBe-KB + Calibrated v2 check!
+    # v2.1 Open Conjectures endpoint — STRICT dual-license isolation + PDBe-KB + Multi-PTM + Calibrated v2 check!
     r_cj_com = CLIENT.get("/api/conjectures?mode=commercial")
     assert r_cj_com.status_code == 200
     cj_com = r_cj_com.json()
-    assert cj_com["mode"] == "commercial" and cj_com["total_conjectures"] >= 7
+    assert cj_com["mode"] == "commercial" and cj_com["total_conjectures"] >= 9
     for card in cj_com["conjectures"]:
         assert card["commercial_safe"] is True
         assert "academic_only_evidence" not in card, "COMMERCIAL CONJECTURES LEAKED CC BY-NC!"
@@ -263,11 +264,12 @@ def test_fastapi_endpoints_and_commercial_isolation():
     r_cj_aca = CLIENT.get("/api/conjectures?mode=academic")
     assert r_cj_aca.status_code == 200
     cj_aca = r_cj_aca.json()
-    assert cj_aca["total_conjectures"] >= 30
+    assert cj_aca["total_conjectures"] >= 32
     assert any(c["gene"] == "CDKN1B" and c["variant"] == "Y89D" for c in cj_aca["conjectures"])
     assert any(c["gene"] == "ERBB2" and c["variant"] == "R816H" for c in cj_aca["conjectures"])
     assert any(c["gene"] == "RB1" and c["variant"] == "T774A" for c in cj_aca["conjectures"])
     assert any(c["category"] == "PDBE_PPI_DRUG_SYNERGY" for c in cj_aca["conjectures"])
+    assert any(c["category"] == "MULTI_PTM_3D_CROSSTALK" for c in cj_aca["conjectures"])
 
     for mode in ("academic", "commercial"):
         r_ov = CLIENT.get(f"/api/overview?mode={mode}")
@@ -279,6 +281,7 @@ def test_fastapi_endpoints_and_commercial_isolation():
     assert exp["reviewer_audit"] and exp["experiment_a_surface"] and exp["experiment_b_mavedb"]
     assert exp["experiment_c_phosphomimetic"] and exp["experiment_d_replication50"] and exp["experiment_e_cptac"]
     assert exp["experiment_f_cptac_causal"] and exp["experiment_g_pdbe_ppi_drug"] and exp["experiment_h_bayesian_v2"]
+    assert exp["experiment_i1_clinical_survival"] and exp["experiment_i2_ptm_crosstalk"]
 
     for fname in [
         "fig1_confounder_forest_plot.svg",
@@ -287,10 +290,23 @@ def test_fastapi_endpoints_and_commercial_isolation():
         "fig4_gene_landscape_top20.svg",
         "fig5_replication_and_cptac.svg",
         "fig6_pdbe_and_bayesian_v2.svg",
+        "fig7_clinical_survival_and_ptm_crosstalk.svg",
     ]:
         rf = CLIENT.get(f"/figures/{fname}")
         assert rf.status_code == 200
         ET.fromstring(rf.text)
+
+    # v2.1 1-Click AlphaFold 3 Server JSON & Boltz-1 YAML Complex Export endpoints!
+    r_af3 = CLIENT.get("/api/export/af3?gene=STK11&variant=S307N&mode=commercial&phosphosite_pos=307")
+    assert r_af3.status_code == 200
+    af3_jobs = r_af3.json()
+    assert isinstance(af3_jobs, list) and len(af3_jobs) == 3
+    assert af3_jobs[0]["dialect"] == "alphafoldserver"
+    assert af3_jobs[1]["sequences"][0]["proteinChain"]["modifications"][0]["ptmType"] == "CCD_SEP"
+
+    r_bz = CLIENT.get("/api/export/boltz?gene=CDKN1B&variant=Y89D&mode=commercial&phosphosite_pos=89&state=wt")
+    assert r_bz.status_code == 200 and "ccd: PTR" in r_bz.text and "version: 1" in r_bz.text
+    assert CLIENT.get("/api/export/af3?gene=TP53&variant=INVALID").status_code == 400
 
     # Path traversal / non-SVG rejection
     assert CLIENT.get("/figures/app.py").status_code == 400
@@ -398,4 +414,4 @@ if __name__ == "__main__":
         print(f"Running {fn.__name__}...", end=" ", flush=True)
         fn()
         print("PASS")
-    print(f"\nALL {len(tests)} COMPREHENSIVE v2.0 UNIT, COMPLIANCE, 3D, PDBe-KB, BAYESIAN-V2, MAVEDB, CPTAC, CONJECTURES & PDF API TESTS PASSED!")
+    print(f"\nALL {len(tests)} COMPREHENSIVE v2.1 UNIT, COMPLIANCE, 3D, AF3/BOLTZ, SURVIVAL, MULTI-PTM, PDBe-KB, BAYESIAN-V2 & PDF API TESTS PASSED!")

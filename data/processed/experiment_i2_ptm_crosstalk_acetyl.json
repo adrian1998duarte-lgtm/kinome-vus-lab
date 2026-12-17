@@ -1,0 +1,859 @@
+{
+  "experiment": "Experiment I-2: Multi-PTM 3D Phosphorylation x Lysine Acetylation Crosstalk (492 NCI CPTAC Tumors)",
+  "total_acetyl_cohorts": 5,
+  "total_acetyl_tumors": 492,
+  "cohort_summary": [
+    {
+      "cancer": "BRCA",
+      "study_id": "brca_cptac_2020",
+      "cohort_tumors": 122,
+      "total_acetyl_assays": 9856,
+      "matched_k_sites_150g": 162
+    },
+    {
+      "cancer": "LUAD",
+      "study_id": "luad_cptac_2020",
+      "cohort_tumors": 110,
+      "total_acetyl_assays": 6906,
+      "matched_k_sites_150g": 104
+    },
+    {
+      "cancer": "LUSC",
+      "study_id": "lusc_cptac_2021",
+      "cohort_tumors": 80,
+      "total_acetyl_assays": 2517,
+      "matched_k_sites_150g": 14
+    },
+    {
+      "cancer": "UCEC",
+      "study_id": "ucec_cptac_2020",
+      "cohort_tumors": 81,
+      "total_acetyl_assays": 10862,
+      "matched_k_sites_150g": 181
+    },
+    {
+      "cancer": "GBM",
+      "study_id": "gbm_cptac_2021",
+      "cohort_tumors": 99,
+      "total_acetyl_assays": 12455,
+      "matched_k_sites_150g": 162
+    }
+  ],
+  "total_verified_tumor_acetyl_sites_150g": 264,
+  "genes_with_tumor_acetyl_sites": 46,
+  "total_3d_crosstalk_pairs": 19,
+  "long_range_3d_crosstalk_pairs": 11,
+  "commercial_safe_crosstalk_pairs": 10,
+  "fisher_enrichment_tests": [
+    {
+      "label": "Structured Direct Human-Tumor Ac-K Site (pLDDT >= 70, Commercial CC0)",
+      "path_hit": 10,
+      "n_path": 5673,
+      "path_pct": 0.18,
+      "ben_hit": 3,
+      "n_ben": 11177,
+      "ben_pct": 0.03,
+      "or": 6.577,
+      "ci_95": [
+        1.765,
+        19.853
+      ],
+      "p_value": 0.0017904,
+      "sig": true
+    },
+    {
+      "label": "Structured 3D < 8 A Pocket Around Human-Tumor Ac-K (pLDDT >= 70, CC0)",
+      "path_hit": 122,
+      "n_path": 5673,
+      "path_pct": 2.15,
+      "ben_hit": 59,
+      "n_ben": 11177,
+      "ben_pct": 0.53,
+      "or": 4.142,
+      "ci_95": [
+        3.02,
+        5.63
+      ],
+      "p_value": 1.7866e-20,
+      "sig": true
+    },
+    {
+      "label": "Within pLDDT >= 70 ONLY: 3D < 8 A Human-Tumor Ac-K Pocket (CC0)",
+      "path_hit": 122,
+      "n_path": 4865,
+      "path_pct": 2.51,
+      "ben_hit": 59,
+      "n_ben": 5273,
+      "ben_pct": 1.12,
+      "or": 2.273,
+      "ci_95": [
+        1.656,
+        3.093
+      ],
+      "p_value": 1.5867e-07,
+      "sig": true
+    },
+    {
+      "label": "3D Multi-PTM Crosstalk Pocket (Tumor Ac-K <-> Structured Phospho < 8 A)",
+      "path_hit": 14,
+      "n_path": 5673,
+      "path_pct": 0.25,
+      "ben_hit": 2,
+      "n_ben": 11177,
+      "ben_pct": 0.02,
+      "or": 13.823,
+      "ci_95": [
+        2.991,
+        43.854
+      ],
+      "p_value": 1.3457e-05,
+      "sig": true
+    },
+    {
+      "label": "Within pLDDT >= 70 ONLY: 3D Multi-PTM Phospho-Acetyl Crosstalk Pocket",
+      "path_hit": 14,
+      "n_path": 4865,
+      "path_pct": 0.29,
+      "ben_hit": 2,
+      "n_ben": 5273,
+      "ben_pct": 0.04,
+      "or": 7.606,
+      "ci_95": [
+        1.646,
+        24.135
+      ],
+      "p_value": 0.0016991,
+      "sig": true
+    },
+    {
+      "label": "Commercial-Safe 3D Multi-PTM Crosstalk (Tumor Ac-K <-> Curated pS/pT/pY < 8 A)",
+      "path_hit": 10,
+      "n_path": 5673,
+      "path_pct": 0.18,
+      "ben_hit": 0,
+      "n_ben": 11177,
+      "ben_pct": 0.0,
+      "or": "inf",
+      "ci_95": [
+        2.428,
+        707.439
+      ],
+      "p_value": 1.8614e-05,
+      "sig": true
+    },
+    {
+      "label": "EXPOSED SURFACE ONLY: 3D Multi-PTM Phospho-Acetyl Crosstalk Pocket",
+      "path_hit": 0,
+      "n_path": 571,
+      "path_pct": 0.0,
+      "ben_hit": 0,
+      "n_ben": 1819,
+      "ben_pct": 0.0,
+      "or": "inf",
+      "ci_95": [
+        0.063,
+        160.642
+      ],
+      "p_value": 1.0,
+      "sig": false
+    }
+  ],
+  "top_3d_crosstalk_pairs": [
+    {
+      "gene": "IDH2",
+      "uniprot": "P48735",
+      "acetyl_site": "K106",
+      "acetyl_pos": 106,
+      "phospho_site": "T104",
+      "phospho_pos": 104,
+      "distance_3d": 7.9,
+      "linear_dist": 2,
+      "is_long_range_3d": false,
+      "acetyl_plddt": 98.3,
+      "phospho_plddt": 98.6,
+      "commercial_safe": false,
+      "top_kinase": "ATM",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "LUAD",
+        "LUSC",
+        "UCEC"
+      ]
+    },
+    {
+      "gene": "IDH2",
+      "uniprot": "P48735",
+      "acetyl_site": "K413",
+      "acetyl_pos": 413,
+      "phospho_site": "S365",
+      "phospho_pos": 365,
+      "distance_3d": 3.68,
+      "linear_dist": 48,
+      "is_long_range_3d": true,
+      "acetyl_plddt": 98.2,
+      "phospho_plddt": 98.4,
+      "commercial_safe": false,
+      "top_kinase": "PAK3",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "LUAD",
+        "UCEC"
+      ]
+    },
+    {
+      "gene": "IDH1",
+      "uniprot": "O75874",
+      "acetyl_site": "K66",
+      "acetyl_pos": 66,
+      "phospho_site": "Y42",
+      "phospho_pos": 42,
+      "distance_3d": 7.78,
+      "linear_dist": 24,
+      "is_long_range_3d": true,
+      "acetyl_plddt": 97.7,
+      "phospho_plddt": 98.6,
+      "commercial_safe": true,
+      "top_kinase": "UniProt pY",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "LUAD",
+        "UCEC"
+      ]
+    },
+    {
+      "gene": "FH",
+      "uniprot": "P07954",
+      "acetyl_site": "K94",
+      "acetyl_pos": 94,
+      "phospho_site": "T90",
+      "phospho_pos": 90,
+      "distance_3d": 7.46,
+      "linear_dist": 4,
+      "is_long_range_3d": false,
+      "acetyl_plddt": 98.9,
+      "phospho_plddt": 98.8,
+      "commercial_safe": true,
+      "top_kinase": "DYRK1A",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "UCEC"
+      ]
+    },
+    {
+      "gene": "PIK3R1",
+      "uniprot": "P27986",
+      "acetyl_site": "K448",
+      "acetyl_pos": 448,
+      "phospho_site": "Y580",
+      "phospho_pos": 580,
+      "distance_3d": 4.62,
+      "linear_dist": 132,
+      "is_long_range_3d": true,
+      "acetyl_plddt": 92.2,
+      "phospho_plddt": 90.2,
+      "commercial_safe": true,
+      "top_kinase": "UniProt pY",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM"
+      ]
+    },
+    {
+      "gene": "MSH6",
+      "uniprot": "P52701",
+      "acetyl_site": "K1030",
+      "acetyl_pos": 1030,
+      "phospho_site": "S851",
+      "phospho_pos": 851,
+      "distance_3d": 6.34,
+      "linear_dist": 179,
+      "is_long_range_3d": true,
+      "acetyl_plddt": 79.3,
+      "phospho_plddt": 86.0,
+      "commercial_safe": false,
+      "top_kinase": "PRKCA",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "UCEC"
+      ]
+    },
+    {
+      "gene": "SRC",
+      "uniprot": "P12931",
+      "acetyl_site": "K426",
+      "acetyl_pos": 426,
+      "phospho_site": "Y419",
+      "phospho_pos": 419,
+      "distance_3d": 7.02,
+      "linear_dist": 7,
+      "is_long_range_3d": false,
+      "acetyl_plddt": 75.7,
+      "phospho_plddt": 66.4,
+      "commercial_safe": true,
+      "top_kinase": "UniProt pY",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "LUAD"
+      ]
+    },
+    {
+      "gene": "CTNNB1",
+      "uniprot": "P35222",
+      "acetyl_site": "K671",
+      "acetyl_pos": 671,
+      "phospho_site": "S675",
+      "phospho_pos": 675,
+      "distance_3d": 7.06,
+      "linear_dist": 4,
+      "is_long_range_3d": false,
+      "acetyl_plddt": 81.2,
+      "phospho_plddt": 81.6,
+      "commercial_safe": true,
+      "top_kinase": "PAK1",
+      "cptac_acetyl_cohorts": [
+        "GBM",
+        "UCEC"
+      ]
+    },
+    {
+      "gene": "SMAD2",
+      "uniprot": "Q15796",
+      "acetyl_site": "K46",
+      "acetyl_pos": 46,
+      "phospho_site": "T8",
+      "phospho_pos": 8,
+      "distance_3d": 7.4,
+      "linear_dist": 38,
+      "is_long_range_3d": true,
+      "acetyl_plddt": 91.4,
+      "phospho_plddt": 72.9,
+      "commercial_safe": true,
+      "top_kinase": "CDK1",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "LUAD"
+      ]
+    },
+    {
+      "gene": "SMAD2",
+      "uniprot": "Q15796",
+      "acetyl_site": "K420",
+      "acetyl_pos": 420,
+      "phospho_site": "S417",
+      "phospho_pos": 417,
+      "distance_3d": 4.48,
+      "linear_dist": 3,
+      "is_long_range_3d": false,
+      "acetyl_plddt": 98.2,
+      "phospho_plddt": 98.8,
+      "commercial_safe": false,
+      "top_kinase": "AURKB",
+      "cptac_acetyl_cohorts": [
+        "BRCA"
+      ]
+    },
+    {
+      "gene": "CTNNB1",
+      "uniprot": "P35222",
+      "acetyl_site": "K180",
+      "acetyl_pos": 180,
+      "phospho_site": "S179",
+      "phospho_pos": 179,
+      "distance_3d": 5.1,
+      "linear_dist": 1,
+      "is_long_range_3d": false,
+      "acetyl_plddt": 94.0,
+      "phospho_plddt": 96.1,
+      "commercial_safe": false,
+      "top_kinase": "PRKCA",
+      "cptac_acetyl_cohorts": [
+        "GBM"
+      ]
+    },
+    {
+      "gene": "YAP1",
+      "uniprot": "P46937",
+      "acetyl_site": "K97",
+      "acetyl_pos": 97,
+      "phospho_site": "S94",
+      "phospho_pos": 94,
+      "distance_3d": 5.51,
+      "linear_dist": 3,
+      "is_long_range_3d": false,
+      "acetyl_plddt": 81.1,
+      "phospho_plddt": 80.9,
+      "commercial_safe": false,
+      "top_kinase": "PKN1",
+      "cptac_acetyl_cohorts": [
+        "BRCA"
+      ]
+    },
+    {
+      "gene": "SMAD2",
+      "uniprot": "Q15796",
+      "acetyl_site": "K420",
+      "acetyl_pos": 420,
+      "phospho_site": "T328",
+      "phospho_pos": 328,
+      "distance_3d": 5.66,
+      "linear_dist": 92,
+      "is_long_range_3d": true,
+      "acetyl_plddt": 98.2,
+      "phospho_plddt": 98.6,
+      "commercial_safe": false,
+      "top_kinase": "PRKCA",
+      "cptac_acetyl_cohorts": [
+        "BRCA"
+      ]
+    },
+    {
+      "gene": "PTPN11",
+      "uniprot": "Q06124",
+      "acetyl_site": "K55",
+      "acetyl_pos": 55,
+      "phospho_site": "T42",
+      "phospho_pos": 42,
+      "distance_3d": 5.71,
+      "linear_dist": 13,
+      "is_long_range_3d": true,
+      "acetyl_plddt": 95.4,
+      "phospho_plddt": 97.0,
+      "commercial_safe": false,
+      "top_kinase": "STK3",
+      "cptac_acetyl_cohorts": [
+        "GBM"
+      ]
+    },
+    {
+      "gene": "PTPN11",
+      "uniprot": "Q06124",
+      "acetyl_site": "K70",
+      "acetyl_pos": 70,
+      "phospho_site": "Y62",
+      "phospho_pos": 62,
+      "distance_3d": 5.78,
+      "linear_dist": 8,
+      "is_long_range_3d": true,
+      "acetyl_plddt": 95.7,
+      "phospho_plddt": 94.7,
+      "commercial_safe": true,
+      "top_kinase": "UniProt pY",
+      "cptac_acetyl_cohorts": [
+        "GBM"
+      ]
+    },
+    {
+      "gene": "CSNK2B",
+      "uniprot": "P67870",
+      "acetyl_site": "K208",
+      "acetyl_pos": 208,
+      "phospho_site": "S209",
+      "phospho_pos": 209,
+      "distance_3d": 6.49,
+      "linear_dist": 1,
+      "is_long_range_3d": false,
+      "acetyl_plddt": 79.3,
+      "phospho_plddt": 73.9,
+      "commercial_safe": true,
+      "top_kinase": "CSNK2A1",
+      "cptac_acetyl_cohorts": [
+        "GBM"
+      ]
+    },
+    {
+      "gene": "CDK2",
+      "uniprot": "P24941",
+      "acetyl_site": "K6",
+      "acetyl_pos": 6,
+      "phospho_site": "Y19",
+      "phospho_pos": 19,
+      "distance_3d": 7.48,
+      "linear_dist": 13,
+      "is_long_range_3d": true,
+      "acetyl_plddt": 87.1,
+      "phospho_plddt": 94.6,
+      "commercial_safe": true,
+      "top_kinase": "UniProt pY",
+      "cptac_acetyl_cohorts": [
+        "BRCA"
+      ]
+    },
+    {
+      "gene": "PTPN11",
+      "uniprot": "Q06124",
+      "acetyl_site": "K55",
+      "acetyl_pos": 55,
+      "phospho_site": "S36",
+      "phospho_pos": 36,
+      "distance_3d": 7.56,
+      "linear_dist": 19,
+      "is_long_range_3d": true,
+      "acetyl_plddt": 95.4,
+      "phospho_plddt": 91.5,
+      "commercial_safe": false,
+      "top_kinase": "PRKAA1",
+      "cptac_acetyl_cohorts": [
+        "GBM"
+      ]
+    },
+    {
+      "gene": "EGFR",
+      "uniprot": "P00533",
+      "acetyl_site": "K846",
+      "acetyl_pos": 846,
+      "phospho_site": "Y998",
+      "phospho_pos": 998,
+      "distance_3d": 7.58,
+      "linear_dist": 152,
+      "is_long_range_3d": true,
+      "acetyl_plddt": 86.2,
+      "phospho_plddt": 44.5,
+      "commercial_safe": true,
+      "top_kinase": "UniProt pY",
+      "cptac_acetyl_cohorts": [
+        "GBM"
+      ]
+    }
+  ],
+  "am_blindspot_crosstalk_vus_count": 16,
+  "top_am_blindspot_crosstalk_vus": [
+    {
+      "gene": "IDH1",
+      "uniprot": "O75874",
+      "variant": "K66R",
+      "plddt": 97.69,
+      "nv_exposure": 0.6118,
+      "is_exposed": true,
+      "am_score": 0.08,
+      "direct_acetyl_hit": true,
+      "acetyl_site": "K66",
+      "phospho_site": "Y42",
+      "ptm_pair_dist_3d": 7.78,
+      "top_kinase": "UniProt pY",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "LUAD",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "MSH6",
+      "uniprot": "P52701",
+      "variant": "K1030E",
+      "plddt": 79.31,
+      "nv_exposure": 0.3365,
+      "is_exposed": false,
+      "am_score": 0.3983,
+      "direct_acetyl_hit": true,
+      "acetyl_site": "K1030",
+      "phospho_site": "S851",
+      "ptm_pair_dist_3d": 6.34,
+      "top_kinase": "PRKCA",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "EGFR",
+      "uniprot": "P00533",
+      "variant": "K846R",
+      "plddt": 86.19,
+      "nv_exposure": 0.2783,
+      "is_exposed": false,
+      "am_score": 0.1748,
+      "direct_acetyl_hit": true,
+      "acetyl_site": "K846",
+      "phospho_site": "Y998",
+      "ptm_pair_dist_3d": 7.58,
+      "top_kinase": "UniProt pY",
+      "cptac_acetyl_cohorts": [
+        "GBM"
+      ],
+      "pdbe_is_ppi": true,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "IDH1",
+      "uniprot": "O75874",
+      "variant": "E62A",
+      "plddt": 98.12,
+      "nv_exposure": 0.4959,
+      "is_exposed": true,
+      "am_score": 0.092,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K66",
+      "phospho_site": "Y42",
+      "ptm_pair_dist_3d": 7.78,
+      "top_kinase": "UniProt pY",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "LUAD",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "IDH1",
+      "uniprot": "O75874",
+      "variant": "E62K",
+      "plddt": 98.12,
+      "nv_exposure": 0.4959,
+      "is_exposed": true,
+      "am_score": 0.1219,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K66",
+      "phospho_site": "Y42",
+      "ptm_pair_dist_3d": 7.78,
+      "top_kinase": "UniProt pY",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "LUAD",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "FH",
+      "uniprot": "P07954",
+      "variant": "T90I",
+      "plddt": 98.81,
+      "nv_exposure": 0.4661,
+      "is_exposed": true,
+      "am_score": 0.0505,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K94",
+      "phospho_site": "T90",
+      "ptm_pair_dist_3d": 7.46,
+      "top_kinase": "DYRK1A",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "FH",
+      "uniprot": "P07954",
+      "variant": "T90A",
+      "plddt": 98.81,
+      "nv_exposure": 0.4661,
+      "is_exposed": true,
+      "am_score": 0.0592,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K94",
+      "phospho_site": "T90",
+      "ptm_pair_dist_3d": 7.46,
+      "top_kinase": "DYRK1A",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "IDH2",
+      "uniprot": "P48735",
+      "variant": "Y107C",
+      "plddt": 98.44,
+      "nv_exposure": 0.2909,
+      "is_exposed": false,
+      "am_score": 0.2803,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K106",
+      "phospho_site": "T104",
+      "ptm_pair_dist_3d": 7.9,
+      "top_kinase": "ATM",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "LUAD",
+        "LUSC",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "FH",
+      "uniprot": "P07954",
+      "variant": "P91A",
+      "plddt": 98.75,
+      "nv_exposure": 0.2646,
+      "is_exposed": false,
+      "am_score": 0.0486,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K94",
+      "phospho_site": "T90",
+      "ptm_pair_dist_3d": 7.46,
+      "top_kinase": "DYRK1A",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "FH",
+      "uniprot": "P07954",
+      "variant": "P91L",
+      "plddt": 98.75,
+      "nv_exposure": 0.2646,
+      "is_exposed": false,
+      "am_score": 0.2328,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K94",
+      "phospho_site": "T90",
+      "ptm_pair_dist_3d": 7.46,
+      "top_kinase": "DYRK1A",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "FH",
+      "uniprot": "P07954",
+      "variant": "I93M",
+      "plddt": 98.88,
+      "nv_exposure": 0.1078,
+      "is_exposed": false,
+      "am_score": 0.4296,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K94",
+      "phospho_site": "T90",
+      "ptm_pair_dist_3d": 7.46,
+      "top_kinase": "DYRK1A",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "FH",
+      "uniprot": "P07954",
+      "variant": "G130D",
+      "plddt": 98.38,
+      "nv_exposure": 0.3805,
+      "is_exposed": false,
+      "am_score": 0.4778,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K94",
+      "phospho_site": "T90",
+      "ptm_pair_dist_3d": 7.46,
+      "top_kinase": "DYRK1A",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "GBM",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "MSH6",
+      "uniprot": "P52701",
+      "variant": "E847D",
+      "plddt": 83.5,
+      "nv_exposure": 0.3091,
+      "is_exposed": false,
+      "am_score": 0.1779,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K1030",
+      "phospho_site": "S851",
+      "ptm_pair_dist_3d": 6.34,
+      "top_kinase": "PRKCA",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "MSH6",
+      "uniprot": "P52701",
+      "variant": "E847G",
+      "plddt": 83.5,
+      "nv_exposure": 0.3091,
+      "is_exposed": false,
+      "am_score": 0.2565,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K1030",
+      "phospho_site": "S851",
+      "ptm_pair_dist_3d": 6.34,
+      "top_kinase": "PRKCA",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "MSH6",
+      "uniprot": "P52701",
+      "variant": "S851C",
+      "plddt": 86.0,
+      "nv_exposure": 0.1496,
+      "is_exposed": false,
+      "am_score": 0.3482,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K1030",
+      "phospho_site": "S851",
+      "ptm_pair_dist_3d": 6.34,
+      "top_kinase": "PRKCA",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    },
+    {
+      "gene": "MSH6",
+      "uniprot": "P52701",
+      "variant": "S851N",
+      "plddt": 86.0,
+      "nv_exposure": 0.1496,
+      "is_exposed": false,
+      "am_score": 0.4984,
+      "direct_acetyl_hit": false,
+      "acetyl_site": "K1030",
+      "phospho_site": "S851",
+      "ptm_pair_dist_3d": 6.34,
+      "top_kinase": "PRKCA",
+      "cptac_acetyl_cohorts": [
+        "BRCA",
+        "UCEC"
+      ],
+      "pdbe_is_ppi": false,
+      "pdbe_is_drug_pocket": false
+    }
+  ]
+}

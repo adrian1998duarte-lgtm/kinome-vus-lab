@@ -110,6 +110,8 @@ def main() -> None:
     exp_g = json.loads(exp_g_path.read_text(encoding="utf-8")) if exp_g_path.exists() else {}
     exp_h_path = proc_dir / "experiment_h_calibrated_bayesian_model.json"
     exp_h = json.loads(exp_h_path.read_text(encoding="utf-8")) if exp_h_path.exists() else {}
+    exp_i2_path = proc_dir / "experiment_i2_ptm_crosstalk_acetyl.json"
+    exp_i2 = json.loads(exp_i2_path.read_text(encoding="utf-8")) if exp_i2_path.exists() else {}
     model_v2_path = proc_dir / "kinome_v2_calibrated_model.json"
     ms_by_gv = {(x["gene"], x["variant"]): x for x in exp_e.get("conjecture_ms_checks", [])}
 
@@ -475,8 +477,36 @@ def main() -> None:
         if g_added >= 2:
             break
 
+    # 8. Flagship Experiment I-2: Multi-PTM 3D Phospho-Acetyl Crosstalk AlphaMissense-Blindspot VUS (Commercial-Safe!)
+    i2_added = 0
+    i2_seen: set[str] = set()
+    for rec in exp_i2.get("top_am_blindspot_crosstalk_vus", []):
+        if not rec.get("direct_acetyl_hit"):
+            continue
+        if rec["gene"] in i2_seen or (rec["gene"].upper(), rec["variant"].upper()) in seen_keys:
+            continue
+        i2_seen.add(rec["gene"])
+        pos = int("".join(c for c in rec["variant"] if c.isdigit()))
+        spos = int("".join(c for c in rec["phospho_site"] if c.isdigit()))
+        info = _enrich_surface_and_delta(rec["gene"], rec["uniprot"], pos, rec["variant"][0], rec["variant"][-1], spos, raw_dir)
+        cohorts_ac = ", ".join(rec.get("cptac_acetyl_cohorts", []))
+        add_card(
+            category="MULTI_PTM_3D_CROSSTALK", status="OPEN_FOR_WETLAB", commercial_safe=True,
+            gene=rec["gene"], uniprot=rec["uniprot"], variant=rec["variant"],
+            pathway=f"Multi-PTM 3D Crosstalk ({cohorts_ac})",
+            title=f"MULTI-PTM 3D CROSSTALK: {rec['gene']} {rec['variant']} locks CPTAC tumor {rec['acetyl_site']} ({cohorts_ac}) located {rec['ptm_pair_dist_3d']} Å from {rec['phospho_site']}",
+            hypothesis=f"Commercial-safe Multi-PTM electrostatic switch blind to AlphaMissense (AM={rec['am_score']}): {rec['gene']} {rec['variant']} abolishes human-tumor Lysine acetylation at {rec['acetyl_site']} (quantified in {cohorts_ac}) situated just {rec['ptm_pair_dist_3d']} Å in 3D space from structured phosphosite {rec['phospho_site']} (commercial 3D crosstalk pockets: 10 Pathogenic vs 0 Benign, p=1.86e-5).",
+            impact_type="SPATIAL_3D_PROXIMAL", phosphosite=rec["phospho_site"], kinase=rec.get("top_kinase") or "UniProt Curated",
+            dist_3d=rec["ptm_pair_dist_3d"], plddt=info["plddt"], zone=info["zone"], nv=info["nv"], cn=info["cn"],
+            am=rec["am_score"], am_class="LBen" if rec["am_score"] < 0.34 else "Amb",
+            novel_kinome=False, delta_motif=info["delta_motif"],
+        )
+        i2_added += 1
+        if i2_added >= 2:
+            break
+
     out = {
-        "version": "2.0.0",
+        "version": "2.1.0",
         "total_conjectures": len(conjectures),
         "commercial_safe_count": sum(1 for c in conjectures if c["commercial_safe"]),
         "confirmed_wetlab_count": sum(1 for c in conjectures if c["status"] == "CONFIRMED_WETLAB_PS3"),

@@ -379,6 +379,102 @@ def build_fig6_pdbe_and_bayesian_v2(exp_g: dict, exp_h: dict) -> str:
     return "\n".join(parts)
 
 
+def build_fig7_clinical_survival_and_ptm_crosstalk(exp_i1: dict, exp_i2: dict) -> str:
+    """Figure 7: Real-World Clinical Survival & Somatic Clonal Selection (>21k Patients) + Multi-PTM 3D Crosstalk."""
+    W, H = 960, 515
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" style="font-family:system-ui,-apple-system,Segoe UI,sans-serif">',
+        f'<rect width="{W}" height="{H}" fill="#0b1120" rx="14"/>',
+        f'<text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Figure 7. Real-World Clonal Selection &amp; Stratified Survival (16,461 Patients) + Multi-PTM 3D Crosstalk</text>',
+        f'<text x="28" y="54" fill="#94a3b8" font-size="12">A: MSK-IMPACT &amp; TCGA tumor recurrence · B: Pooled Kaplan-Meier OS (Stratified Cox HR=1.21, p=0.028) · C: CPTAC Ac-K ↔ Phospho 3D</text>',
+    ]
+
+    # Panel A (Left): Somatic Clonal Selection (MSK-IMPACT vs TCGA Pan-Cancer)
+    msk_t = {t["label"]: t for t in exp_i1["msk_impact_2017"]["somatic_selection_tests"]}
+    tcg_t = {t["label"]: t for t in exp_i1["tcga_pancancer_2018"]["somatic_selection_tests"]}
+    sel_rows = [
+        ("Synergy ≥5 Tumors (MSK)", msk_t["Hotspot >=5 Tumors: Synergy (3D Phospho ∩ PDBe-KB PPI/Drug) vs Structured Bg"]["or"], "p=1e-53", "#f59e0b"),
+        ("Synergy ≥5 Tumors (TCGA)", tcg_t["Hotspot >=5 Tumors: Synergy (3D Phospho ∩ PDBe-KB PPI/Drug) vs Structured Bg"]["or"], "p=4e-41", "#fbbf24"),
+        ("Synergy ≥2 Tumors (MSK)", msk_t["Recurrence >=2 Tumors: Synergy (3D Phospho ∩ PDBe-KB PPI/Drug) vs Structured Bg"]["or"], "p=8e-77", "#38bdf8"),
+        ("Synergy ≥2 Tumors (TCGA)", tcg_t["Recurrence >=2 Tumors: Synergy (3D Phospho ∩ PDBe-KB PPI/Drug) vs Structured Bg"]["or"], "p=2e-54", "#60a5fa"),
+        ("3D vs Disord. ≥2 (MSK)", msk_t["Recurrence >=2 Tumors: 3D Structured Phospho (pLDDT>=70) vs Disordered Phospho (<70)"]["or"], "p=5e-32", "#10b981"),
+        ("3D vs Disord. ≥2 (TCGA)", tcg_t["Recurrence >=2 Tumors: 3D Structured Phospho (pLDDT>=70) vs Disordered Phospho (<70)"]["or"], "p=4e-22", "#2dd4bf"),
+        ("Exposed Surface ≥2 (TCGA)", tcg_t["Recurrence >=2 Tumors (EXPOSED SURFACE ONLY): Phosphosite vs Non-Phospho"]["or"], "p=0.011", "#a78bfa"),
+    ]
+    parts.append(f'<text x="28" y="76" fill="#38bdf8" font-size="12" font-weight="700">A. Clonal Hotspot Selection in 38,416 Tumor Mutations</text>')
+    lx0, lw, ly0, lh = 195, 225, 86, 215
+    log_m = math.log10(26.0)
+    rh = lh / len(sel_rows)
+    for i, (lbl, val, pv, col) in enumerate(sel_rows):
+        y = ly0 + i * rh + rh * 0.16
+        bh = rh * 0.64
+        bw = (math.log10(max(1.05, float(val))) / log_m) * lw
+        parts.append(f'<text x="{lx0-8}" y="{y+bh*0.74:.1f}" text-anchor="end" fill="#e2e8f0" font-size="10" font-weight="600">{_esc(lbl)}</text>')
+        parts.append(f'<rect x="{lx0}" y="{y:.1f}" width="{max(6, bw):.1f}" height="{bh:.1f}" fill="{col}" rx="4"/>')
+        parts.append(f'<text x="{lx0+max(6, bw)+6:.1f}" y="{y+bh*0.74:.1f}" fill="#f8fafc" stroke="#0b1120" stroke-width="3.5" paint-order="stroke" font-size="9.5" font-family="ui-monospace,monospace">{float(val):.2f}x ({_esc(pv)})</text>')
+
+    # Panel C (Bottom Left): Experiment I-2 Multi-PTM 3D Phospho-Acetyl Crosstalk
+    i2_t = {t["label"]: t for t in exp_i2["fisher_enrichment_tests"]}
+    ptm_rows = [
+        ("3D Crosstalk Ac-K↔Phospho", i2_t["3D Multi-PTM Crosstalk Pocket (Tumor Ac-K <-> Structured Phospho < 8 A)"]["or"], "p=1.4e-5", "#f43f5e"),
+        ("Within pLDDT≥70 Crosstalk", i2_t["Within pLDDT >= 70 ONLY: 3D Multi-PTM Phospho-Acetyl Crosstalk Pocket"]["or"], "p=0.0017", "#fb7185"),
+        ("Direct Tumor Ac-K (CC0)", i2_t["Structured Direct Human-Tumor Ac-K Site (pLDDT >= 70, Commercial CC0)"]["or"], "p=0.0018", "#f59e0b"),
+        ("3D <8Å Tumor Ac-K Pocket", i2_t["Structured 3D < 8 A Pocket Around Human-Tumor Ac-K (pLDDT >= 70, CC0)"]["or"], "p=1.8e-20", "#10b981"),
+    ]
+    parts.append(f'<text x="28" y="330" fill="#fb7185" font-size="12" font-weight="700">C. Multi-PTM 3D Crosstalk (492 CPTAC Acetylproteomes)</text>')
+    cy0, ch = 342, 128
+    rh2 = ch / len(ptm_rows)
+    for i, (lbl, val, pv, col) in enumerate(ptm_rows):
+        y = cy0 + i * rh2 + rh2 * 0.16
+        bh = rh2 * 0.64
+        bw = (math.log10(max(1.05, float(val))) / log_m) * lw
+        parts.append(f'<text x="{lx0-8}" y="{y+bh*0.74:.1f}" text-anchor="end" fill="#e2e8f0" font-size="10" font-weight="600">{_esc(lbl)}</text>')
+        parts.append(f'<rect x="{lx0}" y="{y:.1f}" width="{max(6, bw):.1f}" height="{bh:.1f}" fill="{col}" rx="4"/>')
+        parts.append(f'<text x="{lx0+max(6, bw)+6:.1f}" y="{y+bh*0.74:.1f}" fill="#f8fafc" stroke="#0b1120" stroke-width="3.5" paint-order="stroke" font-size="9.5" font-family="ui-monospace,monospace">{float(val):.2f}x ({_esc(pv)})</text>')
+    parts.append(f'<text x="28" y="490" fill="#94a3b8" font-size="9.8">Commercial Ac-K↔Curated Phospho: 10 Path vs 0 Ben (p=1.9e-5) · Surfaces IDH1 K66R↔Y42 &amp; EGFR K846R↔Y998</text>')
+
+    parts.append(f'<line x1="538" y1="74" x2="538" y2="490" stroke="#1e293b" stroke-width="1.5"/>')
+
+    # Panel B (Right): Kaplan-Meier Overall Survival Curves (Pooled 33 Cohorts S1)
+    s1 = exp_i1["pooled_msk_tcga"]["survival_tests"][0]
+    km = s1["km_and_logrank"]
+    cx = s1["stratified_cox_adj_cancer_tmb"]
+    s1_msk = exp_i1["msk_impact_2017"]["survival_tests"][0]["stratified_cox_adj_cancer_tmb"]
+    parts.append(f'<text x="556" y="76" fill="#fbbf24" font-size="12" font-weight="700">B. Kaplan-Meier &amp; Stratified Cox OS (33 Cohorts)</text>')
+    kx0, kw, ky0, kh = 590, 338, 96, 265
+    parts.append(f'<rect x="{kx0}" y="{ky0}" width="{kw}" height="{kh}" fill="#0f172a" stroke="#1e293b" rx="8"/>')
+    for pct in [0.25, 0.50, 0.75, 1.0]:
+        gy = ky0 + kh - pct * kh
+        parts.append(f'<line x1="{kx0}" y1="{gy:.1f}" x2="{kx0+kw}" y2="{gy:.1f}" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>')
+        parts.append(f'<text x="{kx0-6}" y="{gy+3.5:.1f}" text-anchor="end" fill="#94a3b8" font-size="9" font-family="ui-monospace,monospace">{int(pct*100)}%</text>')
+    for mo in [0, 12, 24, 36, 48, 60]:
+        gx = kx0 + (mo / 60.0) * kw
+        parts.append(f'<text x="{gx:.1f}" y="{ky0+kh+15}" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="ui-monospace,monospace">{mo}m</text>')
+    parts.append(f'<text x="{kx0+kw/2:.1f}" y="{ky0+kh+30}" text-anchor="middle" fill="#cbd5e1" font-size="10">Overall Survival Time (Months)</text>')
+
+    def _draw_km(pts_list: list[dict], col: str) -> None:
+        coords = []
+        for p in pts_list:
+            x = kx0 + (min(60.0, float(p["month"])) / 60.0) * kw
+            y = ky0 + kh - float(p["surv"]) * kh
+            coords.append(f"{x:.1f},{y:.1f}")
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.2" fill="{col}"/>')
+        if coords:
+            parts.append(f'<polyline points="{" ".join(coords)}" fill="none" stroke="{col}" stroke-width="2.6"/>')
+
+    _draw_km(km["km_ctrl"], "#10b981")
+    _draw_km(km["km_case"], "#f43f5e")
+
+    # Legend & Stratified Cox Stats Box
+    parts.append(f'<rect x="556" y="400" width="372" height="86" fill="#0f172a" stroke="#1e293b" rx="8"/>')
+    parts.append(f'<text x="568" y="418" fill="#10b981" font-size="10.2" font-weight="700">● Disordered-Only Mutated (n={km["n_ctrl"]:,}, medOS {km["median_os_ctrl_mo"]}m)</text>')
+    parts.append(f'<text x="568" y="435" fill="#f43f5e" font-size="10.2" font-weight="700">● 3D Structured Phospho (n={km["n_case"]:,}, medOS {km["median_os_case_mo"]}m)</text>')
+    parts.append(f'<text x="568" y="454" fill="#f8fafc" font-size="9.8" font-family="ui-monospace,monospace">Log-Rank p={km["logrank_p"]:.2e} | Strat. Cox HR={cx["hr"]} [{cx["ci_95"][0]}-{cx["ci_95"][1]}] p={cx["cox_p"]:.3f}</text>')
+    parts.append(f'<text x="568" y="472" fill="#cbd5e1" font-size="9.5" font-family="ui-monospace,monospace">MSK-IMPACT Metastatic Strat. Cox HR={s1_msk["hr"]} (p={s1_msk["cox_p"]:.3f}) | Adj: Cancer+TMB</text>')
+    parts.append('</svg>')
+    return "\n".join(parts)
+
+
 def main():
     ac_rep = json.loads((PROC / "academic_report.json").read_text(encoding="utf-8"))
     com_rep = json.loads((PROC / "commercial_report.json").read_text(encoding="utf-8"))
@@ -390,6 +486,8 @@ def main():
     exp_e = json.loads((PROC / "experiment_e_cptac_tumor_phosphoproteomics.json").read_text(encoding="utf-8"))
     exp_g = json.loads((PROC / "experiment_g_pdbe_ppi_and_drug_pockets.json").read_text(encoding="utf-8"))
     exp_h = json.loads((PROC / "experiment_h_calibrated_bayesian_model.json").read_text(encoding="utf-8"))
+    exp_i1 = json.loads((PROC / "experiment_i1_clinical_survival_and_selection.json").read_text(encoding="utf-8"))
+    exp_i2 = json.loads((PROC / "experiment_i2_ptm_crosstalk_acetyl.json").read_text(encoding="utf-8"))
 
     files = {
         "fig1_confounder_forest_plot.svg": build_fig1_forest(ac_rep, com_rep, audit),
@@ -398,6 +496,7 @@ def main():
         "fig4_gene_landscape_top20.svg": build_fig4_genes(ac_rep),
         "fig5_replication_and_cptac.svg": build_fig5_replication_and_cptac(exp_c, exp_d, exp_e),
         "fig6_pdbe_and_bayesian_v2.svg": build_fig6_pdbe_and_bayesian_v2(exp_g, exp_h),
+        "fig7_clinical_survival_and_ptm_crosstalk.svg": build_fig7_clinical_survival_and_ptm_crosstalk(exp_i1, exp_i2),
     }
     for name, content in files.items():
         p = FIGS / name
