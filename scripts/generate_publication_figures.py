@@ -286,6 +286,99 @@ def build_fig5_replication_and_cptac(exp_c: dict, exp_d: dict, exp_e: dict) -> s
     return "\n".join(parts)
 
 
+def build_fig6_pdbe_and_bayesian_v2(exp_g: dict, exp_h: dict) -> str:
+    """Figure 6: Experiment G (PDBe-KB 3D PPI & Drug Pockets Synergy) + Experiment H (Calibrated Bayesian v2.0)."""
+    W, H = 960, 510
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" style="font-family:system-ui,-apple-system,Segoe UI,sans-serif">',
+        f'<rect width="{W}" height="{H}" fill="#0b1120" rx="14"/>',
+        f'<text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Figure 6. PDBe-KB 3D PPI/Drug Pockets (Exp. G) &amp; Calibrated Bayesian ACMG Score v2.0 (Exp. H)</text>',
+        f'<text x="28" y="54" fill="#94a3b8" font-size="12">Left: Experimental 3D interface/drug enrichment &amp; joint multivariable OR (150 genes, CC0) · Right: Zero-leakage AUROC &amp; ClinGen LR+</text>',
+    ]
+
+    # Left panel: Experiment G bars (log-scale OR)
+    g_tests = {t["label"]: t for t in exp_g["pooled_150_genes"]["fisher_tests"]}
+    g_lr = exp_g["pooled_150_genes"]["joint_logistic_commercial"]["terms"]
+    left_rows = [
+        ("3D ATP / Cofactor Pocket (CC0)", g_tests["Experimental 3D ATP/Cofactor Pocket (All Regions, Commercial CC0)"]["or"], "p=9e-153", "#10b981"),
+        ("3D Drug / Inhibitor Pocket (CC0)", g_tests["Experimental 3D Drug/Inhibitor Pocket (All Regions, Commercial CC0)"]["or"], "p=9e-278", "#14b8a6"),
+        ("Exposed Surface Drug/ATP Pocket", g_tests["EXPOSED SURFACE ONLY: Drug / ATP Binding Pocket"]["or"], "p=1e-40", "#2dd4bf"),
+        ("Synergy: Phospho 3D ∩ PPI/Drug", g_tests["SYNERGY (Commercial-Safe): 3D Structured Phosphosite ∩ (PPI or Drug/ATP Pocket)"]["or"], "p=3e-31", "#f59e0b"),
+        ("Joint Adj. Drug/ATP (n=15,296)", g_lr["pdbe_drug_or_atp"]["adj_or"], "p<1e-16", "#38bdf8"),
+        ("Exposed Surface 3D PPI (51.3%)", g_tests["EXPOSED SURFACE ONLY (NV >= 0.45, CN <= 14): Biological 3D PPI Interface"]["or"], "p=4e-39", "#a78bfa"),
+        ("Joint Adj. 3D Phospho (Comm.)", g_lr["phospho_3d"]["adj_or"], "p=0.0012", "#60a5fa"),
+        ("Joint Adj. 3D PPI Bio (Comm.)", g_lr["pdbe_ppi_bio"]["adj_or"], "p<1e-16", "#c084fc"),
+    ]
+    lx0, lw, ly0, lh = 210, 235, 86, 372
+    log_max = math.log10(32.0)
+    parts.append(f'<text x="28" y="76" fill="#2dd4bf" font-size="12" font-weight="700">A. PDBe-KB 3D Interfaces &amp; Synergy (OR, log)</text>')
+    rh = lh / len(left_rows)
+    for i, (lbl, val, pv, col) in enumerate(left_rows):
+        y = ly0 + i * rh + rh * 0.20
+        bh = rh * 0.56
+        bw = (math.log10(max(1.05, float(val))) / log_max) * lw
+        parts.append(f'<text x="{lx0-8}" y="{y+bh*0.72:.1f}" text-anchor="end" fill="#e2e8f0" font-size="10.2" font-weight="600">{_esc(lbl)}</text>')
+        parts.append(f'<rect x="{lx0}" y="{y:.1f}" width="{max(6, bw):.1f}" height="{bh:.1f}" fill="{col}" rx="4"/>')
+        parts.append(f'<text x="{lx0+max(6, bw)+6:.1f}" y="{y+bh*0.72:.1f}" fill="#f8fafc" stroke="#0b1120" stroke-width="3.5" paint-order="stroke" font-size="9.8" font-family="ui-monospace,monospace">{float(val):.2f}x ({_esc(pv)})</text>')
+
+    parts.append(f'<line x1="538" y1="74" x2="538" y2="472" stroke="#1e293b" stroke-width="1.5"/>')
+
+    # Right Top: Model Comparison (CV-100 vs Locked External 50-Gene AUROC)
+    mc = exp_h["model_comparison"]
+    models = [
+        ("1D Linear ±7aa", mc["baseline_linear_1d"]["cv_metrics"]["auroc"], mc["baseline_linear_1d"]["external_50_metrics"]["auroc"], "#64748b"),
+        ("Commercial v2 (CC0)", mc["commercial_nonlinear_v2"]["cv_metrics"]["auroc"], mc["commercial_linear_v2"]["external_50_metrics"]["auroc"], "#10b981"),
+        ("AlphaMissense Only", mc["alphamissense_alone"]["cv_metrics"]["auroc"], mc["alphamissense_alone"]["external_50_metrics"]["auroc"], "#94a3b8"),
+        ("Academic Fusion v2", mc["academic_fusion_v2"]["cv_metrics"]["auroc"], mc["academic_fusion_v2"]["external_50_metrics"]["auroc"], "#38bdf8"),
+    ]
+    parts.append(f'<text x="556" y="76" fill="#38bdf8" font-size="12" font-weight="700">B. Zero-Leakage AUROC (CV-100 vs Locked EXT-50)</text>')
+    rx0, rw, ry0 = 678, 190, 92
+    for i, (mlbl, auc_cv, auc_ex, col) in enumerate(models):
+        y = ry0 + i * 38
+        parts.append(f'<text x="{rx0-8}" y="{y+16:.1f}" text-anchor="end" fill="#e2e8f0" font-size="10.2" font-weight="600">{_esc(mlbl)}</text>')
+        w_cv = max(4.0, ((auc_cv - 0.35) / 0.65) * rw)
+        w_ex = max(4.0, ((auc_ex - 0.35) / 0.65) * rw)
+        parts.append(f'<rect x="{rx0}" y="{y+1:.1f}" width="{w_cv:.1f}" height="10" fill="{col}" rx="3"/>')
+        parts.append(f'<text x="{rx0+w_cv+5:.1f}" y="{y+9.5:.1f}" fill="#f8fafc" font-size="9.2" font-family="ui-monospace,monospace">CV {auc_cv:.3f}</text>')
+        parts.append(f'<rect x="{rx0}" y="{y+14:.1f}" width="{w_ex:.1f}" height="10" fill="{col}" fill-opacity="0.55" rx="3"/>')
+        parts.append(f'<text x="{rx0+w_ex+5:.1f}" y="{y+22.5:.1f}" fill="#cbd5e1" font-size="9.2" font-family="ui-monospace,monospace">EXT {auc_ex:.3f}</text>')
+
+    # Right Bottom: ClinGen / Pejaver Bayesian LR+ Calibration Curve (Commercial-Safe vs Academic Fusion)
+    parts.append(f'<text x="556" y="268" fill="#fbbf24" font-size="12" font-weight="700">C. ClinGen Bayesian LR+ Calibration (Pejaver 2022)</text>')
+    cx0, cw, cy0, ch = 595, 330, 286, 162
+    parts.append(f'<rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" fill="#0f172a" stroke="#1e293b" rx="6"/>')
+    # Log10(LR+) from 0.04 to 100
+    lr_min, lr_max = math.log10(0.04), math.log10(100.0)
+    def py(lr_val: float) -> float:
+        lv = max(lr_min, min(lr_max, math.log10(max(0.04, lr_val))))
+        return cy0 + ch - ((lv - lr_min) / (lr_max - lr_min)) * ch
+
+    for thr_lr, thr_lbl, tcol in [(18.7, "PP3_Strong (18.7)", "#f43f5e"), (4.33, "PP3_Mod (4.33)", "#f59e0b"), (1.0, "LR=1", "#64748b"), (0.23, "BP4_Mod (0.23)", "#10b981")]:
+        ty = py(thr_lr)
+        parts.append(f'<line x1="{cx0}" y1="{ty:.1f}" x2="{cx0+cw}" y2="{ty:.1f}" stroke="{tcol}" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>')
+        tx, ta = (cx0 + 5, "start") if thr_lr >= 1.0 else (cx0 + cw - 5, "end")
+        parts.append(f'<text x="{tx}" y="{ty-2.5:.1f}" text-anchor="{ta}" fill="{tcol}" stroke="#0f172a" stroke-width="3" paint-order="stroke" font-size="8.5" font-family="ui-monospace,monospace">{thr_lbl}</text>')
+
+    for mkey, lcol, mlabel in [("commercial_nonlinear_v2", "#10b981", "Commercial v2 (LR+ 55.6x)"), ("academic_fusion_v2", "#38bdf8", "Academic Fusion (LR+ 58.8x)")]:
+        bins = mc[mkey]["bayesian_lr_bins"]
+        pts = []
+        for b in bins:
+            pm = 0.5 * (b["p_min"] + b["p_max"])
+            x = cx0 + pm * cw
+            y = py(b["lr_plus"])
+            pts.append(f"{x:.1f},{y:.1f}")
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="{lcol}" stroke="#0b1120" stroke-width="1"/>')
+        parts.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{lcol}" stroke-width="2.2"/>')
+
+    parts.append(f'<text x="{cx0}" y="{cy0+ch+14}" fill="#94a3b8" font-size="9" font-family="ui-monospace,monospace">P=0.0</text>')
+    parts.append(f'<text x="{cx0+cw/2:.1f}" y="{cy0+ch+14}" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Calibrated P(Pathogenic)</text>')
+    parts.append(f'<text x="{cx0+cw}" y="{cy0+ch+14}" text-anchor="end" fill="#94a3b8" font-size="9" font-family="ui-monospace,monospace">P=1.0</text>')
+    parts.append(f'<text x="{cx0}" y="{cy0+ch+30}" fill="#10b981" font-size="9.5" font-weight="700">● Commercial v2 (max LR+=55.6x, ECE=0.022)</text>')
+    parts.append(f'<text x="{cx0+210}" y="{cy0+ch+30}" fill="#38bdf8" font-size="9.5" font-weight="700">● Fusion v2 (ECE=0.0078)</text>')
+    parts.append('</svg>')
+    return "\n".join(parts)
+
+
 def main():
     ac_rep = json.loads((PROC / "academic_report.json").read_text(encoding="utf-8"))
     com_rep = json.loads((PROC / "commercial_report.json").read_text(encoding="utf-8"))
@@ -295,6 +388,8 @@ def main():
     exp_c = json.loads((PROC / "experiment_c_phosphomimetic_and_denovo.json").read_text(encoding="utf-8"))
     exp_d = json.loads((PROC / "experiment_d_external_replication_50.json").read_text(encoding="utf-8"))
     exp_e = json.loads((PROC / "experiment_e_cptac_tumor_phosphoproteomics.json").read_text(encoding="utf-8"))
+    exp_g = json.loads((PROC / "experiment_g_pdbe_ppi_and_drug_pockets.json").read_text(encoding="utf-8"))
+    exp_h = json.loads((PROC / "experiment_h_calibrated_bayesian_model.json").read_text(encoding="utf-8"))
 
     files = {
         "fig1_confounder_forest_plot.svg": build_fig1_forest(ac_rep, com_rep, audit),
@@ -302,6 +397,7 @@ def main():
         "fig3_mavedb_wetlab_rescues.svg": build_fig3_mavedb(exp_b),
         "fig4_gene_landscape_top20.svg": build_fig4_genes(ac_rep),
         "fig5_replication_and_cptac.svg": build_fig5_replication_and_cptac(exp_c, exp_d, exp_e),
+        "fig6_pdbe_and_bayesian_v2.svg": build_fig6_pdbe_and_bayesian_v2(exp_g, exp_h),
     }
     for name, content in files.items():
         p = FIGS / name

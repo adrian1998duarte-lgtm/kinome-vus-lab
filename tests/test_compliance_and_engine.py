@@ -239,31 +239,35 @@ def test_live_mavedb_and_cbioportal():
 def test_fastapi_endpoints_and_commercial_isolation():
     # Health, Home, Overview, Audit, Experiments, SVG Figures
     r_home = CLIENT.get("/")
-    assert r_home.status_code == 200 and "Kinome-VUS Web Platform v1.3" in r_home.text
+    assert r_home.status_code == 200 and "Kinome-VUS Web Platform v2.0" in r_home.text
 
     r_health = CLIENT.get("/api/health")
     assert r_health.status_code == 200
     h = r_health.json()
-    assert h["version"] == "1.3.1" and h["experiments_ready"] is True and h["pdf_report_enabled"] is True
+    assert h["version"] == "2.0.0" and h["experiments_ready"] is True and h["pdf_report_enabled"] is True
     assert h["conjectures_ready"] is True and h["external_replication_ready"] is True and h["cptac_ms_ready"] is True
+    assert h["pdbe_kb_ready"] is True and h["calibrated_model_v2_ready"] is True
     assert "BRCA1" in h["mavedb_genes"] and "VHL" in h["mavedb_genes"]
 
-    # v1.3.1 Open Conjectures endpoint — STRICT dual-license isolation + CPTAC MS/MS cards check!
+    # v2.0 Open Conjectures endpoint — STRICT dual-license isolation + PDBe-KB + Calibrated v2 check!
     r_cj_com = CLIENT.get("/api/conjectures?mode=commercial")
     assert r_cj_com.status_code == 200
     cj_com = r_cj_com.json()
-    assert cj_com["mode"] == "commercial" and cj_com["total_conjectures"] >= 6
+    assert cj_com["mode"] == "commercial" and cj_com["total_conjectures"] >= 7
     for card in cj_com["conjectures"]:
         assert card["commercial_safe"] is True
         assert "academic_only_evidence" not in card, "COMMERCIAL CONJECTURES LEAKED CC BY-NC!"
+        cv2 = card["computational_evidence"].get("calibrated_v2_commercial")
+        assert cv2 is not None and "COMMERCIAL_SAFE" in cv2["license_tier"]
 
     r_cj_aca = CLIENT.get("/api/conjectures?mode=academic")
     assert r_cj_aca.status_code == 200
     cj_aca = r_cj_aca.json()
-    assert cj_aca["total_conjectures"] >= 26
+    assert cj_aca["total_conjectures"] >= 30
     assert any(c["gene"] == "CDKN1B" and c["variant"] == "Y89D" for c in cj_aca["conjectures"])
     assert any(c["gene"] == "ERBB2" and c["variant"] == "R816H" for c in cj_aca["conjectures"])
     assert any(c["gene"] == "RB1" and c["variant"] == "T774A" for c in cj_aca["conjectures"])
+    assert any(c["category"] == "PDBE_PPI_DRUG_SYNERGY" for c in cj_aca["conjectures"])
 
     for mode in ("academic", "commercial"):
         r_ov = CLIENT.get(f"/api/overview?mode={mode}")
@@ -274,6 +278,7 @@ def test_fastapi_endpoints_and_commercial_isolation():
     exp = r_exp.json()
     assert exp["reviewer_audit"] and exp["experiment_a_surface"] and exp["experiment_b_mavedb"]
     assert exp["experiment_c_phosphomimetic"] and exp["experiment_d_replication50"] and exp["experiment_e_cptac"]
+    assert exp["experiment_f_cptac_causal"] and exp["experiment_g_pdbe_ppi_drug"] and exp["experiment_h_bayesian_v2"]
 
     for fname in [
         "fig1_confounder_forest_plot.svg",
@@ -281,6 +286,7 @@ def test_fastapi_endpoints_and_commercial_isolation():
         "fig3_mavedb_wetlab_rescues.svg",
         "fig4_gene_landscape_top20.svg",
         "fig5_replication_and_cptac.svg",
+        "fig6_pdbe_and_bayesian_v2.svg",
     ]:
         rf = CLIENT.get(f"/figures/{fname}")
         assert rf.status_code == 200
@@ -299,22 +305,28 @@ def test_fastapi_endpoints_and_commercial_isolation():
         assert item["am_pathogenicity"] is None, "COMMERCIAL MODE LEAKED ALPHAMISSENSE SCORE!"
         assert item["is_novel_kinome_site"] is False, "COMMERCIAL MODE LEAKED NOVEL KINOME SITE!"
         assert "COMMERCIAL_SAFE" in item["license_tier"]
+        assert item["pdbe_kb_3d"] is not None
+        assert item["calibrated_v2"] is not None and "COMMERCIAL_SAFE" in item["calibrated_v2"]["license_tier"]
         if item["gene"] == "NF1":
             assert item["has_3d_pdb"] is True
             assert item["target_pos_resolved_3d"] is True
             assert "Experimental PDB" in item["structure_source"]
 
     # Live Academic analysis
-    r_aca = CLIENT.post("/api/analyze", json={"variants_text": "CHEK2 S435L", "mode": "academic"})
+    r_aca = CLIENT.post("/api/analyze", json={"variants_text": "CHEK2 S435L\nSTK11 S307N", "mode": "academic"})
     assert r_aca.status_code == 200
-    v0 = r_aca.json()["results"][0]
+    res_aca = {x["gene"]: x for x in r_aca.json()["results"]}
+    v0 = res_aca["CHEK2"]
     assert v0["am_pathogenicity"] is not None
     assert v0["mavedb_wetlab"]["any_damaging"] is True
     assert v0["surface_zone"] in ("EXPOSED_SURFACE", "BURIED_CORE", "INTERMEDIATE_SURFACE", "DISORDERED_IDR")
+    assert v0["calibrated_v2"] is not None and "ACADEMIC" in v0["calibrated_v2"]["license_tier"]
+    assert res_aca["STK11"]["pdbe_kb_3d"]["is_ppi_interface"] is True
 
-    # 3D Structure endpoints: standard AFDB + giant Cryo-EM + invalid UniProt
+    # 3D Structure endpoints: standard AFDB + giant Cryo-EM + PDBe-KB overlays + invalid UniProt
     r_st_pten = CLIENT.get("/api/structure/P60484?mode=commercial&pos=336")
     assert r_st_pten.status_code == 200 and r_st_pten.json()["target_pos_resolved"] is True
+    assert "pdbe_ppi_positions" in r_st_pten.json() and "pdbe_drug_positions" in r_st_pten.json()
 
     r_st_nf1 = CLIENT.get("/api/structure/P21359?mode=commercial&pos=1276")
     assert r_st_nf1.status_code == 200
@@ -386,4 +398,4 @@ if __name__ == "__main__":
         print(f"Running {fn.__name__}...", end=" ", flush=True)
         fn()
         print("PASS")
-    print(f"\nALL {len(tests)} COMPREHENSIVE v1.3.1 UNIT, COMPLIANCE, 3D, MAVEDB, CPTAC, CONJECTURES & PDF API TESTS PASSED!")
+    print(f"\nALL {len(tests)} COMPREHENSIVE v2.0 UNIT, COMPLIANCE, 3D, PDBe-KB, BAYESIAN-V2, MAVEDB, CPTAC, CONJECTURES & PDF API TESTS PASSED!")

@@ -1,10 +1,11 @@
 {
-  "version": "1.3.1",
-  "total_conjectures": 28,
+  "version": "2.0.0",
+  "total_conjectures": 30,
   "commercial_safe_count": 7,
   "confirmed_wetlab_count": 7,
-  "open_wetlab_count": 21,
+  "open_wetlab_count": 23,
   "cptac_ms_verified_count": 7,
+  "pdbe_interface_verified_count": 9,
   "experiment_c_summary": {
     "phosphomimetic_all": {
       "p_hit": 2,
@@ -287,6 +288,50 @@
     "cptac_confirmed_structured_vus_count": 27,
     "cptac_confirmed_am_blindspot_vus_count": 10
   },
+  "experiment_f_summary": {
+    "total_paired_events": 4478,
+    "top_direct_example": {
+      "cancer": "BRCA",
+      "study_id": "brca_cptac_2020",
+      "sample_id": "X11BR030",
+      "gene": "ERBB2",
+      "uniprot": "P04626",
+      "variant": "S819Y",
+      "mut_pos": 819,
+      "ref": "S",
+      "alt": "Y",
+      "phosphosite": "S819",
+      "phosphosite_pos": 819,
+      "stable_id": "ERBB2_S819s",
+      "relation": "DIRECT_SITE",
+      "linear_dist": 0,
+      "distance_3d": 1.42,
+      "site_plddt": 90.94,
+      "mut_plddt": 90.94,
+      "is_structured": true,
+      "n_wt_raw": 56,
+      "n_wt_norm": 56,
+      "z_raw": 1.549,
+      "z_norm": -1.674,
+      "prot_z": 1.956
+    }
+  },
+  "experiment_g_summary": {
+    "pdbe_gene_coverage": {
+      "total_genes": 150,
+      "genes_with_experimental_pdbe_data": 146,
+      "genes_with_biological_ppi": 140,
+      "genes_with_drug_pockets": 114,
+      "genes_with_cofactor_pockets": 86
+    },
+    "total_am_blindspot_vus_on_phospho_and_pdbe": 226
+  },
+  "experiment_h_summary": {
+    "commercial_cv_auroc": 0.8351,
+    "commercial_ext50_auroc": 0.8103,
+    "academic_fusion_cv_auroc": 0.9391,
+    "academic_fusion_ext50_pr_auc": 0.9383
+  },
   "conjectures": [
     {
       "id": "KVC-001",
@@ -314,6 +359,47 @@
         "mavedb_confirmed_lof": true,
         "mavedb_summary": "CHEK2 Functional Complementation in MMS: score=-0.6032 (PS3 LOF)",
         "delta_motif_summary": "Acidophilic (CK2 / CSNK2A1): WT=0.61 -> Mut=0.0 (\u0394=-0.61)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.1411,
+          "calibrated_score_100": 14.1,
+          "lr_plus": 0.486,
+          "lr_ci95": [
+            0.448,
+            0.527
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.312
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.308
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.236
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": -0.108
+            }
+          ]
+        },
         "open_targets_drugs": [
           "PREXASERTIB",
           "XL-844"
@@ -328,7 +414,39 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.1645,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.1288,
+          "calibrated_score_100": 12.9,
+          "lr_plus": 0.52,
+          "lr_ci95": [
+            0.435,
+            0.614
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.692
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.659
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "DNA-damage response assay (ionizing radiation or etoposide/MMS treatment) in isogenic CRISPR-edited human cells; quantify S435 phosphorylation kinetics (CHEK2) and downstream checkpoint / HR repair or BAX/p21 transactivation.",
       "falsification_criterion": "Refuted if DNA-damage survival, checkpoint arrest, and transcriptional/repair readouts match WT within 15% under genotoxic stress."
@@ -359,6 +477,47 @@
         "mavedb_confirmed_lof": true,
         "mavedb_summary": "PTEN Lipid Phosphatase Activity (Mighell): score=-2.6743 (PS3 LOF)",
         "delta_motif_summary": "Tyrosine Kinase \u2014 ABL / SH2 Docking: WT=0.57 -> Mut=0.0 (\u0394=-0.57)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.7655,
+          "calibrated_score_100": 76.6,
+          "lr_plus": 5.09,
+          "lr_ci95": [
+            4.524,
+            5.734
+          ],
+          "acmg_bayesian_tier": "PP3_Moderate",
+          "bayesian_points": 2,
+          "top_attributions": [
+            {
+              "feature": "com_inv_dist_3d",
+              "log_odds_contrib": 1.949
+            },
+            {
+              "feature": "ix_com_phos_delta_loss",
+              "log_odds_contrib": -0.781
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.766
+            },
+            {
+              "feature": "com_direct_hit",
+              "log_odds_contrib": -0.731
+            },
+            {
+              "feature": "com_is_structured_hit",
+              "log_odds_contrib": 0.626
+            }
+          ]
+        },
         "open_targets_drugs": [],
         "cptac_cohorts": [],
         "cptac_quantified_tumors": 0,
@@ -370,7 +529,35 @@
         "is_novel_kinome_site": false,
         "am_pathogenicity": 0.1442,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.092,
+          "calibrated_score_100": 9.2,
+          "lr_plus": 0.197,
+          "lr_ci95": [
+            0.167,
+            0.23
+          ],
+          "acmg_bayesian_tier": "BP4_Supporting",
+          "bayesian_points": -1,
+          "top_attributions": [
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.746
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.715
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Perform human-cell expression (HEK293T/PC3 PTEN-null) comparing WT vs. mutant under active Tyrosine Kinase (UniProt pY) signaling; quantify PIP3 hydrolysis, p-AKT(Ser473/Thr308) suppression, and phospho-Y336 status via targeted mass spectrometry.",
       "falsification_criterion": "Refuted if mutant suppresses p-AKT(Ser473) indistinguishably from WT (>=85% activity) and maintains normal protein half-life in human cells."
@@ -401,6 +588,47 @@
         "mavedb_confirmed_lof": true,
         "mavedb_summary": "PTEN Lipid Phosphatase Activity (Mighell): score=-2.636 (PS3 LOF)",
         "delta_motif_summary": "Acidophilic (CK2 / CSNK2A1): WT=1.0 -> Mut=0.0 (\u0394=-1.00)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.1951,
+          "calibrated_score_100": 19.5,
+          "lr_plus": 0.486,
+          "lr_ci95": [
+            0.448,
+            0.527
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.776
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.362
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.317
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "plddt",
+              "log_odds_contrib": 0.139
+            }
+          ]
+        },
         "open_targets_drugs": [
           "SILMITASERTIB"
         ],
@@ -414,7 +642,35 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.5155,
         "am_class": "Amb",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.4479,
+          "calibrated_score_100": 44.8,
+          "lr_plus": 1.034,
+          "lr_ci95": [
+            0.878,
+            1.225
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": 0.24
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Perform human-cell expression (HEK293T/PC3 PTEN-null) comparing WT vs. mutant under active CSNK2A1 signaling; quantify PIP3 hydrolysis, p-AKT(Ser473/Thr308) suppression, and phospho-S113 status via targeted mass spectrometry.",
       "falsification_criterion": "Refuted if mutant suppresses p-AKT(Ser473) indistinguishably from WT (>=85% activity) and maintains normal protein half-life in human cells."
@@ -445,6 +701,49 @@
         "mavedb_confirmed_lof": true,
         "mavedb_summary": "TP53 BAX Promoter Transactivation: score=13.5 (PS3 LOF)",
         "delta_motif_summary": "CMGC (CDK / MAPK): WT=0.25 -> Mut=0.0 (\u0394=-0.25)",
+        "pdbe_is_ppi": true,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [
+          "Cellular tumor antigen p53 (P04637)"
+        ],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "PPI: Cellular tumor antigen p53 (P04637)",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.5632,
+          "calibrated_score_100": 56.3,
+          "lr_plus": 2.948,
+          "lr_ci95": [
+            2.741,
+            3.165
+          ],
+          "acmg_bayesian_tier": "PP3_Supporting",
+          "bayesian_points": 1,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.733
+            },
+            {
+              "feature": "pdbe_is_ppi",
+              "log_odds_contrib": 0.401
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": 0.398
+            },
+            {
+              "feature": "plddt",
+              "log_odds_contrib": 0.135
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.118
+            }
+          ]
+        },
         "open_targets_drugs": [],
         "cptac_cohorts": [],
         "cptac_quantified_tumors": 0,
@@ -456,7 +755,43 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.559,
         "am_class": "Amb",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.6289,
+          "calibrated_score_100": 62.9,
+          "lr_plus": 2.635,
+          "lr_ci95": [
+            2.255,
+            3.076
+          ],
+          "acmg_bayesian_tier": "PP3_Supporting",
+          "bayesian_points": 1,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "ix_aca_phos_x_pdbe",
+              "log_odds_contrib": 0.41
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": 0.355
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": 0.142
+            },
+            {
+              "feature": "pdbe_is_ppi",
+              "log_odds_contrib": 0.098
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "DNA-damage response assay (ionizing radiation or etoposide/MMS treatment) in isogenic CRISPR-edited human cells; quantify T140 phosphorylation kinetics (STK11) and downstream checkpoint / HR repair or BAX/p21 transactivation.",
       "falsification_criterion": "Refuted if DNA-damage survival, checkpoint arrest, and transcriptional/repair readouts match WT within 15% under genotoxic stress."
@@ -487,6 +822,47 @@
         "mavedb_confirmed_lof": true,
         "mavedb_summary": "MSH2 Human HAP1 LOF (Jia et al.): score=2.5739 (PS3 LOF)",
         "delta_motif_summary": "CMGC (CDK / MAPK): WT=0.51 -> Mut=0.0 (\u0394=-0.51)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.3219,
+          "calibrated_score_100": 32.2,
+          "lr_plus": 0.988,
+          "lr_ci95": [
+            0.913,
+            1.074
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": 0.646
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": -0.207
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": 0.187
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": -0.108
+            },
+            {
+              "feature": "pdbe_is_drug_pocket",
+              "log_odds_contrib": -0.093
+            }
+          ]
+        },
         "open_targets_drugs": [],
         "cptac_cohorts": [],
         "cptac_quantified_tumors": 0,
@@ -498,7 +874,35 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.3161,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.2006,
+          "calibrated_score_100": 20.1,
+          "lr_plus": 0.52,
+          "lr_ci95": [
+            0.435,
+            0.614
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.352
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.29
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring S129 phosphorylation (ATM) via Phos-tag/MS and downstream DNA Mismatch Repair signaling output.",
       "falsification_criterion": "Refuted if mutant shows unaltered S129 phosphorylation and >=85% WT functional activity in human cells."
@@ -529,6 +933,54 @@
         "mavedb_confirmed_lof": true,
         "mavedb_summary": "VHL Human Saturation Genome Editing (Buckley Nat Genet): score=-3.6075 (PS3 LOF)",
         "delta_motif_summary": "AGC / CAMK (AKT / PKA / CHEK1/2 / AMPK): WT=0.7 -> Mut=0.0 (\u0394=-0.70)",
+        "pdbe_is_ppi": true,
+        "pdbe_is_drug_or_atp": true,
+        "pdbe_ppi_partners": [
+          "Hypoxia-inducible factor 1-alpha (Q16665)",
+          "Endothelial PAS domain-containing protein 1 (Q99814)",
+          "Receptor-interacting serine/threonine-protein kinase 1 (Q13546)"
+        ],
+        "pdbe_drug_ligands": [
+          "A1CBM: 2-(5-amino-1H-1,3-benzimidazol-1-yl)",
+          "A1CBL: 1-[(2-fluorophenyl)methyl]-4-(propan"
+        ],
+        "pdbe_summary": "PPI: Hypoxia-inducible factor 1-alpha (Q16665), Endothelial PAS domain-containing protein 1 (Q99814) | Drug Pocket: A1CBM: 2-(5-amino-1H-1,3-benzimidazol-1-yl), A1CBL: 1-[(2-fluorophenyl)methyl]-4-(propan",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.9703,
+          "calibrated_score_100": 97.0,
+          "lr_plus": 55.643,
+          "lr_ci95": [
+            31.894,
+            118.435
+          ],
+          "acmg_bayesian_tier": "PP3_Strong",
+          "bayesian_points": 4,
+          "top_attributions": [
+            {
+              "feature": "pdbe_is_drug_pocket",
+              "log_odds_contrib": 1.564
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": 0.905
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.739
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": 0.727
+            },
+            {
+              "feature": "pdbe_is_ppi",
+              "log_odds_contrib": 0.401
+            }
+          ]
+        },
         "open_targets_drugs": [
           "PREXASERTIB",
           "XL-844"
@@ -543,7 +995,43 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.9915,
         "am_class": "LPath",
-        "is_am_blindspot": false
+        "is_am_blindspot": false,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.9935,
+          "calibrated_score_100": 99.3,
+          "lr_plus": 58.842,
+          "lr_ci95": [
+            42.903,
+            87.867
+          ],
+          "acmg_bayesian_tier": "PP3_Strong",
+          "bayesian_points": 4,
+          "top_attributions": [
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": 1.635
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": 1.503
+            },
+            {
+              "feature": "pdbe_is_drug_pocket",
+              "log_odds_contrib": 1.042
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "ix_aca_phos_x_pdbe",
+              "log_odds_contrib": 0.41
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring S111 phosphorylation (CHEK2) via Phos-tag/MS and downstream Hypoxia / Ubiquitination signaling output.",
       "falsification_criterion": "Refuted if mutant shows unaltered S111 phosphorylation and >=85% WT functional activity in human cells."
@@ -574,6 +1062,43 @@
         "mavedb_confirmed_lof": true,
         "mavedb_summary": "BRCA1 Human HAP1 SGE (Findlay Nature): score=-1.5354 (PS3 LOF)",
         "delta_motif_summary": "No strong linear PSSM shift (3D pocket/allosteric effect)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.4422,
+          "calibrated_score_100": 44.2,
+          "lr_plus": 0.988,
+          "lr_ci95": [
+            0.913,
+            1.074
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": 0.807
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": 0.391
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": -0.108
+            },
+            {
+              "feature": "pdbe_is_drug_pocket",
+              "log_odds_contrib": -0.093
+            }
+          ]
+        },
         "open_targets_drugs": [
           "BERZOSERTIB",
           "ELIMUSERTIB",
@@ -590,7 +1115,35 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.9605,
         "am_class": "LPath",
-        "is_am_blindspot": false
+        "is_am_blindspot": false,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.8897,
+          "calibrated_score_100": 89.0,
+          "lr_plus": 14.698,
+          "lr_ci95": [
+            12.434,
+            18.188
+          ],
+          "acmg_bayesian_tier": "PP3_Moderate",
+          "bayesian_points": 2,
+          "top_attributions": [
+            {
+              "feature": "am_score",
+              "log_odds_contrib": 1.421
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": 1.072
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "DNA-damage response assay (ionizing radiation or etoposide/MMS treatment) in isogenic CRISPR-edited human cells; quantify S59 phosphorylation kinetics (ATR) and downstream checkpoint / HR repair or BAX/p21 transactivation.",
       "falsification_criterion": "Refuted if DNA-damage survival, checkpoint arrest, and transcriptional/repair readouts match WT within 15% under genotoxic stress."
@@ -621,6 +1174,49 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "AGC / CAMK (AKT / PKA / CHEK1/2 / AMPK): WT=0.7 -> Mut=0.0 (\u0394=-0.70)",
+        "pdbe_is_ppi": true,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [
+          "Calcium-binding protein 39 (Q9Y376)"
+        ],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "PPI: Calcium-binding protein 39 (Q9Y376)",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.7049,
+          "calibrated_score_100": 70.5,
+          "lr_plus": 5.09,
+          "lr_ci95": [
+            4.524,
+            5.734
+          ],
+          "acmg_bayesian_tier": "PP3_Moderate",
+          "bayesian_points": 2,
+          "top_attributions": [
+            {
+              "feature": "com_inv_dist_3d",
+              "log_odds_contrib": 1.949
+            },
+            {
+              "feature": "ix_com_phos_delta_loss",
+              "log_odds_contrib": -0.96
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.786
+            },
+            {
+              "feature": "com_direct_hit",
+              "log_odds_contrib": -0.731
+            },
+            {
+              "feature": "com_is_structured_hit",
+              "log_odds_contrib": 0.626
+            }
+          ]
+        },
         "open_targets_drugs": [],
         "cptac_cohorts": [],
         "cptac_quantified_tumors": 0,
@@ -632,7 +1228,43 @@
         "is_novel_kinome_site": false,
         "am_pathogenicity": null,
         "am_class": "",
-        "is_am_blindspot": false
+        "is_am_blindspot": false,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.7049,
+          "calibrated_score_100": 70.5,
+          "lr_plus": 5.09,
+          "lr_ci95": [
+            4.524,
+            5.734
+          ],
+          "acmg_bayesian_tier": "PP3_Moderate",
+          "bayesian_points": 2,
+          "top_attributions": [
+            {
+              "feature": "com_inv_dist_3d",
+              "log_odds_contrib": 1.949
+            },
+            {
+              "feature": "ix_com_phos_delta_loss",
+              "log_odds_contrib": -0.96
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.786
+            },
+            {
+              "feature": "com_direct_hit",
+              "log_odds_contrib": -0.731
+            },
+            {
+              "feature": "com_is_structured_hit",
+              "log_odds_contrib": 0.626
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Express WT vs. STK11 mutant in LKB1-null human cells (e.g. A549/HeLa) with STRADa/MO25a; measure S307 phosphorylation via Phos-tag SDS-PAGE / MS and quantify downstream p-AMPK(Thr172) activation under energetic stress (AICAR/2-DG).",
       "falsification_criterion": "Refuted if mutant retains >=85% WT p-AMPK(Thr172) induction and unaltered STRADa/MO25a complex stability across biological triplicates."
@@ -663,6 +1295,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Assayed neutral in yeast/cell DMS",
         "delta_motif_summary": "Acidophilic (CK2 / CSNK2A1): WT=0.61 -> Mut=0.0 (\u0394=-0.61)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.2735,
+          "calibrated_score_100": 27.3,
+          "lr_plus": 0.988,
+          "lr_ci95": [
+            0.913,
+            1.074
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.699
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.158
+            },
+            {
+              "feature": "plddt",
+              "log_odds_contrib": 0.131
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": -0.108
+            }
+          ]
+        },
         "open_targets_drugs": [
           "SAR-407899",
           "FASUDIL",
@@ -679,7 +1352,39 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.0684,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.0701,
+          "calibrated_score_100": 7.0,
+          "lr_plus": 0.197,
+          "lr_ci95": [
+            0.167,
+            0.23
+          ],
+          "acmg_bayesian_tier": "BP4_Supporting",
+          "bayesian_points": -1,
+          "top_attributions": [
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -1.013
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.947
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Perform human-cell expression (HEK293T/PC3 PTEN-null) comparing WT vs. mutant under active ROCK1 signaling; quantify PIP3 hydrolysis, p-AKT(Ser473/Thr308) suppression, and phospho-T232 status via targeted mass spectrometry.",
       "falsification_criterion": "Refuted if mutant suppresses p-AKT(Ser473) indistinguishably from WT (>=85% activity) and maintains normal protein half-life in human cells."
@@ -710,6 +1415,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "GSK3 / Degron Primed: WT=0.75 -> Mut=0.0 (\u0394=-0.75)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.1157,
+          "calibrated_score_100": 11.6,
+          "lr_plus": 0.152,
+          "lr_ci95": [
+            0.128,
+            0.176
+          ],
+          "acmg_bayesian_tier": "BP4_Moderate",
+          "bayesian_points": -2,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.689
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.638
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.562
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "plddt",
+              "log_odds_contrib": 0.13
+            }
+          ]
+        },
         "open_targets_drugs": [],
         "cptac_cohorts": [],
         "cptac_quantified_tumors": 0,
@@ -721,7 +1467,43 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": null,
         "am_class": "",
-        "is_am_blindspot": false
+        "is_am_blindspot": false,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.1157,
+          "calibrated_score_100": 11.6,
+          "lr_plus": 0.152,
+          "lr_ci95": [
+            0.128,
+            0.176
+          ],
+          "acmg_bayesian_tier": "BP4_Moderate",
+          "bayesian_points": -2,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.689
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.638
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.562
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "plddt",
+              "log_odds_contrib": 0.13
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring S679 phosphorylation (CAMK/AMPK) via Phos-tag/MS and downstream RAS / RAF / MAPK signaling output.",
       "falsification_criterion": "Refuted if mutant shows unaltered S679 phosphorylation and >=85% WT functional activity in human cells."
@@ -752,6 +1534,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "Tyrosine Kinase \u2014 Acidic (EGFR / SRC / RTK): WT=0.73 -> Mut=0.0 (\u0394=-0.73)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.629,
+          "calibrated_score_100": 62.9,
+          "lr_plus": 2.948,
+          "lr_ci95": [
+            2.741,
+            3.165
+          ],
+          "acmg_bayesian_tier": "PP3_Supporting",
+          "bayesian_points": 1,
+          "top_attributions": [
+            {
+              "feature": "com_inv_dist_3d",
+              "log_odds_contrib": 1.949
+            },
+            {
+              "feature": "ix_com_phos_delta_loss",
+              "log_odds_contrib": -1.002
+            },
+            {
+              "feature": "com_direct_hit",
+              "log_odds_contrib": -0.731
+            },
+            {
+              "feature": "com_is_structured_hit",
+              "log_odds_contrib": 0.626
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.425
+            }
+          ]
+        },
         "open_targets_drugs": [
           "LORLATINIB",
           "PLB1003",
@@ -768,7 +1591,35 @@
         "is_novel_kinome_site": false,
         "am_pathogenicity": 0.9996,
         "am_class": "LPath",
-        "is_am_blindspot": false
+        "is_am_blindspot": false,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.9828,
+          "calibrated_score_100": 98.3,
+          "lr_plus": 58.842,
+          "lr_ci95": [
+            42.903,
+            87.867
+          ],
+          "acmg_bayesian_tier": "PP3_Strong",
+          "bayesian_points": 4,
+          "top_attributions": [
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": 2.737
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": 1.525
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Baseline (unstimulated) vs. stimulated signaling assay in human cells testing constitutive activation lock at Y1131 (ALK, Oncology Signaling (Exp. C)); compare mutant against non-phosphorylatable Ala control and WT.",
       "falsification_criterion": "Refuted if the D/E mutant displays neither constitutive gain-of-function nor altered downstream substrate kinetics relative to WT and Ala controls."
@@ -799,6 +1650,49 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "Tyrosine Kinase \u2014 ABL / SH2 Docking: WT=0.69 -> Mut=0.0 (\u0394=-0.69)",
+        "pdbe_is_ppi": true,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [
+          "Cyclin-dependent kinase 2 (P24941)"
+        ],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "PPI: Cyclin-dependent kinase 2 (P24941)",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.6535,
+          "calibrated_score_100": 65.4,
+          "lr_plus": 5.09,
+          "lr_ci95": [
+            4.524,
+            5.734
+          ],
+          "acmg_bayesian_tier": "PP3_Moderate",
+          "bayesian_points": 2,
+          "top_attributions": [
+            {
+              "feature": "com_inv_dist_3d",
+              "log_odds_contrib": 1.949
+            },
+            {
+              "feature": "ix_com_phos_delta_loss",
+              "log_odds_contrib": -0.947
+            },
+            {
+              "feature": "com_direct_hit",
+              "log_odds_contrib": -0.731
+            },
+            {
+              "feature": "com_is_structured_hit",
+              "log_odds_contrib": 0.626
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.435
+            }
+          ]
+        },
         "open_targets_drugs": [],
         "cptac_cohorts": [],
         "cptac_quantified_tumors": 0,
@@ -810,7 +1704,43 @@
         "is_novel_kinome_site": false,
         "am_pathogenicity": 0.1755,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.2589,
+          "calibrated_score_100": 25.9,
+          "lr_plus": 1.034,
+          "lr_ci95": [
+            0.878,
+            1.225
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.663
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.631
+            },
+            {
+              "feature": "ix_aca_phos_x_pdbe",
+              "log_odds_contrib": 0.41
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Express WT vs. CDKN1B Y89 mutant (and non-phosphorylatable Y89F control) in human cells co-expressing Cyclin E/CDK2; measure CDK2 kinase inhibition (p-Rb Ser807/811), SKP2-mediated ubiquitin/proteasome turnover, and G1/S cell-cycle progression.",
       "falsification_criterion": "Refuted if Y89D retains full WT CDK2-inhibitory potency (>=85% p-Rb suppression) and identical p27 half-life without accelerating G1/S entry."
@@ -841,6 +1771,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "Acidophilic (CK2 / CSNK2A1): WT=0.0 -> Mut=0.83 (\u0394=+0.83)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.803,
+          "calibrated_score_100": 80.3,
+          "lr_plus": 11.596,
+          "lr_ci95": [
+            9.227,
+            15.491
+          ],
+          "acmg_bayesian_tier": "PP3_Moderate",
+          "bayesian_points": 2,
+          "top_attributions": [
+            {
+              "feature": "com_inv_dist_3d",
+              "log_odds_contrib": 1.949
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.639
+            },
+            {
+              "feature": "com_is_structured_hit",
+              "log_odds_contrib": 0.626
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.157
+            }
+          ]
+        },
         "open_targets_drugs": [],
         "cptac_cohorts": [],
         "cptac_quantified_tumors": 0,
@@ -852,7 +1823,39 @@
         "is_novel_kinome_site": false,
         "am_pathogenicity": 0.3059,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.2432,
+          "calibrated_score_100": 24.3,
+          "lr_plus": 0.52,
+          "lr_ci95": [
+            0.435,
+            0.614
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.369
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.317
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Express WT vs. CDKN1B T50 (de novo) mutant (and non-phosphorylatable Y89F control) in human cells co-expressing Cyclin E/CDK2; measure CDK2 kinase inhibition (p-Rb Ser807/811), SKP2-mediated ubiquitin/proteasome turnover, and G1/S cell-cycle progression.",
       "falsification_criterion": "Refuted if Y89D retains full WT CDK2-inhibitory potency (>=85% p-Rb suppression) and identical p27 half-life without accelerating G1/S entry."
@@ -883,6 +1886,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "AGC / CAMK (AKT / PKA / CHEK1/2 / AMPK): WT=0.0 -> Mut=0.92 (\u0394=+0.92)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.4985,
+          "calibrated_score_100": 49.8,
+          "lr_plus": 2.948,
+          "lr_ci95": [
+            2.741,
+            3.165
+          ],
+          "acmg_bayesian_tier": "PP3_Supporting",
+          "bayesian_points": 1,
+          "top_attributions": [
+            {
+              "feature": "com_inv_dist_3d",
+              "log_odds_contrib": 1.949
+            },
+            {
+              "feature": "com_is_structured_hit",
+              "log_odds_contrib": 0.626
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.397
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.377
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": -0.216
+            }
+          ]
+        },
         "open_targets_drugs": [],
         "cptac_cohorts": [],
         "cptac_quantified_tumors": 0,
@@ -894,7 +1938,39 @@
         "is_novel_kinome_site": false,
         "am_pathogenicity": 0.3823,
         "am_class": "Amb",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.3153,
+          "calibrated_score_100": 31.5,
+          "lr_plus": 1.034,
+          "lr_ci95": [
+            0.878,
+            1.225
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.247
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.114
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Targeted LC-MS/MS phosphoproteomics + in vitro kinase assay on WT vs. mutant PTCH1 peptide/protein to test ectopic phosphorylation at the newly introduced S/T/Y residue and its effect on protein stability or interaction partners.",
       "falsification_criterion": "Refuted if zero ectopic phosphorylation is detected by LC-MS/MS in human cells and downstream pathway activity matches WT."
@@ -925,6 +2001,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "AGC / CAMK (AKT / PKA / CHEK1/2 / AMPK): WT=0.7 -> Mut=0.0 (\u0394=-0.70)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.0894,
+          "calibrated_score_100": 8.9,
+          "lr_plus": 0.152,
+          "lr_ci95": [
+            0.128,
+            0.176
+          ],
+          "acmg_bayesian_tier": "BP4_Moderate",
+          "bayesian_points": -2,
+          "top_attributions": [
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.557
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.488
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.292
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": -0.108
+            }
+          ]
+        },
         "open_targets_drugs": [
           "ACADESINE"
         ],
@@ -938,7 +2055,39 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.1518,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.1206,
+          "calibrated_score_100": 12.1,
+          "lr_plus": 0.52,
+          "lr_ci95": [
+            0.435,
+            0.614
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.726
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.693
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Cytokine or receptor stimulation in knock-in/reconstituted human immune cells (e.g. IFN-gamma/IL-2/LPS); quantify phospho-T435 kinetics by phospho-flow/immunoblot and downstream transcriptional response (ISGs / NF-kB / IL-1beta).",
       "falsification_criterion": "Refuted if stimulated signaling kinetics, target gene expression, and phosphorylation stoichiometry remain indistinguishable from WT."
@@ -969,6 +2118,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "Mitotic (AURKA / AURKB / PLK1): WT=0.75 -> Mut=0.0 (\u0394=-0.75)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.1664,
+          "calibrated_score_100": 16.6,
+          "lr_plus": 0.486,
+          "lr_ci95": [
+            0.448,
+            0.527
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.228
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.189
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": -0.108
+            },
+            {
+              "feature": "pdbe_is_drug_pocket",
+              "log_odds_contrib": -0.093
+            }
+          ]
+        },
         "open_targets_drugs": [
           "IBCASERTIB",
           "BARASERTIB",
@@ -985,7 +2175,39 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.0725,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.0725,
+          "calibrated_score_100": 7.3,
+          "lr_plus": 0.197,
+          "lr_ci95": [
+            0.167,
+            0.23
+          ],
+          "acmg_bayesian_tier": "BP4_Supporting",
+          "bayesian_points": -1,
+          "top_attributions": [
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.991
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.936
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "DNA-damage response assay (ionizing radiation or etoposide/MMS treatment) in isogenic CRISPR-edited human cells; quantify S369 phosphorylation kinetics (AURKB) and downstream checkpoint / HR repair or BAX/p21 transactivation.",
       "falsification_criterion": "Refuted if DNA-damage survival, checkpoint arrest, and transcriptional/repair readouts match WT within 15% under genotoxic stress."
@@ -1016,6 +2238,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "CMGC (CDK / MAPK): WT=0.8 -> Mut=0.0 (\u0394=-0.80)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.2739,
+          "calibrated_score_100": 27.4,
+          "lr_plus": 0.988,
+          "lr_ci95": [
+            0.913,
+            1.074
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.726
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.186
+            },
+            {
+              "feature": "plddt",
+              "log_odds_contrib": 0.134
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": -0.108
+            }
+          ]
+        },
         "open_targets_drugs": [
           "AMG-548",
           "PH-797804",
@@ -1032,7 +2295,39 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.1267,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.1049,
+          "calibrated_score_100": 10.5,
+          "lr_plus": 0.197,
+          "lr_ci95": [
+            0.167,
+            0.23
+          ],
+          "acmg_bayesian_tier": "BP4_Supporting",
+          "bayesian_points": -1,
+          "top_attributions": [
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.792
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.768
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring S120 phosphorylation (MAPK14) via Phos-tag/MS and downstream PP2A Phosphatase Core signaling output.",
       "falsification_criterion": "Refuted if mutant shows unaltered S120 phosphorylation and >=85% WT functional activity in human cells."
@@ -1063,6 +2358,49 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "Acidophilic (CK2 / CSNK2A1): WT=0.61 -> Mut=0.0 (\u0394=-0.61)",
+        "pdbe_is_ppi": true,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [
+          "TGF-beta receptor type-1 (P36897)"
+        ],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "PPI: TGF-beta receptor type-1 (P36897)",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.137,
+          "calibrated_score_100": 13.7,
+          "lr_plus": 0.486,
+          "lr_ci95": [
+            0.448,
+            0.527
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": -0.694
+            },
+            {
+              "feature": "pdbe_is_ppi",
+              "log_odds_contrib": 0.401
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": 0.398
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.236
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.219
+            }
+          ]
+        },
         "open_targets_drugs": [
           "GALUNISERTIB",
           "VACTOSERTIB"
@@ -1077,7 +2415,43 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.1975,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.283,
+          "calibrated_score_100": 28.3,
+          "lr_plus": 1.034,
+          "lr_ci95": [
+            0.878,
+            1.225
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.604
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.579
+            },
+            {
+              "feature": "ix_aca_phos_x_pdbe",
+              "log_odds_contrib": 0.41
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "TGF-beta/BMP ligand stimulation assay in human reporter cells (CAGA-Luc / BRE-Luc); measure phospho-SMAD2/3 or phospho-SMAD1/5/8 induction and receptor T176 phosphorylation stoichiometry.",
       "falsification_criterion": "Refuted if basal and ligand-stimulated SMAD phosphorylation and luciferase reporter output stay within 15% of WT."
@@ -1108,6 +2482,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "Acidophilic (CK2 / CSNK2A1): WT=0.47 -> Mut=0.0 (\u0394=-0.47)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.2006,
+          "calibrated_score_100": 20.1,
+          "lr_plus": 0.486,
+          "lr_ci95": [
+            0.448,
+            0.527
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.519
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.203
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.156
+            },
+            {
+              "feature": "plddt",
+              "log_odds_contrib": 0.111
+            }
+          ]
+        },
         "open_targets_drugs": [],
         "cptac_cohorts": [],
         "cptac_quantified_tumors": 0,
@@ -1119,7 +2534,39 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.3288,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.2562,
+          "calibrated_score_100": 25.6,
+          "lr_plus": 1.034,
+          "lr_ci95": [
+            0.878,
+            1.225
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.331
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.256
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "TGF-beta/BMP ligand stimulation assay in human reporter cells (CAGA-Luc / BRE-Luc); measure phospho-SMAD2/3 or phospho-SMAD1/5/8 induction and receptor S295 phosphorylation stoichiometry.",
       "falsification_criterion": "Refuted if basal and ligand-stimulated SMAD phosphorylation and luciferase reporter output stay within 15% of WT."
@@ -1150,6 +2597,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "Acidophilic (CK2 / CSNK2A1): WT=1.0 -> Mut=0.0 (\u0394=-1.00)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.1509,
+          "calibrated_score_100": 15.1,
+          "lr_plus": 0.486,
+          "lr_ci95": [
+            0.448,
+            0.527
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.512
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.397
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.299
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "plddt",
+              "log_odds_contrib": 0.11
+            }
+          ]
+        },
         "open_targets_drugs": [
           "GSK-690693"
         ],
@@ -1163,7 +2651,39 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.2072,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.158,
+          "calibrated_score_100": 15.8,
+          "lr_plus": 0.52,
+          "lr_ci95": [
+            0.435,
+            0.614
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.579
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.557
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring T106 phosphorylation (PRKACB) via Phos-tag/MS and downstream PKA Regulatory Subunit signaling output.",
       "falsification_criterion": "Refuted if mutant shows unaltered T106 phosphorylation and >=85% WT functional activity in human cells."
@@ -1194,6 +2714,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "Mitotic (AURKA / AURKB / PLK1): WT=0.45 -> Mut=0.0 (\u0394=-0.45)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.05,
+          "calibrated_score_100": 5.0,
+          "lr_plus": 0.152,
+          "lr_ci95": [
+            0.128,
+            0.176
+          ],
+          "acmg_bayesian_tier": "BP4_Moderate",
+          "bayesian_points": -2,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": -0.494
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.477
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.319
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": -0.108
+            }
+          ]
+        },
         "open_targets_drugs": [],
         "cptac_cohorts": [],
         "cptac_quantified_tumors": 0,
@@ -1205,7 +2766,39 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.457,
         "am_class": "Amb",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.3836,
+          "calibrated_score_100": 38.4,
+          "lr_plus": 1.034,
+          "lr_ci95": [
+            0.878,
+            1.225
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.137
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": 0.084
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring S378 phosphorylation (IKBKE) via Phos-tag/MS and downstream PKA Regulatory Subunit signaling output.",
       "falsification_criterion": "Refuted if mutant shows unaltered S378 phosphorylation and >=85% WT functional activity in human cells."
@@ -1236,6 +2829,49 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "GSK3 / Degron Primed: WT=0.75 -> Mut=0.0 (\u0394=-0.75)",
+        "pdbe_is_ppi": true,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [
+          "Tyrosine-protein kinase Lck (P06239)"
+        ],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "PPI: Tyrosine-protein kinase Lck (P06239)",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.3969,
+          "calibrated_score_100": 39.7,
+          "lr_plus": 0.988,
+          "lr_ci95": [
+            0.913,
+            1.074
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.529
+            },
+            {
+              "feature": "pdbe_is_ppi",
+              "log_odds_contrib": 0.401
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": 0.398
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.235
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            }
+          ]
+        },
         "open_targets_drugs": [
           "AT-13148"
         ],
@@ -1249,7 +2885,43 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.0988,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.1764,
+          "calibrated_score_100": 17.6,
+          "lr_plus": 0.52,
+          "lr_ci95": [
+            0.435,
+            0.614
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.869
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.866
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "ix_aca_phos_x_pdbe",
+              "log_odds_contrib": 0.41
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Cytokine or receptor stimulation in knock-in/reconstituted human immune cells (e.g. IFN-gamma/IL-2/LPS); quantify phospho-S71 kinetics by phospho-flow/immunoblot and downstream transcriptional response (ISGs / NF-kB / IL-1beta).",
       "falsification_criterion": "Refuted if stimulated signaling kinetics, target gene expression, and phosphorylation stoichiometry remain indistinguishable from WT."
@@ -1280,6 +2952,43 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "AGC / CAMK (AKT / PKA / CHEK1/2 / AMPK): WT=0.85 -> Mut=0.4 (\u0394=-0.45)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.2615,
+          "calibrated_score_100": 26.2,
+          "lr_plus": 0.988,
+          "lr_ci95": [
+            0.913,
+            1.074
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": 0.217
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": 0.165
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": -0.108
+            },
+            {
+              "feature": "pdbe_is_drug_pocket",
+              "log_odds_contrib": -0.093
+            }
+          ]
+        },
         "open_targets_drugs": [
           "XL-418",
           "AFURESERTIB",
@@ -1300,7 +3009,35 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.061,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.0512,
+          "calibrated_score_100": 5.1,
+          "lr_plus": 0.197,
+          "lr_ci95": [
+            0.167,
+            0.23
+          ],
+          "acmg_bayesian_tier": "BP4_Supporting",
+          "bayesian_points": -1,
+          "top_attributions": [
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -1.057
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.967
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring S819 phosphorylation (AKT1) via Phos-tag/MS and downstream NCI CPTAC Human Tumors (BRCA/LUAD/UCEC) signaling output.",
       "falsification_criterion": "Refuted if mutant shows unaltered S819 phosphorylation and >=85% WT functional activity in human cells."
@@ -1331,6 +3068,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "GSK3 / Degron Primed: WT=0.0 -> Mut=0.75 (\u0394=+0.75)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.4236,
+          "calibrated_score_100": 42.4,
+          "lr_plus": 0.988,
+          "lr_ci95": [
+            0.913,
+            1.074
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.656
+            },
+            {
+              "feature": "com_is_structured_hit",
+              "log_odds_contrib": 0.626
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.312
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "com_inv_dist_3d",
+              "log_odds_contrib": 0.214
+            }
+          ]
+        },
         "open_targets_drugs": [
           "PACRITINIB",
           "DIBOTERMIN ALFA",
@@ -1351,7 +3129,39 @@
         "is_novel_kinome_site": false,
         "am_pathogenicity": 0.0953,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.086,
+          "calibrated_score_100": 8.6,
+          "lr_plus": 0.197,
+          "lr_ci95": [
+            0.167,
+            0.23
+          ],
+          "acmg_bayesian_tier": "BP4_Supporting",
+          "bayesian_points": -1,
+          "top_attributions": [
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.884
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.876
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "TGF-beta/BMP ligand stimulation assay in human reporter cells (CAGA-Luc / BRE-Luc); measure phospho-SMAD2/3 or phospho-SMAD1/5/8 induction and receptor S501 phosphorylation stoichiometry.",
       "falsification_criterion": "Refuted if basal and ligand-stimulated SMAD phosphorylation and luciferase reporter output stay within 15% of WT."
@@ -1382,6 +3192,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "GSK3 / Degron Primed: WT=0.8 -> Mut=0.0 (\u0394=-0.80)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.0314,
+          "calibrated_score_100": 3.1,
+          "lr_plus": 0.134,
+          "lr_ci95": [
+            0.112,
+            0.158
+          ],
+          "acmg_bayesian_tier": "BP4_Moderate",
+          "bayesian_points": -2,
+          "top_attributions": [
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.798
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.673
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": -0.196
+            },
+            {
+              "feature": "cptac_direct_hit",
+              "log_odds_contrib": -0.137
+            }
+          ]
+        },
         "open_targets_drugs": [
           "RONICICLIB",
           "ALVOCIDIB",
@@ -1401,7 +3252,43 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.0639,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.0453,
+          "calibrated_score_100": 4.5,
+          "lr_plus": 0.063,
+          "lr_ci95": [
+            0.053,
+            0.073
+          ],
+          "acmg_bayesian_tier": "BP4_Moderate",
+          "bayesian_points": -2,
+          "top_attributions": [
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -1.039
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.959
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "cptac_direct_hit",
+              "log_odds_contrib": -0.374
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring T774 phosphorylation (CDK7) via Phos-tag/MS and downstream NCI CPTAC Human Tumors (GBM/UCEC) signaling output.",
       "falsification_criterion": "Refuted if mutant shows unaltered T774 phosphorylation and >=85% WT functional activity in human cells."
@@ -1432,6 +3319,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "CMGC (CDK / MAPK): WT=0.33 -> Mut=0.0 (\u0394=-0.33)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.1828,
+          "calibrated_score_100": 18.3,
+          "lr_plus": 0.486,
+          "lr_ci95": [
+            0.448,
+            0.527
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.646
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.399
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "cptac_direct_hit",
+              "log_odds_contrib": -0.137
+            },
+            {
+              "feature": "plddt",
+              "log_odds_contrib": 0.125
+            }
+          ]
+        },
         "open_targets_drugs": [
           "MIRDAMETINIB",
           "REFAMETINIB",
@@ -1450,7 +3378,43 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.2136,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.1131,
+          "calibrated_score_100": 11.3,
+          "lr_plus": 0.197,
+          "lr_ci95": [
+            0.167,
+            0.23
+          ],
+          "acmg_bayesian_tier": "BP4_Supporting",
+          "bayesian_points": -1,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.562
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.543
+            },
+            {
+              "feature": "cptac_direct_hit",
+              "log_odds_contrib": -0.374
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring S377 phosphorylation (MAP2K1) via Phos-tag/MS and downstream NCI CPTAC Human Tumors (GBM) signaling output.",
       "falsification_criterion": "Refuted if mutant shows unaltered S377 phosphorylation and >=85% WT functional activity in human cells."
@@ -1481,6 +3445,47 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "Mitotic (AURKA / AURKB / PLK1): WT=0.71 -> Mut=0.41 (\u0394=-0.30)",
+        "pdbe_is_ppi": false,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "No experimental Cryo-EM/X-Ray interface/ligand at this residue",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.1039,
+          "calibrated_score_100": 10.4,
+          "lr_plus": 0.152,
+          "lr_ci95": [
+            0.128,
+            0.176
+          ],
+          "acmg_bayesian_tier": "BP4_Moderate",
+          "bayesian_points": -2,
+          "top_attributions": [
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.247
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": -0.21
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": -0.108
+            },
+            {
+              "feature": "pdbe_is_drug_pocket",
+              "log_odds_contrib": -0.093
+            }
+          ]
+        },
         "open_targets_drugs": [
           "GSK-690693",
           "CEP-2563",
@@ -1499,7 +3504,39 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.2735,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.2086,
+          "calibrated_score_100": 20.9,
+          "lr_plus": 0.52,
+          "lr_ci95": [
+            0.435,
+            0.614
+          ],
+          "acmg_bayesian_tier": "Indeterminate",
+          "bayesian_points": 0,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.426
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.403
+            },
+            {
+              "feature": "ix_exposed_x_aca_phos",
+              "log_odds_contrib": 0.231
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Cytokine or receptor stimulation in knock-in/reconstituted human immune cells (e.g. IFN-gamma/IL-2/LPS); quantify phospho-S580 kinetics by phospho-flow/immunoblot and downstream transcriptional response (ISGs / NF-kB / IL-1beta).",
       "falsification_criterion": "Refuted if stimulated signaling kinetics, target gene expression, and phosphorylation stoichiometry remain indistinguishable from WT."
@@ -1530,6 +3567,51 @@
         "mavedb_confirmed_lof": false,
         "mavedb_summary": "Not yet assayed in MaveDB (Open)",
         "delta_motif_summary": "AGC / CAMK (AKT / PKA / CHEK1/2 / AMPK): WT=0.98 -> Mut=0.53 (\u0394=-0.45)",
+        "pdbe_is_ppi": true,
+        "pdbe_is_drug_or_atp": false,
+        "pdbe_ppi_partners": [
+          "Interleukin-1 receptor-associated kinase 4 (Q9NWZ3)",
+          "Interleukin-1 receptor-associated kinase-like 2 (O43187)",
+          "Myeloid differentiation primary response protein MyD88 (Q99836)"
+        ],
+        "pdbe_drug_ligands": [],
+        "pdbe_summary": "PPI: Interleukin-1 receptor-associated kinase 4 (Q9NWZ3), Interleukin-1 receptor-associated kinase-like 2 (O43187)",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.4914,
+          "calibrated_score_100": 49.1,
+          "lr_plus": 2.948,
+          "lr_ci95": [
+            2.741,
+            3.165
+          ],
+          "acmg_bayesian_tier": "PP3_Supporting",
+          "bayesian_points": 1,
+          "top_attributions": [
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": 0.905
+            },
+            {
+              "feature": "pdbe_is_ppi",
+              "log_odds_contrib": 0.401
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.338
+            },
+            {
+              "feature": "is_exposed_surface",
+              "log_odds_contrib": -0.214
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.156
+            }
+          ]
+        },
         "open_targets_drugs": [
           "ZIMLOVISERTIB"
         ],
@@ -1545,10 +3627,303 @@
         "is_novel_kinome_site": true,
         "am_pathogenicity": 0.3137,
         "am_class": "LBen",
-        "is_am_blindspot": true
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.4658,
+          "calibrated_score_100": 46.6,
+          "lr_plus": 2.635,
+          "lr_ci95": [
+            2.255,
+            3.076
+          ],
+          "acmg_bayesian_tier": "PP3_Supporting",
+          "bayesian_points": 1,
+          "top_attributions": [
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "ix_aca_phos_x_pdbe",
+              "log_odds_contrib": 0.41
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.356
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": 0.326
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.296
+            }
+          ]
+        }
       },
       "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring S23 phosphorylation (IRAK4) via Phos-tag/MS and downstream NCI CPTAC Human Tumors (GBM) signaling output.",
       "falsification_criterion": "Refuted if mutant shows unaltered S23 phosphorylation and >=85% WT functional activity in human cells."
+    },
+    {
+      "id": "KVC-029",
+      "category": "PDBE_PPI_DRUG_SYNERGY",
+      "status": "OPEN_FOR_WETLAB",
+      "commercial_safe": false,
+      "gene": "TP53",
+      "uniprot": "P04637",
+      "variant": "S149C",
+      "pathway": "DNA Damage / Cell Cycle",
+      "disease_context": [],
+      "title": "3D PPI + DRUG-POCKET SYNERGY: TP53 S149C hits exposed S149 directly inside an experimental PPI & ligand pocket",
+      "hypothesis": "Triple-convergence AlphaMissense blindspot (AM=0.0758): TP53 S149C sits on a solvent-exposed structured surface (NV=0.6172, CN=7) disrupting S149 (DIRECT_PHOSPHO_ABOLITION) directly on an experimental PDBe-KB 3D biological PPI interface (Cellular tumor antigen p53 (P04637)) AND small-molecule binding pocket (A1JMP: 1-~{tert}-butyl-~{N}-[[3-[4-[[(3~{S},4~{R})-3-fluoranyl).",
+      "computational_evidence": {
+        "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+        "phosphosite": "S149",
+        "kinase_commercial": "UniProt Curated / Consensus PSSM",
+        "distance_3d_angstroms": 0.0,
+        "plddt": 96.19,
+        "surface_zone": "EXPOSED_SURFACE",
+        "nv_exposure": 0.6172,
+        "cn_10a": 7,
+        "cbioportal_exact_tumors": 0,
+        "cbioportal_codon_tumors": 10,
+        "mavedb_confirmed_lof": false,
+        "mavedb_summary": "Assayed neutral in yeast/cell DMS",
+        "delta_motif_summary": "Acidophilic (CK2 / CSNK2A1): WT=0.35 -> Mut=0.0 (\u0394=-0.35)",
+        "pdbe_is_ppi": true,
+        "pdbe_is_drug_or_atp": true,
+        "pdbe_ppi_partners": [
+          "Cellular tumor antigen p53 (P04637)",
+          "Maltose/maltodextrin-binding periplasmic protein (P0AEX9)",
+          "Ubiquitin-protein ligase E3A (Q05086)"
+        ],
+        "pdbe_drug_ligands": [
+          "A1JMP: 1-~{tert}-butyl-~{N}-[[3-[4-[[(3~{S}",
+          "A1JMR: 4-[3-[4-[[(3~{S},4~{R})-3-fluoranyl-"
+        ],
+        "pdbe_summary": "PPI: Cellular tumor antigen p53 (P04637), Maltose/maltodextrin-binding periplasmic protein (P0AEX9) | Drug Pocket: A1JMP: 1-~{tert}-butyl-~{N}-[[3-[4-[[(3~{S}, A1JMR: 4-[3-[4-[[(3~{S},4~{R})-3-fluoranyl-",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.841,
+          "calibrated_score_100": 84.1,
+          "lr_plus": 11.596,
+          "lr_ci95": [
+            9.227,
+            15.491
+          ],
+          "acmg_bayesian_tier": "PP3_Moderate",
+          "bayesian_points": 2,
+          "top_attributions": [
+            {
+              "feature": "pdbe_is_drug_pocket",
+              "log_odds_contrib": 1.564
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": 1.201
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.679
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.557
+            },
+            {
+              "feature": "pdbe_is_ppi",
+              "log_odds_contrib": 0.401
+            }
+          ]
+        },
+        "open_targets_drugs": [
+          "PF-00477736",
+          "RABUSERTIB",
+          "RG-7602",
+          "RG-7741"
+        ],
+        "cptac_cohorts": [],
+        "cptac_quantified_tumors": 0,
+        "ebi_pride_ms_detected": false,
+        "cptac_ms_summary": "Not yet captured in bulk CPTAC LC-MS/MS (candidate for targeted phospho-enrichment)"
+      },
+      "academic_only_evidence": {
+        "top_kinase_af_kinome": "CHEK1",
+        "is_novel_kinome_site": true,
+        "am_pathogenicity": 0.0758,
+        "am_class": "LBen",
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.4571,
+          "calibrated_score_100": 45.7,
+          "lr_plus": 2.635,
+          "lr_ci95": [
+            2.255,
+            3.076
+          ],
+          "acmg_bayesian_tier": "PP3_Supporting",
+          "bayesian_points": 1,
+          "top_attributions": [
+            {
+              "feature": "pdbe_is_drug_pocket",
+              "log_odds_contrib": 1.042
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.973
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.927
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": 0.433
+            }
+          ]
+        }
+      },
+      "suggested_wetlab_protocol": "DNA-damage response assay (ionizing radiation or etoposide/MMS treatment) in isogenic CRISPR-edited human cells; quantify S149 phosphorylation kinetics (CHEK1) and downstream checkpoint / HR repair or BAX/p21 transactivation.",
+      "falsification_criterion": "Refuted if DNA-damage survival, checkpoint arrest, and transcriptional/repair readouts match WT within 15% under genotoxic stress."
+    },
+    {
+      "id": "KVC-030",
+      "category": "PDBE_PPI_DRUG_SYNERGY",
+      "status": "OPEN_FOR_WETLAB",
+      "commercial_safe": false,
+      "gene": "VHL",
+      "uniprot": "P40337",
+      "variant": "R69C",
+      "pathway": "Hypoxia / Ubiquitination",
+      "disease_context": [],
+      "title": "3D PPI + DRUG-POCKET SYNERGY: VHL R69C hits exposed S72 directly inside an experimental PPI & ligand pocket",
+      "hypothesis": "Triple-convergence AlphaMissense blindspot (AM=0.1594): VHL R69C sits on a solvent-exposed structured surface (NV=0.7368, CN=7) disrupting S72 (MOTIF_KEY_POSITION) directly on an experimental PDBe-KB 3D biological PPI interface (von Hippel-Lindau disease tumor suppressor (P40337)) AND small-molecule binding pocket (A1CBL: 1-[(2-fluorophenyl)methyl]-4-(propan-2-yl)piperazine).",
+      "computational_evidence": {
+        "impact_type": "MOTIF_KEY_POSITION",
+        "phosphosite": "S72",
+        "kinase_commercial": "UniProt Curated / Consensus PSSM",
+        "distance_3d_angstroms": 5.0,
+        "plddt": 96.19,
+        "surface_zone": "EXPOSED_SURFACE",
+        "nv_exposure": 0.7368,
+        "cn_10a": 7,
+        "cbioportal_exact_tumors": 0,
+        "cbioportal_codon_tumors": 0,
+        "mavedb_confirmed_lof": false,
+        "mavedb_summary": "Assayed neutral in yeast/cell DMS",
+        "delta_motif_summary": "AGC / CAMK (AKT / PKA / CHEK1/2 / AMPK): WT=0.7 -> Mut=0.25 (\u0394=-0.45)",
+        "pdbe_is_ppi": true,
+        "pdbe_is_drug_or_atp": true,
+        "pdbe_ppi_partners": [
+          "von Hippel-Lindau disease tumor suppressor (P40337)",
+          "SWI/SNF-related matrix-associated actin-dependent regulator  (P51531)",
+          "Hypoxia-inducible factor 1-alpha (Q16665)"
+        ],
+        "pdbe_drug_ligands": [
+          "A1CBL: 1-[(2-fluorophenyl)methyl]-4-(propan",
+          "LFE: ~{N}-[(5~{S},7~{R},11~{S},23~{S})-11"
+        ],
+        "pdbe_summary": "PPI: von Hippel-Lindau disease tumor suppressor (P40337), SWI/SNF-related matrix-associated actin-dependent regulator  (P51531) | Drug Pocket: A1CBL: 1-[(2-fluorophenyl)methyl]-4-(propan, LFE: ~{N}-[(5~{S},7~{R},11~{S},23~{S})-11",
+        "calibrated_v2_commercial": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Commercial v2.0 (3D + Surface + PDBe-KB PPI/Drug + CPTAC + Interactions)",
+          "license_tier": "COMMERCIAL_SAFE_CC_BY_4.0_CC0_MIT",
+          "p_pathogenic": 0.8336,
+          "calibrated_score_100": 83.4,
+          "lr_plus": 11.596,
+          "lr_ci95": [
+            9.227,
+            15.491
+          ],
+          "acmg_bayesian_tier": "PP3_Moderate",
+          "bayesian_points": 2,
+          "top_attributions": [
+            {
+              "feature": "pdbe_is_drug_pocket",
+              "log_odds_contrib": 1.564
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": 1.314
+            },
+            {
+              "feature": "plddt_hinge_70",
+              "log_odds_contrib": 0.679
+            },
+            {
+              "feature": "cn_10a",
+              "log_odds_contrib": -0.557
+            },
+            {
+              "feature": "nv_exposure",
+              "log_odds_contrib": -0.545
+            }
+          ]
+        },
+        "open_targets_drugs": [],
+        "cptac_cohorts": [],
+        "cptac_quantified_tumors": 0,
+        "ebi_pride_ms_detected": false,
+        "cptac_ms_summary": "Not yet captured in bulk CPTAC LC-MS/MS (candidate for targeted phospho-enrichment)"
+      },
+      "academic_only_evidence": {
+        "top_kinase_af_kinome": "ATM",
+        "is_novel_kinome_site": true,
+        "am_pathogenicity": 0.1594,
+        "am_class": "LBen",
+        "is_am_blindspot": true,
+        "calibrated_v2_academic": {
+          "model_version": "2.0.0",
+          "model_name": "Kinome-VUS Academic Orthogonal Fusion v2.0 (AlphaMissense + 3D Kinome + PDBe-KB PPI/Drug + CPTAC)",
+          "license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0",
+          "p_pathogenic": 0.6116,
+          "calibrated_score_100": 61.2,
+          "lr_plus": 2.635,
+          "lr_ci95": [
+            2.255,
+            3.076
+          ],
+          "acmg_bayesian_tier": "PP3_Supporting",
+          "bayesian_points": 1,
+          "top_attributions": [
+            {
+              "feature": "pdbe_is_drug_pocket",
+              "log_odds_contrib": 1.042
+            },
+            {
+              "feature": "aca_is_structured_hit",
+              "log_odds_contrib": 0.742
+            },
+            {
+              "feature": "am_score",
+              "log_odds_contrib": -0.706
+            },
+            {
+              "feature": "am_logit",
+              "log_odds_contrib": -0.672
+            },
+            {
+              "feature": "pdbe_log_ppi_count",
+              "log_odds_contrib": 0.474
+            }
+          ]
+        }
+      },
+      "suggested_wetlab_protocol": "Isogenic human-cell functional assay (CRISPR knock-in or complementation) measuring S72 phosphorylation (ATM) via Phos-tag/MS and downstream Hypoxia / Ubiquitination signaling output.",
+      "falsification_criterion": "Refuted if mutant shows unaltered S72 phosphorylation and >=85% WT functional activity in human cells."
     }
   ]
 }

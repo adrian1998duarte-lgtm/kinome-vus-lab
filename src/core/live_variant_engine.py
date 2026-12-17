@@ -18,11 +18,13 @@ from pathlib import Path
 from typing import Any
 
 from src.core.analyzer import _classify_motif_disruption, _compute_priority_score, _get_domain_context, build_unified_phosphosites
+from src.core.calibrated_scorer_v2 import predict_calibrated_v2
 from src.core.cbioportal_client import lookup_somatic_tumor_recurrence
 from src.core.clients_commercial import fetch_alphafold_plddt, fetch_uniprot_protein
 from src.core.commercial_motif_predictor import compute_commercial_delta_motif
 from src.core.gene_panel import ONCOLOGY_PANEL
 from src.core.mavedb_client import lookup_mavedb_wetlab
+from src.core.pdbe_kb_client import fetch_pdbe_kb_3d_sites, lookup_pdbe_kb_residue_context
 from src.core.spatial_and_clinical import (
     AA3_TO_AA1,
     classify_surface_zone,
@@ -130,6 +132,8 @@ def analyze_user_variants(
         # Pre-warm gene-level caches once per unique gene to prevent duplicate concurrent API calls
         lookup_somatic_tumor_recurrence(gene, "__WARM__", 0, db_path)
         lookup_mavedb_wetlab(gene, "__WARM__", raw_dir, db_path)
+        fetch_pdbe_kb_3d_sites(uniprot, db_path)
+        unified_com = unified if mode == "commercial" else build_unified_phosphosites(up, None, "commercial")
         return gene, {
             "uniprot": uniprot,
             "pathway": pathway,
@@ -140,6 +144,7 @@ def analyze_user_variants(
             "surface": surface,
             "am": am,
             "unified": unified,
+            "unified_com": unified_com,
         }, None
 
     with ThreadPoolExecutor(max_workers=min(6, max(1, len(unique_genes)))) as pool:
@@ -243,11 +248,12 @@ def analyze_user_variants(
             plddt=plddt_val,
         )
 
-        # Live enrichment: gnomAD/ClinVar, CIViC v2, Open Targets v4, cBioPortal MSK-IMPACT, MaveDB wet-lab
+        # Live enrichment: gnomAD/ClinVar, CIViC v2, Open Targets v4, cBioPortal MSK-IMPACT, MaveDB wet-lab, PDBe-KB 3D PPI/Drug
         gnomad_cv = fetch_gnomad_and_clinvar_variant(gene, ref, pos, alt, raw_dir)
         civic = fetch_civic_evidence(gene, vlabel, raw_dir)
         somatic = lookup_somatic_tumor_recurrence(gene, vlabel, pos, db_path)
         mavedb = lookup_mavedb_wetlab(gene, vlabel, raw_dir, db_path)
+        pdbe_ctx = lookup_pdbe_kb_residue_context(g["uniprot"], pos, db_path)
 
         kinase_target = (best_site.get("top_kinase_name") if best_site else None) or gene
         drugs_target = fetch_opentargets_drugs(kinase_target, raw_dir)
@@ -278,12 +284,70 @@ def analyze_user_variants(
         if surface_zone == "EXPOSED_SURFACE" and priority_score >= 40:
             priority_score = min(100, priority_score + 6)
             flags.append(f"Pure Exposed Surface (NV={nv_exp}, CN={cn_10a})")
+        if pdbe_ctx["is_drug_ligand_pocket"] or pdbe_ctx["is_cofactor_atp_pocket"]:
+            priority_score = min(100, priority_score + 10)
+            flags.append("PDBe-KB Experimental 3D Drug/ATP Pocket")
+        elif pdbe_ctx["is_ppi_interface"]:
+            priority_score = min(100, priority_score + 7)
+            flags.append(f"PDBe-KB Biological 3D PPI Interface ({pdbe_ctx['ppi_partner_count']} partner)")
         if mavedb["any_damaging"]:
             priority_score = min(100, priority_score + 10)
             flags.append("Wet-Lab CONFIRMED LOF (MaveDB PS3)")
         if somatic["exact_variant_tumors"] >= 2:
             priority_score = min(100, priority_score + 6)
             flags.append(f"Recurrent in {somatic['exact_variant_tumors']} MSK-IMPACT tumors")
+
+        dist_3d = None
+        if best_site and spatial_3d:
+            for sh in spatial_3d:
+                if sh["site_pos"] == best_site["pos"]:
+                    dist_3d = sh["distance_angstroms"]
+                    break
+        if dist_3d is None and spatial_3d:
+            dist_3d = spatial_3d[0]["distance_angstroms"]
+
+        # Kinome-VUS v2.0 Calibrated Bayesian OddsPath Inference (strictly license-isolated!)
+        strong_imp_set = ("DIRECT_PHOSPHO_ABOLITION", "DIRECT_PHOSPHOMIMETIC", "DIRECT_PHOSPHO_SWAP", "MOTIF_KEY_POSITION", "SPATIAL_3D_PROXIMAL")
+        is_strong_hit_now = is_structured and (best_impact in strong_imp_set)
+        if mode == "commercial":
+            com_imp_v, com_is_3d_v, com_dist_v, com_s_hit_v = best_impact, (best_impact == "SPATIAL_3D_PROXIMAL"), dist_3d, is_strong_hit_now
+        else:
+            # Compute clean commercial phosphosite features separately if needed for fallback on giant proteins without AM
+            c_spatial = compute_3d_spatial_neighbors(pos, g["unified_com"], coords, max_angstroms=8.0)
+            c_hit_lin = any(abs(pos - sp) <= 7 for sp, s in g["unified_com"].items() if s["is_high_confidence"])
+            c_hit_dir = pos in g["unified_com"] and g["unified_com"][pos]["is_high_confidence"]
+            com_imp_v = "DIRECT_PHOSPHO_ABOLITION" if c_hit_dir else ("MOTIF_KEY_POSITION" if c_hit_lin else ("SPATIAL_3D_PROXIMAL" if c_spatial else "NONE"))
+            com_is_3d_v = bool(c_spatial and not c_hit_lin)
+            com_dist_v = c_spatial[0]["distance_angstroms"] if c_spatial else None
+            com_s_hit_v = bool(is_structured and (c_hit_lin or c_spatial))
+
+        model_path = raw_dir.parent / "processed" / "kinome_v2_calibrated_model.json"
+        v2_feat_rec = {
+            "plddt": plddt_val,
+            "nv_exposure": nv_exp,
+            "cn_10a": cn_10a,
+            "com_impact": com_imp_v,
+            "com_is_3d_hit": com_is_3d_v,
+            "com_min_3d_dist": com_dist_v,
+            "com_is_structured_hit": com_s_hit_v,
+            "com_delta_motif": delta_motif["delta"],
+            "com_delta_motif_wt": delta_motif["wt_score"],
+            "pdbe_has_data": pdbe_ctx["has_experimental_pdbe_data"],
+            "pdbe_is_ppi": pdbe_ctx["is_ppi_interface"],
+            "pdbe_ppi_count": pdbe_ctx["ppi_partner_count"],
+            "pdbe_is_drug_pocket": pdbe_ctx["is_drug_ligand_pocket"],
+            "pdbe_is_cofactor_pocket": pdbe_ctx["is_cofactor_atp_pocket"],
+            "cptac_direct_hit": 0,
+            "cptac_prox_hit": 0,
+            "aca_impact": best_impact if mode == "academic" else "NONE",
+            "aca_is_3d_hit": (best_impact == "SPATIAL_3D_PROXIMAL") if mode == "academic" else False,
+            "aca_min_3d_dist": dist_3d if mode == "academic" else None,
+            "aca_is_structured_hit": is_strong_hit_now if mode == "academic" else False,
+            "aca_is_novel_kinome": (best_site["is_novel_kinome"] if best_site else False) if mode == "academic" else False,
+            "aca_site_conf": (best_site["site_confidence"] if best_site else None) if mode == "academic" else None,
+            "am_score": am_score if mode == "academic" else None,
+        }
+        calibrated_v2 = predict_calibrated_v2(v2_feat_rec, mode=mode, model_path=model_path)
 
         acmg_tags = compute_acmg_research_tags(
             is_structured=is_structured,
@@ -296,16 +360,9 @@ def analyze_user_variants(
             mavedb_info=mavedb,
             somatic_info=somatic,
             delta_motif=delta_motif,
+            pdbe_info=pdbe_ctx,
+            calibrated_v2=calibrated_v2,
         )
-
-        dist_3d = None
-        if best_site and spatial_3d:
-            for sh in spatial_3d:
-                if sh["site_pos"] == best_site["pos"]:
-                    dist_3d = sh["distance_angstroms"]
-                    break
-        if dist_3d is None and spatial_3d:
-            dist_3d = spatial_3d[0]["distance_angstroms"]
 
         return {
             "gene": gene,
@@ -356,6 +413,8 @@ def analyze_user_variants(
             "civic": civic,
             "mavedb_wetlab": mavedb,
             "cbioportal_somatic": somatic,
+            "pdbe_kb_3d": pdbe_ctx,
+            "calibrated_v2": calibrated_v2,
             "drug_context": drugs_target,
             "acmg_research_tags": acmg_tags,
             "license_tier": (
@@ -376,11 +435,11 @@ def analyze_user_variants(
     results.sort(key=lambda x: x["priority_score"], reverse=True)
     return {
         "mode": mode,
-        "version": "1.3.0",
+        "version": "2.0.0",
         "license_notice": (
-            "ACADEMIC RESEARCH MODE — Includes AlphaFold Kinome & AlphaMissense (CC BY-NC 4.0, Non-Commercial Only)."
+            "ACADEMIC RESEARCH MODE — Includes AlphaFold Kinome & AlphaMissense (CC BY-NC 4.0, Non-Commercial Only) + Calibrated Bayesian OddsPath v2.0 + PDBe-KB 3D PPI/Drug."
             if mode == "academic"
-            else "COMMERCIAL-SAFE MODE — Strictly uses UniProtKB (CC BY 4.0), AlphaFold DB v6 / RCSB PDB (CC BY 4.0 / CC0), MIT Δ-Motif, ClinVar, gnomAD, MaveDB (CC0), cBioPortal, CIViC v2 (CC0/MIT) & Open Targets v4 (CC0)."
+            else "COMMERCIAL-SAFE MODE — Strictly uses UniProtKB (CC BY 4.0), AlphaFold DB v6 / RCSB PDB / PDBe-KB PPI & Drug Pockets (CC BY 4.0 / CC0), Calibrated Commercial Bayesian Score v2.0, MIT Δ-Motif, ClinVar, gnomAD, MaveDB (CC0), cBioPortal, CIViC v2 (CC0/MIT) & Open Targets v4 (CC0)."
         ),
         "analyzed_count": len(results),
         "truncated": len(variants) > max_variants,

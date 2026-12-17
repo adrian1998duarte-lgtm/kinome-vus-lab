@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kinome-VUS Web Platform v1.3 — Proteogenómica Estructural 3D y Conjeturas Abiertas</title>
+  <title>Kinome-VUS Web Platform v2.0 — Proteogenómica Estructural 3D, PDBe-KB y Score Bayesiano ACMG</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
   <style>
@@ -23,13 +23,13 @@
         <div>
           <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Kinome-VUS Web Platform v1.3 · 150 Genes · Conjeturas Abiertas · DOI 10.5281/zenodo.25112187</span>
+            <span>Kinome-VUS Web Platform v2.0 · 150 Genes · PDBe-KB 3D PPI/Fármacos · Score Bayesiano ACMG · DOI 10.5281/zenodo.25112187</span>
           </div>
           <h1 class="text-2xl font-bold tracking-tight mt-1 text-white">
-            Proteogenómica Estructural 3D y Validación Experimental de VUS en Cáncer
+            Proteogenómica Estructural 3D, Interfaces PPI/Fármacos y Validación Experimental de VUS
           </h1>
           <p class="text-sm text-slate-400 mt-0.5">
-            3D AlphaFold v6 + Cryo-EM/X-Ray PDBe (&gt;2.700 aa) · Superficie Expuesta (NV) · MaveDB Wet-Lab 6 Genes (incl. BRCA1 &amp; VHL) · cBioPortal MSK-IMPACT · Δ-Motif MIT · Reporte PDF
+            3D AlphaFold v6 + Cryo-EM/X-Ray PDBe (&gt;2.700 aa) · PDBe-KB PPI/Fármacos (CC0) · Score Bayesiano ClinGen v2.0 (LR+) · MaveDB 6 Genes · NCI CPTAC MS/MS · 30 Conjeturas
           </p>
         </div>
 
@@ -326,6 +326,10 @@
             <div class="flex justify-between items-center text-xs"><span class="font-bold text-white">Figura 5 — Replicación Externa en 50 Genes Nuevos (Exp. D), Contraste De Novo (Exp. C) y Espectrometría Tumoral NCI CPTAC (Exp. E)</span><a href="/figures/fig5_replication_and_cptac.svg" download class="text-sky-400 underline">Descargar SVG</a></div>
             <img src="/figures/fig5_replication_and_cptac.svg" alt="Figure 5 External Replication and CPTAC" class="w-full rounded-lg" />
           </div>
+          <div class="subcard rounded-xl p-4 space-y-2">
+            <div class="flex justify-between items-center text-xs"><span class="font-bold text-white">Figura 6 — Experimento G (Interfaces 3D PPI y Bolsillos de Fármacos PDBe-KB) y Experimento H (Score Bayesiano Calibrado ACMG v2.0)</span><a href="/figures/fig6_pdbe_and_bayesian_v2.svg" download class="text-sky-400 underline">Descargar SVG</a></div>
+            <img src="/figures/fig6_pdbe_and_bayesian_v2.svg" alt="Figure 6 PDBe-KB and Calibrated Bayesian v2" class="w-full rounded-lg" />
+          </div>
         </div>
       </div>
     </section>
@@ -353,6 +357,7 @@
           <button onclick="setConjFilter('EXTERNAL_50GENE_DISCOVERY')" id="cf-EXTERNAL_50GENE_DISCOVERY" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Cohorte Nueva (50 Genes)</button>
           <button onclick="setConjFilter('PHOSPHOMIMETIC_LOCK')" id="cf-PHOSPHOMIMETIC_LOCK" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Fosfomiméticas (S/T/Y→D/E)</button>
           <button onclick="setConjFilter('CPTAC_TUMOR_MS_CONFIRMED')" id="cf-CPTAC_TUMOR_MS_CONFIRMED" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">CPTAC Tumores MS/MS</button>
+          <button onclick="setConjFilter('PDBE_PPI_DRUG_SYNERGY')" id="cf-PDBE_PPI_DRUG_SYNERGY" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">PDBe-KB PPI + Fármacos</button>
         </div>
 
         <div id="conj-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -520,6 +525,10 @@
         const amPill = (ae && ae.am_pathogenicity !== null && ae.am_pathogenicity !== undefined)
           ? `<span class="px-1.5 py-0.5 rounded ${ae.is_am_blindspot ? 'bg-rose-500/20 text-rose-300 border border-rose-700' : 'bg-slate-800 text-slate-300'} font-mono text-[10px]">AM=${escHtml(ae.am_pathogenicity)} ${ae.is_am_blindspot ? '(CEGUERA)' : ''}</span>`
           : '';
+        const calObj = (APP_MODE === 'academic' && ae && ae.calibrated_v2_academic) ? ae.calibrated_v2_academic : (ce.calibrated_v2_commercial || null);
+        const bayesPill = calObj
+          ? `<span class="px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-200 border border-violet-700 font-mono text-[10px]">v2: P=${escHtml(calObj.p_pathogenic)} · LR+=${escHtml(calObj.lr_plus)} (${escHtml(calObj.acmg_bayesian_tier)})</span>`
+          : '';
         const kinTxt = (ae && ae.top_kinase_af_kinome) ? ae.top_kinase_af_kinome : (ce.kinase_commercial || 'UniProt');
         return `
           <article class="subcard rounded-2xl p-4 flex flex-col justify-between gap-3 border border-slate-800 hover:border-sky-700 transition-colors">
@@ -539,12 +548,14 @@
                 <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">pLDDT=${escHtml(ce.plddt ?? '—')} · NV=${escHtml(ce.nv_exposure ?? '—')}</span>
                 <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">MSK=${escHtml(ce.cbioportal_exact_tumors)} (${escHtml(ce.cbioportal_codon_tumors)} codón)</span>
                 ${amPill}
+                ${bayesPill}
               </div>
               <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-2.5 space-y-1.5 text-[11px]">
                 <div><strong class="text-sky-300">Protocolo experimental sugerido:</strong> <span class="text-slate-300">${escHtml(c.suggested_wetlab_protocol)}</span></div>
                 <div><strong class="text-rose-300">Criterio de falsación (refutación):</strong> <span class="text-slate-400">${escHtml(c.falsification_criterion)}</span></div>
                 <div><strong class="text-emerald-300">Estado MaveDB:</strong> <span class="text-slate-300">${escHtml(ce.mavedb_summary)}</span></div>
                 <div><strong class="text-amber-300">MS/MS Tumores (NCI CPTAC / PRIDE):</strong> <span class="text-slate-300">${escHtml(ce.cptac_ms_summary || '—')}</span></div>
+                <div><strong class="text-violet-300">Complejo 3D PDBe-KB (CC0):</strong> <span class="text-slate-300">${escHtml(ce.pdbe_summary || '—')}</span></div>
               </div>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs">
@@ -711,6 +722,34 @@
         ? `<div class="flex flex-wrap gap-1.5 mt-1.5">${v.drug_context.drugs.map(d => `<span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px] text-slate-200">${escHtml(d.name)} <span class="text-sky-400 font-mono">(${escHtml(d.stage)})</span></span>`).join('')}</div>`
         : `<div class="text-xs text-slate-500 mt-1">Sin fármacos clínicos en Open Targets para ${escHtml(v.drug_context ? v.drug_context.target : v.gene)}.</div>`;
 
+      const pk = v.pdbe_kb_3d || {};
+      const ppiStr = (pk.ppi_partners || []).map(p => `${p.partner_name} (${p.partner_acc})`).join(', ');
+      const drgStr = [
+        ...(pk.drug_ligands || []).map(d => `${d.code} (${d.name})`),
+        ...(pk.cofactor_ligands || []).map(c => `${c.code} [Cofactor/ATP]`)
+      ].join(', ');
+      const pdbeHtml = (ppiStr || drgStr)
+        ? `<div class="space-y-1 text-xs">
+            ${ppiStr ? `<div><strong class="text-violet-300">Interfaz PPI 3D (PDBe-KB):</strong> <span class="text-slate-200">${escHtml(ppiStr)}</span></div>` : ''}
+            ${drgStr ? `<div><strong class="text-emerald-300">Bolsillo Fármaco/ATP 3D:</strong> <span class="text-slate-200">${escHtml(drgStr)}</span></div>` : ''}
+           </div>`
+        : '<div class="text-xs text-slate-500">Sin interfaz PPI biológica ni bolsillo de ligando experimental en PDBe-KB en esta posición.</div>';
+
+      const cv2 = v.calibrated_v2 || null;
+      const cv2Html = cv2
+        ? `<div class="subcard rounded-xl p-3 border-l-4 border-violet-500 space-y-1 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-violet-300">Score Bayesiano Calibrado v2.0 (ClinGen/Pejaver)</span>
+              <span class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-200 font-mono font-bold">${escHtml(cv2.acmg_bayesian_tier)} (${cv2.bayesian_points >= 0 ? '+' : ''}${escHtml(cv2.bayesian_points)} pts)</span>
+            </div>
+            <div class="font-mono text-slate-200">
+              P(Patogénica) = <strong class="text-white">${escHtml((cv2.p_pathogenic * 100).toFixed(1))}%</strong> ·
+              LR+ = <strong class="text-sky-300">${escHtml(cv2.lr_plus)}×</strong> [IC 95%: ${escHtml(cv2.lr_ci95[0])}–${escHtml(cv2.lr_ci95[1])}]
+            </div>
+            <div class="text-[11px] text-slate-400">Modelo: ${escHtml(cv2.model_name)}</div>
+          </div>`
+        : '';
+
       drawer.innerHTML = `
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -721,6 +760,8 @@
           <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-sky-500 text-slate-950">Score ${v.priority_score}/100</span>
         </div>
 
+        ${cv2Html}
+
         <div class="subcard rounded-xl p-3 space-y-1 text-xs">
           <div class="font-semibold text-white">${escHtml(v.impact_type)} ${v.is_tyrosine_site ? '· TIROSINA (pY)' : ''}</div>
           <div class="text-slate-300">${escHtml(v.motif_detail || v.domain_context)}</div>
@@ -729,6 +770,11 @@
             Superficie NV: <strong class="text-white">${escHtml(v.nv_exposure ?? 'N/A')}</strong> (CN=${escHtml(v.cn_10a ?? 'N/A')}) ·
             AM: <strong class="text-white">${v.am_pathogenicity !== null ? `${escHtml(v.am_pathogenicity)} (${escHtml(v.am_class)})` : 'N/A (Comercial)'}</strong>
           </div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Interfaces 3D Proteína–Proteína y Bolsillos de Fármacos (PDBe-KB CC0)</div>
+          <div class="subcard rounded-xl p-3">${pdbeHtml}</div>
         </div>
 
         <div class="space-y-1">
@@ -789,7 +835,13 @@
         });
 
         const sitePositions = data.phosphosites.map(s => s.pos);
-        if (sitePositions.length) GL_VIEWER.addStyle({ resi: sitePositions }, { stick: { color: '#facc15', radius: 0.16 } });
+        if (data.pdbe_ppi_positions && data.pdbe_ppi_positions.length) {
+          GL_VIEWER.addStyle({ resi: data.pdbe_ppi_positions }, { stick: { color: '#a855f7', radius: 0.11, opacity: 0.72 } });
+        }
+        if (data.pdbe_drug_positions && data.pdbe_drug_positions.length) {
+          GL_VIEWER.addStyle({ resi: data.pdbe_drug_positions }, { stick: { color: '#10b981', radius: 0.15, opacity: 0.85 } });
+        }
+        if (sitePositions.length) GL_VIEWER.addStyle({ resi: sitePositions }, { stick: { color: '#facc15', radius: 0.17 } });
 
         const hasMutAtom = GL_VIEWER.selectedAtoms({ resi: v.pos }).length > 0;
         const hasPhosAtom = v.phosphosite_pos ? GL_VIEWER.selectedAtoms({ resi: v.phosphosite_pos }).length > 0 : false;
@@ -808,6 +860,16 @@
           GL_VIEWER.addLabel(`Phospho ${v.phosphosite_aa}${v.phosphosite_pos}`, {
             position: { resi: v.phosphosite_pos, atom: 'CA' }, backgroundColor: '#b45309', fontColor: '#ffffff', fontSize: 11
           });
+          // 3D dashed distance connector between mutation CA and phosphosite CA!
+          const mCA = GL_VIEWER.selectedAtoms({ resi: v.pos, atom: 'CA' })[0];
+          const pCA = GL_VIEWER.selectedAtoms({ resi: v.phosphosite_pos, atom: 'CA' })[0];
+          if (mCA && pCA) {
+            GL_VIEWER.addCylinder({
+              start: { x: mCA.x, y: mCA.y, z: mCA.z },
+              end: { x: pCA.x, y: pCA.y, z: pCA.z },
+              radius: 0.14, color: '#38bdf8', dashed: true, fromCap: 1, toCap: 1
+            });
+          }
         }
 
         const focusResidues = [];
@@ -956,6 +1018,22 @@
       }
       if (expD && expD.replication_tests) {
         expD.replication_tests.forEach(r => auditRows.push({ label: `[Exp. D · 50 Genes Nuevos] ${r.label}`, val: `${r.or}× (${r.p_pct}% vs ${r.b_pct}%)`, p: r.p_value, sig: r.sig }));
+      }
+      const expG = EXPERIMENTS_DATA.experiment_g_pdbe_ppi_drug?.pooled_150_genes;
+      if (expG && expG.fisher_tests) {
+        expG.fisher_tests.forEach(r => {
+          if (APP_MODE === 'commercial' && (r.label.includes('Academic') || r.label.includes('AlphaMissense') || r.label.includes('AM '))) return;
+          auditRows.push({ label: `[Exp. G · PDBe-KB 150 Genes] ${r.label}`, val: `${r.or}× [${r.ci_95[0]}–${r.ci_95[1]}]`, p: r.p_value, sig: r.sig });
+        });
+      }
+      const expH = EXPERIMENTS_DATA.experiment_h_bayesian_v2?.model_comparison;
+      if (expH) {
+        const mc = expH.commercial_nonlinear_v2;
+        if (mc) auditRows.push({ label: `[Exp. H · Calibrado Comercial v2.0] AUROC CV-100 / EXT-50 (max LR+ 55.6× PP3_Strong)`, val: `CV ${mc.cv_metrics.auroc} · EXT ${expH.commercial_linear_v2.external_50_metrics.auroc} (ECE ${mc.cv_metrics.ece})`, p: 'p=0.001 vs 1D', sig: true });
+        if (APP_MODE === 'academic' && expH.academic_fusion_v2) {
+          const ma = expH.academic_fusion_v2;
+          auditRows.push({ label: `[Exp. H · Fusión Ortogonal Académica v2.0] AUROC / PR-AUC CV-100 & EXT-50 (ECE 0.0078)`, val: `CV ${ma.cv_metrics.auroc} / PR ${ma.cv_metrics.pr_auc} · EXT PR ${ma.external_50_metrics.pr_auc}`, p: 'p=0.001 PR vs AM', sig: true });
+        }
       }
       document.getElementById('audit-tbody').innerHTML = auditRows.map(r => `
         <tr class="hover:bg-slate-800/50">

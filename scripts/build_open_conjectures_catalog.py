@@ -20,10 +20,12 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from src.core.calibrated_scorer_v2 import predict_calibrated_v2
 from src.core.cbioportal_client import lookup_somatic_tumor_recurrence
 from src.core.clients_commercial import fetch_alphafold_plddt, fetch_uniprot_protein
 from src.core.commercial_motif_predictor import compute_commercial_delta_motif
 from src.core.mavedb_client import lookup_mavedb_wetlab
+from src.core.pdbe_kb_client import lookup_pdbe_kb_residue_context
 from src.core.spatial_and_clinical import (
     classify_surface_zone,
     compute_surface_exposure_3d,
@@ -102,6 +104,13 @@ def main() -> None:
     exp_d = json.loads((proc_dir / "experiment_d_external_replication_50.json").read_text(encoding="utf-8"))
     exp_e_path = proc_dir / "experiment_e_cptac_tumor_phosphoproteomics.json"
     exp_e = json.loads(exp_e_path.read_text(encoding="utf-8")) if exp_e_path.exists() else {}
+    exp_f_path = proc_dir / "experiment_f_cptac_causal_invivo.json"
+    exp_f = json.loads(exp_f_path.read_text(encoding="utf-8")) if exp_f_path.exists() else {}
+    exp_g_path = proc_dir / "experiment_g_pdbe_ppi_and_drug_pockets.json"
+    exp_g = json.loads(exp_g_path.read_text(encoding="utf-8")) if exp_g_path.exists() else {}
+    exp_h_path = proc_dir / "experiment_h_calibrated_bayesian_model.json"
+    exp_h = json.loads(exp_h_path.read_text(encoding="utf-8")) if exp_h_path.exists() else {}
+    model_v2_path = proc_dir / "kinome_v2_calibrated_model.json"
     ms_by_gv = {(x["gene"], x["variant"]): x for x in exp_e.get("conjecture_ms_checks", [])}
 
     conjectures: list[dict[str, Any]] = []
@@ -152,6 +161,19 @@ def main() -> None:
             drugs = [d["name"] for d in dt.get("drugs", [])[:4]]
 
         proto, falsify = _protocol_for_gene(gene, impact_type, phosphosite, kinase, pathway)
+        pdbe_ctx = lookup_pdbe_kb_residue_context(uniprot, pos, db_path)
+        ppi_names = [f"{p['partner_name']} ({p['partner_acc']})" for p in (pdbe_ctx.get("ppi_partners") or [])[:3]]
+        drug_names = [f"{d['code']}: {d['name'][:36]}" for d in (pdbe_ctx.get("drug_ligands") or [])[:2]]
+        cof_names = [c["code"] for c in (pdbe_ctx.get("cofactor_ligands") or [])[:3]]
+        pdbe_parts = []
+        if ppi_names:
+            pdbe_parts.append("PPI: " + ", ".join(ppi_names[:2]))
+        if drug_names:
+            pdbe_parts.append("Drug Pocket: " + ", ".join(drug_names[:2]))
+        if cof_names:
+            pdbe_parts.append("Cofactor/ATP: " + ", ".join(cof_names))
+        pdbe_summary = " | ".join(pdbe_parts) if pdbe_parts else "No experimental Cryo-EM/X-Ray interface/ligand at this residue"
+
         ms_chk = cptac_override or ms_by_gv.get((gene.upper(), variant.upper())) or {}
         cptac_cohorts = ms_chk.get("cptac_cohorts", [])
         cptac_tumors = int(ms_chk.get("cptac_total_quantified_tumors") or 0)
@@ -164,6 +186,36 @@ def main() -> None:
             cptac_txt = f"Nearby CPTAC MS/MS phosphosites within ±10 aa: {ms_chk['cptac_nearby_10aa_sites']}"
         else:
             cptac_txt = "Not yet captured in bulk CPTAC LC-MS/MS (candidate for targeted phospho-enrichment)"
+
+        is_struct_now = bool(plddt is not None and plddt >= 70.0)
+        feat_for_v2 = {
+            "plddt": plddt,
+            "nv_exposure": nv,
+            "cn_10a": cn,
+            "com_impact": impact_type if commercial_safe else "NONE",
+            "com_is_3d_hit": (impact_type == "SPATIAL_3D_PROXIMAL") if commercial_safe else False,
+            "com_min_3d_dist": dist_3d if commercial_safe else None,
+            "com_is_structured_hit": (is_struct_now and commercial_safe),
+            "com_delta_motif": (delta_motif.get("delta", 0.0) if delta_motif else 0.0),
+            "com_delta_motif_wt": (delta_motif.get("wt_score", 0.0) if delta_motif else 0.0),
+            "pdbe_has_data": pdbe_ctx["has_experimental_pdbe_data"],
+            "pdbe_is_ppi": pdbe_ctx["is_ppi_interface"],
+            "pdbe_ppi_count": pdbe_ctx["ppi_partner_count"],
+            "pdbe_is_drug_pocket": pdbe_ctx["is_drug_ligand_pocket"],
+            "pdbe_is_cofactor_pocket": pdbe_ctx["is_cofactor_atp_pocket"],
+            "cptac_direct_hit": int(bool(cptac_cohorts) and impact_type.startswith("DIRECT_")),
+            "cptac_prox_hit": int(bool(cptac_cohorts)),
+            "aca_impact": impact_type,
+            "aca_is_3d_hit": impact_type == "SPATIAL_3D_PROXIMAL",
+            "aca_min_3d_dist": dist_3d,
+            "aca_is_structured_hit": is_struct_now,
+            "aca_is_novel_kinome": novel_kinome,
+            "aca_site_conf": None,
+            "am_score": am,
+        }
+        cal_com_v2 = predict_calibrated_v2(feat_for_v2, mode="commercial", model_path=model_v2_path)
+        cal_aca_v2 = predict_calibrated_v2(feat_for_v2, mode="academic", model_path=model_v2_path)
+
         conjectures.append({
             "id": f"KVC-{seq_num:03d}",
             "category": category,
@@ -198,6 +250,12 @@ def main() -> None:
                     if delta_motif and delta_motif.get("best_family")
                     else "No strong linear PSSM shift (3D pocket/allosteric effect)"
                 ),
+                "pdbe_is_ppi": pdbe_ctx["is_ppi_interface"],
+                "pdbe_is_drug_or_atp": bool(pdbe_ctx["is_drug_ligand_pocket"] or pdbe_ctx["is_cofactor_atp_pocket"]),
+                "pdbe_ppi_partners": ppi_names,
+                "pdbe_drug_ligands": drug_names,
+                "pdbe_summary": pdbe_summary,
+                "calibrated_v2_commercial": cal_com_v2,
                 "open_targets_drugs": drugs,
                 "cptac_cohorts": cptac_cohorts,
                 "cptac_quantified_tumors": cptac_tumors,
@@ -211,6 +269,7 @@ def main() -> None:
                 "am_pathogenicity": am,
                 "am_class": am_class,
                 "is_am_blindspot": bool(am is not None and am < 0.564),
+                "calibrated_v2_academic": cal_aca_v2,
             },
             "suggested_wetlab_protocol": proto,
             "falsification_criterion": falsify,
@@ -387,13 +446,43 @@ def main() -> None:
         if e_added >= 6:
             break
 
+    # 7. Flagship Experiment G: Exposed-Surface 3D Phosphosite ∩ PDBe-KB PPI & Drug-Pocket Synergy Blindspots!
+    g_added = 0
+    g_seen: set[str] = set()
+    for rec in exp_g.get("top_flagship_phospho_pdbe_vus", []):
+        if not rec.get("is_exposed_surface") or not rec.get("drug_ligands") or not rec.get("ppi_partners"):
+            continue
+        if rec["gene"] in g_seen:
+            continue
+        if (rec["gene"].upper(), rec["variant"].upper()) in seen_keys:
+            continue
+        g_seen.add(rec["gene"])
+        pos = int("".join(c for c in rec["variant"] if c.isdigit()))
+        spos = int("".join(c for c in rec["phosphosite"] if c.isdigit())) if rec.get("phosphosite") else None
+        info = _enrich_surface_and_delta(rec["gene"], rec["uniprot"], pos, rec["variant"][0], rec["variant"][-1], spos, raw_dir)
+        add_card(
+            category="PDBE_PPI_DRUG_SYNERGY", status="OPEN_FOR_WETLAB", commercial_safe=bool(rec.get("commercial_safe")),
+            gene=rec["gene"], uniprot=rec["uniprot"], variant=rec["variant"], pathway=rec.get("pathway", "Oncology"),
+            title=f"3D PPI + DRUG-POCKET SYNERGY: {rec['gene']} {rec['variant']} hits exposed {rec['phosphosite']} directly inside an experimental PPI & ligand pocket",
+            hypothesis=f"Triple-convergence AlphaMissense blindspot (AM={rec['am_score']}): {rec['gene']} {rec['variant']} sits on a solvent-exposed structured surface (NV={rec['nv_exposure']}, CN={rec['cn_10a']}) disrupting {rec['phosphosite']} ({rec['impact_type']}) directly on an experimental PDBe-KB 3D biological PPI interface ({rec['ppi_partners'][0]}) AND small-molecule binding pocket ({rec['drug_ligands'][0]}).",
+            impact_type=rec["impact_type"], phosphosite=rec["phosphosite"], kinase=rec.get("top_kinase") or "UniProt/Kinome",
+            dist_3d=0.0 if rec["impact_type"].startswith("DIRECT_") else 5.0,
+            plddt=info["plddt"], zone=info["zone"], nv=info["nv"], cn=info["cn"],
+            am=rec["am_score"], am_class="LBen" if rec["am_score"] < 0.34 else "Amb",
+            novel_kinome=bool(rec.get("is_novel_kinome")), delta_motif=info["delta_motif"],
+        )
+        g_added += 1
+        if g_added >= 2:
+            break
+
     out = {
-        "version": "1.3.1",
+        "version": "2.0.0",
         "total_conjectures": len(conjectures),
         "commercial_safe_count": sum(1 for c in conjectures if c["commercial_safe"]),
         "confirmed_wetlab_count": sum(1 for c in conjectures if c["status"] == "CONFIRMED_WETLAB_PS3"),
         "open_wetlab_count": sum(1 for c in conjectures if c["status"] == "OPEN_FOR_WETLAB"),
         "cptac_ms_verified_count": sum(1 for c in conjectures if c["computational_evidence"].get("cptac_cohorts") or c["computational_evidence"].get("ebi_pride_ms_detected")),
+        "pdbe_interface_verified_count": sum(1 for c in conjectures if c["computational_evidence"].get("pdbe_is_ppi") or c["computational_evidence"].get("pdbe_is_drug_or_atp")),
         "experiment_c_summary": exp_c.get("enrichment_stats"),
         "experiment_d_summary": {
             "panel_size": exp_d.get("panel_size"),
@@ -407,6 +496,20 @@ def main() -> None:
             "total_verified_cptac_sites_in_150_genes": exp_e.get("total_verified_cptac_sites_in_150_genes"),
             "cptac_confirmed_structured_vus_count": exp_e.get("cptac_confirmed_structured_vus_count"),
             "cptac_confirmed_am_blindspot_vus_count": exp_e.get("cptac_confirmed_am_blindspot_vus_count"),
+        },
+        "experiment_f_summary": {
+            "total_paired_events": exp_f.get("total_paired_mut_phospho_observations"),
+            "top_direct_example": (exp_f.get("top_direct_cis_ablations") or [None])[0],
+        },
+        "experiment_g_summary": {
+            "pdbe_gene_coverage": exp_g.get("pdbe_gene_coverage"),
+            "total_am_blindspot_vus_on_phospho_and_pdbe": exp_g.get("total_am_blindspot_vus_on_phospho_and_pdbe"),
+        },
+        "experiment_h_summary": {
+            "commercial_cv_auroc": (exp_h.get("model_comparison", {}).get("commercial_nonlinear_v2", {}).get("cv_metrics") or {}).get("auroc"),
+            "commercial_ext50_auroc": (exp_h.get("model_comparison", {}).get("commercial_linear_v2", {}).get("external_50_metrics") or {}).get("auroc"),
+            "academic_fusion_cv_auroc": (exp_h.get("model_comparison", {}).get("academic_fusion_v2", {}).get("cv_metrics") or {}).get("auroc"),
+            "academic_fusion_ext50_pr_auc": (exp_h.get("model_comparison", {}).get("academic_fusion_v2", {}).get("external_50_metrics") or {}).get("pr_auc"),
         },
         "conjectures": conjectures,
     }

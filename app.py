@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 from src.core.analyzer import build_unified_phosphosites
 from src.core.clients_commercial import fetch_uniprot_protein
 from src.core.live_variant_engine import analyze_user_variants, parse_variant_text_lines
+from src.core.pdbe_kb_client import fetch_pdbe_kb_3d_sites
 from src.core.pdf_report import build_variant_report_pdf
 from src.core.spatial_and_clinical import fetch_best_3d_structure
 from src.core.vcf_parser import is_vcf_content, parse_vcf_to_protein_variants
@@ -37,8 +38,8 @@ FIG_DIR = ROOT / "figures"
 
 app = FastAPI(
     title="Kinome-VUS Lab Web Platform",
-    description="3D Structural Proteogenomics, Open Conjectures, NCI CPTAC MS/MS & Precision Oncology VUS Platform v1.3.1 (Dual Commercial CC BY 4.0 / Academic CC BY-NC 4.0)",
-    version="1.3.1",
+    description="3D Structural Proteogenomics, PDBe-KB PPI/Drug Pockets, Calibrated Bayesian ACMG Score v2.0 & Open Conjectures (Dual Commercial CC BY 4.0 / Academic CC BY-NC 4.0)",
+    version="2.0.0",
 )
 
 
@@ -65,13 +66,15 @@ def serve_home() -> HTMLResponse:
 def health() -> dict:
     return {
         "status": "ok",
-        "version": "1.3.1",
+        "version": "2.0.0",
         "service": "Kinome-VUS Web Platform",
         "mavedb_genes": ["PTEN", "TP53", "MSH2", "CHEK2", "BRCA1", "VHL"],
         "pdf_report_enabled": True,
         "conjectures_ready": (PROC_DIR / "open_conjectures.json").exists(),
         "external_replication_ready": (PROC_DIR / "experiment_d_external_replication_50.json").exists(),
         "cptac_ms_ready": (PROC_DIR / "experiment_e_cptac_tumor_phosphoproteomics.json").exists(),
+        "pdbe_kb_ready": (PROC_DIR / "experiment_g_pdbe_ppi_and_drug_pockets.json").exists(),
+        "calibrated_model_v2_ready": (PROC_DIR / "kinome_v2_calibrated_model.json").exists(),
         "academic_report_ready": (PROC_DIR / "academic_report.json").exists(),
         "commercial_report_ready": (PROC_DIR / "commercial_report.json").exists(),
         "experiments_ready": (
@@ -109,6 +112,9 @@ def get_experiments() -> JSONResponse:
         ("experiment_c_phosphomimetic", "experiment_c_phosphomimetic_and_denovo.json"),
         ("experiment_d_replication50", "experiment_d_external_replication_50.json"),
         ("experiment_e_cptac", "experiment_e_cptac_tumor_phosphoproteomics.json"),
+        ("experiment_f_cptac_causal", "experiment_f_cptac_causal_invivo.json"),
+        ("experiment_g_pdbe_ppi_drug", "experiment_g_pdbe_ppi_and_drug_pockets.json"),
+        ("experiment_h_bayesian_v2", "experiment_h_calibrated_bayesian_model.json"),
     ]:
         p = PROC_DIR / fname
         payload[key] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
@@ -241,6 +247,14 @@ def api_structure(
         if s["is_high_confidence"]
     ]
 
+    db_path = ROOT / "data" / "cache" / "kinome_cache.sqlite"
+    pdbe = fetch_pdbe_kb_3d_sites(acc, db_path)
+    ppi_positions = sorted(int(k) for k in pdbe.get("ppi_bio_positions", {}).keys())
+    drug_positions = sorted(
+        {int(k) for k in pdbe.get("drug_pocket_positions", {}).keys()}
+        | {int(k) for k in pdbe.get("cofactor_pocket_positions", {}).keys()}
+    )
+
     return JSONResponse({
         "uniprot": acc,
         "protein_name": up["protein_name"],
@@ -254,6 +268,8 @@ def api_structure(
         "target_pos_resolved": struct.get("target_pos_resolved", True),
         "covered_range": struct.get("covered_range"),
         "phosphosites": hc_sites,
+        "pdbe_ppi_positions": ppi_positions,
+        "pdbe_drug_positions": drug_positions,
         "pdb": struct["pdb_text"],
     })
 

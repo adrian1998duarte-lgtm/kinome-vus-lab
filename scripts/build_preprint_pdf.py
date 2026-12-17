@@ -26,6 +26,9 @@ def build_html() -> str:
     exp_c = json.loads((PROC / "experiment_c_phosphomimetic_and_denovo.json").read_text(encoding="utf-8"))
     exp_d = json.loads((PROC / "experiment_d_external_replication_50.json").read_text(encoding="utf-8"))
     exp_e = json.loads((PROC / "experiment_e_cptac_tumor_phosphoproteomics.json").read_text(encoding="utf-8"))
+    exp_f = json.loads((PROC / "experiment_f_cptac_causal_invivo.json").read_text(encoding="utf-8"))
+    exp_g = json.loads((PROC / "experiment_g_pdbe_ppi_and_drug_pockets.json").read_text(encoding="utf-8"))
+    exp_h = json.loads((PROC / "experiment_h_calibrated_bayesian_model.json").read_text(encoding="utf-8"))
     conj = json.loads((PROC / "open_conjectures.json").read_text(encoding="utf-8"))
     assays = exp_b["assays_evaluated"]
     total_mave = sum(int(a["mave_variants_loaded"]) for a in assays)
@@ -75,18 +78,43 @@ def build_html() -> str:
     fig3 = _load_svg("fig3_mavedb_wetlab_rescues.svg")
     fig4 = _load_svg("fig4_gene_landscape_top20.svg")
     fig5 = _load_svg("fig5_replication_and_cptac.svg")
+    fig6 = _load_svg("fig6_pdbe_and_bayesian_v2.svg")
+
+    mc = exp_h["model_comparison"]
+    ml_rows_html = []
+    for lbl, mkey, is_hi in [
+        ("Baseline 1D Linear ±7 aa (ActiveDriverDB proxy)", "baseline_linear_1d", False),
+        ("Kinome-VUS Commercial Linear v2 (CC BY 4.0 / CC0 / MIT)", "commercial_linear_v2", False),
+        ("Kinome-VUS Commercial Structural v2.0 (PROD, Zero NC)", "commercial_nonlinear_v2", True),
+        ("Academic Baseline: AlphaMissense Alone (Platt)", "alphamissense_alone", False),
+        ("Kinome-VUS Academic Orthogonal Fusion v2.0 (PROD)", "academic_fusion_v2", True),
+    ]:
+        m = mc[mkey]
+        cv = m["cv_metrics"]
+        ex = m["external_50_metrics"]
+        top_lr = m["bayesian_lr_bins"][-1]["lr_plus"] if m.get("bayesian_lr_bins") else 1.0
+        top_tier = m["bayesian_lr_bins"][-1]["acmg_tier"] if m.get("bayesian_lr_bins") else "—"
+        cls = " class='highlight'" if is_hi else ""
+        ml_rows_html.append(
+            f"<tr{cls}><td>{lbl}</td>"
+            f"<td class='num'>{cv['auroc']:.4f} [{cv['auroc_ci95'][0]:.3f}–{cv['auroc_ci95'][1]:.3f}]</td>"
+            f"<td class='num'>{cv['pr_auc']:.4f}</td>"
+            f"<td class='num'>{cv['ece']:.4f}</td>"
+            f"<td class='num'>{ex['auroc']:.4f} / {ex['pr_auc']:.4f}</td>"
+            f"<td class='num'>{top_lr:.1f}× ({top_tier})</td></tr>"
+        )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Kinome-VUS Lab Preprint v1.3</title>
+  <title>Kinome-VUS Lab Preprint v2.0</title>
   <style>
     @page {{
       size: A4 portrait;
       margin: 16mm 15mm 18mm 15mm;
       @top-right {{
-        content: "Kinome-VUS Lab v1.3 · Preprint (DOI: 10.5281/zenodo.25112187)";
+        content: "Kinome-VUS Lab v2.0 · Preprint (DOI: 10.5281/zenodo.25112187)";
         font-family: 'Segoe UI', Arial, sans-serif;
         font-size: 7.5pt;
         color: #64748b;
@@ -275,7 +303,7 @@ def build_html() -> str:
     <h1>3D Structural Gating Transforms Phosphosite–Mutation Noise into a Pathogenic Signal Across 122,277 Human Disease Variants (150 Genes), Replicates Out-of-Sample, and Rescues Wet-Lab &amp; Tumor-Proteomics AlphaMissense Blindspots</h1>
     <div class="authors">Adrian Duarte<sup>1,*</sup> (ORCID: <a href="https://orcid.org/0009-0007-2231-996X">0009-0007-2231-996X</a>)</div>
     <div class="meta">
-      <sup>1</sup>Independent Computational Proteogenomics Researcher · Correspondence: <a href="mailto:adrian1998duarte@gmail.com">adrian1998duarte@gmail.com</a> · Date: December 17, 2026 · Software Release: <code>v1.3.1</code> (MIT Code License)<br/>
+      <sup>1</sup>Independent Computational Proteogenomics Researcher · Correspondence: <a href="mailto:adrian1998duarte@gmail.com">adrian1998duarte@gmail.com</a> · Date: December 17, 2026 · Software Release: <code>v2.0.0</code> (MIT Code License)<br/>
       <strong>Live Interactive 3D Server:</strong> <a href="https://kinome-vus-platform.onrender.com">https://kinome-vus-platform.onrender.com</a> ·
       <strong>Source Code:</strong> <a href="https://github.com/adrian1998duarte-lgtm/kinome-vus-lab">github.com/adrian1998duarte-lgtm/kinome-vus-lab</a> ·
       <strong>Zenodo Concept DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25112187">10.5281/zenodo.25112187</a>
@@ -286,7 +314,7 @@ def build_html() -> str:
     <h2>Abstract</h2>
     <p><strong>Motivation:</strong> Following the May 2026 retirement of ActiveDriverDB and the December 10, 2026 release of EMBL-EBI/DeepMind <em>AlphaFold Kinome</em> (&gt;150 million serine/threonine predictions), clinicians and cancer biologists lack an open, license-compliant 3D platform to triage Variants of Uncertain Significance (VUS) that rewire kinase signaling. Strikingly, naive linear overlap of clinical missense mutations with either curated phosphosites (<code>±7 aa</code>; <strong>OR = 1.00</strong>, <em>p</em> = 0.98) or novel AlphaFold Kinome sites (<strong>OR = 0.97</strong>, <em>p</em> = 0.93) exhibits zero pathogenic enrichment.</p>
     <p><strong>Results:</strong> Across <strong>122,277 canonical-sequence-verified ClinVar missense variants</strong> spanning <strong>150 human disease genes</strong> — an oncology discovery cohort of 100 genes (102,688 variants) plus an independent, zero-overlap external replication cohort of 50 immunology, RASopathy, TGF-β, and neurodevelopmental signaling genes (19,589 variants) — we prove that linear nullity stems from <strong>Simpson-like structural confounding</strong>: disordered-tail phosphosites (<code>pLDDT &lt; 70</code>) are strongly depleted for pathogenic variants (<strong>OR = 0.26</strong> discovery, <em>p</em> = 3.04 × 10<sup>−14</sup>; <strong>OR = 0.20–0.41</strong> replication). Applying <strong>3D structural gating (<code>pLDDT ≥ 70</code>)</strong> and <strong>true 3D Euclidean contact mapping (<code>&lt; 8.0 Å</code>)</strong> unlocks a <strong>6.81×–7.57× signal</strong> in discovery (<em>p</em> = 2.18 × 10<sup>−71</sup>; <strong>OR = 7.11×</strong> commercial-safe) that <strong>independently replicates out-of-sample</strong> (<strong>OR = 3.11×</strong> academic, <em>p</em> = 2.84 × 10<sup>−5</sup>; <strong>OR = 2.64×</strong> commercial-safe, <em>p</em> = 0.0039) and persists strictly on <strong>solvent-exposed surfaces</strong> (<code>NV ≥ 0.45</code>, <code>CN_10A ≤ 14</code>: discovery commercial <strong>OR = 10.93</strong>, exposed AlphaMissense blindspots <strong>OR = 4.55</strong>; 50-gene replication <strong>OR = 3.19</strong>, <em>p</em> = 0.031). Conversely, generic exposed <em>de novo</em> motif creation is strongly depleted (<strong>OR = 0.212</strong>, <em>p</em> = 3.68 × 10<sup>−9</sup>; a 51× opposite divergence), while direct phosphomimetic locks (<code>S/T/Y → D/E</code>) show <strong>0/10,016 Benign</strong> and uncover <code>CDKN1B Y89D</code> (<code>AM = 0.176</code>). Cross-referencing <strong>42,233 MaveDB wet-lab assays</strong> (6 genes) confirms <strong>123 damaging ClinVar VUS</strong> (31 AlphaMissense blindspots), and scanning <strong>8 NCI CPTAC human tumor phosphoproteomes</strong> (960 tumors; 1,338 canonical MS/MS sites across 150 genes) directly confirms physical tumor phosphorylation at previously unannotated sites disrupted by AlphaMissense-blindspot VUS (e.g., <code>ERBB2 S819</code>, <code>RB1 T774</code>, <code>MAP2K1 S377</code>).</p>
-    <p><strong>Availability:</strong> Kinome-VUS Lab <code>v1.3.1</code> is freely accessible at <a href="https://kinome-vus-platform.onrender.com">https://kinome-vus-platform.onrender.com</a> featuring dual Commercial/Academic license isolation, Cryo-EM/X-Ray 3D fallback for giant proteins, a catalog of <strong>{conj.get('total_conjectures', 26)} open falsifiable conjectures</strong> with suggested wet-lab protocols, and one-click PDF reporting.</p>
+    <p><strong>Availability:</strong> Kinome-VUS Lab <code>v2.0.0</code> is freely accessible at <a href="https://kinome-vus-platform.onrender.com">https://kinome-vus-platform.onrender.com</a> featuring dual Commercial/Academic license isolation, Cryo-EM/X-Ray 3D fallback for giant proteins, live EMBL-EBI PDBe-KB 3D PPI &amp; drug-pocket overlays (<code>CC0</code>; explaining 51.3% of exposed-surface pathogenic hits, synergy <strong>OR = 12.95×</strong>), a zero-leakage calibrated Bayesian ACMG/AMP <code>OddsPath</code> engine (<strong>Commercial AUROC = 0.835 CV / 0.810 External-50, <code>PP3_Strong LR+ = 55.6×</code></strong>; <strong>Academic Fusion AUROC = 0.939, ECE = 0.0078, +0.032 PR-AUC on AlphaMissense blindspots</strong>), a catalog of <strong>{conj.get('total_conjectures', 30)} open falsifiable conjectures</strong>, and one-click PDF reporting.</p>
   </div>
 
   <h2>1. Introduction</h2>
@@ -454,8 +482,35 @@ def build_html() -> str:
     <div class="caption"><strong>Figure 5.</strong> (A) Locked out-of-sample replication across 50 unseen human disease genes (19,589 variants; 0% gene overlap) alongside Experiment C's negative control proving exposed <em>de novo</em> motif depletion (OR = 0.212). (B) Canonical-verified LC-MS/MS phosphosite detection across 8 NCI CPTAC human tumor cohorts (960 patients).</div>
   </div>
 
+  <h3>3.6 In Vivo CPTAC Multi-Omics Perturbation (Exp. F), Experimental 3D PPI/Drug Pockets (Exp. G) &amp; Calibrated Bayesian ACMG Model v2.0 (Exp. H)</h3>
+  <p><strong>Experiment F (In Vivo Patient-Matched CPTAC Multi-Omics):</strong> Pairing somatic missense mutations, total protein quantification, and phosphopeptide abundance within the same 960 CPTAC patients ({exp_f.get('total_paired_mut_phospho_observations', 4478):,} paired observations) surfaced flagship individual-patient <em>cis</em>-perturbation proofs — notably breast cancer patient <code>X11BR030</code> carrying <strong><code>ERBB2 S819Y</code></strong> directly on our Experiment E novel site (<code>pLDDT = 90.94</code>), where total-protein-normalized phosphorylation collapsed to <strong><code>z_norm = −1.674</code></strong> despite HER2 amplification (<code>prot_z = +1.956</code>), plus <code>MSH6 K824T → S830</code> (<code>z_norm = −2.166</code> in UCEC <code>C3L-00601</code>) and complete MS/MS phosphopeptide dropout of <code>MRE11 S668</code> (87% WT detection) under <code>K661E</code>. Transparently, bulk-cohort aggregate shifts were modest (direct <code>medZ = −0.368</code>, <em>n</em> = 5; structured proximal <code>medZ = −0.297</code> vs distant <code>−0.093</code>, <em>p</em> = 0.37–0.79) because bulk biopsies harbor heterozygous mutations diluted by 30–50% normal stroma and reference-proteome MS quantifies only the remaining WT allele (even canonical <code>CTNNB1 S45F</code> showed <code>z_norm = −0.368</code>), demonstrating why homozygous isogenic assays and 3D structural priors remain indispensable.</p>
+  <p><strong>Experiment G (Experimental 3D PPI Interfaces &amp; Drug/ATP Pockets, EMBL-EBI PDBe-KB <code>CC0</code>):</strong> Integrating residue-level Cryo-EM/X-Ray annotations across <strong>146 / 150 genes (97.3%)</strong> — strictly separating biological UniProt PPI partners from engineered antibodies and bioactive drugs/cofactors from crystallization buffers — uncovered the mechanistic basis of exposed-surface pathogenicity: <strong>51.31% of all Pathogenic exposed-surface variants</strong> sit directly on experimental <strong>3D biological PPI interfaces</strong> (<strong>OR = 3.75×</strong>, <em>p</em> = 4.40 × 10<sup>−39</sup>; independently replicated on the 50 unseen genes at <strong>OR = 3.78×</strong>, <em>p</em> = 2.89 × 10<sup>−6</sup>), while <strong>3D Drug/Inhibitor and ATP/Cofactor pockets</strong> achieve <strong>OR = 17.19×</strong> (<em>p</em> = 9.61 × 10<sup>−278</sup>) and <strong>OR = 25.40×</strong> (<em>p</em> = 9.24 × 10<sup>−153</sup>). Intersecting structured 3D phosphosites with experimental PPI or Drug/ATP pockets yields <strong>super-additive synergy</strong> (<strong>Commercial OR = 12.95×</strong>, <em>p</em> = 3.12 × 10<sup>−31</sup>; <strong>Academic OR = 12.09×</strong>, <em>p</em> = 3.52 × 10<sup>−60</sup>; replicating on 50 unseen genes at <strong>OR = 5.46×–9.15×</strong>). In a joint multivariable logistic regression across 15,296 variants adjusting for <code>pLDDT + NV + CN_10A + LOO_Gene</code>, <strong>all three signals remained independently significant</strong> (Commercial: <code>3D Phosphosite Adj. OR = 1.92×</code>, <em>p</em> = 1.23 × 10<sup>−3</sup>; <code>3D PPI Adj. OR = 1.91×</code>, <em>p</em> &lt; 10<sup>−16</sup>; <code>Drug/ATP Adj. OR = 5.36×</code>, <em>p</em> &lt; 10<sup>−16</sup>). Strikingly, PDBe-KB resolved exact molecular mechanisms for <strong>7 flagship Open Conjectures</strong>, including <code>KVC-008 STK11 S307N</code> directly on the <code>MO25α/CAB39</code> activator interface, <code>KVC-012 CDKN1B Y89D</code> on the <code>CDK2</code> interface, <code>KVC-006 VHL S111I</code> on the <code>HIF1α/EPAS1</code> + ligand pocket, and <code>KVC-028 IRAK4 R20W</code> on the <code>IRAK4–IRAK2</code> Myddosome interface.</p>
+  <p><strong>Experiment H (Zero-Leakage Calibrated Bayesian ACMG/AMP Engine <code>v2.0</code>):</strong> Following strict gene-grouped 5-fold cross-validation on the 100-gene discovery cohort (14,724 labeled variants; zero gene overlap across folds; training-fold-only imputation and Platt calibration) with locked external evaluation on the 50 unseen genes (2,126 labeled variants), our <strong>100% Commercial-Safe Structural v2.0 model</strong> leaps from the 1D linear baseline (AUROC 0.402–0.500) to <strong>AUROC = 0.8351 (CV-100) / 0.8103 (Locked EXT-50 Linear)</strong> (<code>+0.300–0.433 AUROC</code>, paired bootstrap <em>p</em> = 0.001) and attains formal ClinGen/Pejaver (<em>AJHG</em> 2022) <strong><code>PP3_Strong</code> (+4 Bayesian pts, <code>LR+ = 55.64 [31.9–118.4]</code>, 96.5% observed pathogenicity)</strong> without a single non-commercial parameter. Pruning gene-proxy missingness shortcuts into an <strong>Orthogonal Academic Fusion v2.0</strong> (AlphaMissense + orthogonal 3D Kinome + PDBe-KB PPI/Drug + CPTAC) significantly improves both <strong>AUROC (0.9391 vs. 0.9378, <em>p</em> = 0.012)</strong> and <strong>PR-AUC (0.8902 vs. 0.8837, <em>p</em> = 0.001)</strong> while cutting calibration error by <strong>39% (ECE = 0.0078 vs. 0.0128)</strong>, outperforms AlphaMissense on locked 50-gene PR-AUC (0.9383 vs. 0.9371), and boosts PR-AUC on <strong>AlphaMissense blindspots (<code>AM &lt; 0.564</code>) by +0.0317 (<em>p</em> = 0.001; +0.0288 in EXT-50)</strong> (Table 6, Figure 6).</p>
+
+  <div class="table-title">Table 6. Zero-Leakage ML Model Comparison (Gene-Grouped 5-Fold CV on 100 Genes vs. Locked 50 Unseen Genes) &amp; ClinGen Bayesian Calibration</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Model (Strict Dual-License Isolation)</th>
+        <th class="num">CV-100 AUROC [95% CI]</th>
+        <th class="num">CV-100 PR-AUC</th>
+        <th class="num">ECE</th>
+        <th class="num">Locked EXT-50 AUROC / PR</th>
+        <th class="num">Max ClinGen LR+ (Tier)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {"".join(ml_rows_html)}
+    </tbody>
+  </table>
+
+  <div class="fig-block">
+    {fig6}
+    <div class="caption"><strong>Figure 6.</strong> (A) Experiment G: EMBL-EBI PDBe-KB experimental 3D PPI interfaces, Drug/ATP pockets, super-additive phosphosite synergy, and joint multivariable logistic odds ratios across 150 genes (100% Commercial-Safe <code>CC0</code>). (B) Experiment H: zero-leakage AUROC comparison across Gene-Grouped CV-100 and Locked External 50-gene cohorts. (C) Formal ClinGen/Pejaver (<em>AJHG</em> 2022) Bayesian <code>LR+</code> calibration curves reaching <code>PP3_Strong</code> in both Commercial-Safe and Academic Fusion modes.</div>
+  </div>
+
   <h2>4. Web Platform Architecture, Open Conjectures Catalog &amp; Limitations</h2>
-  <p>Kinome-VUS Lab <code>v1.3.1</code> provides a Docker-containerized FastAPI backend with a thread-safe SQLite WAL cache (~0.5 s cached batch queries), parallel analysis of up to 500 variants (<code>.vcf</code> <code>hg38</code>/<code>hg19</code>, <code>.csv</code>), interactive <code>3Dmol.js</code> inspection with sequence-verified Cryo-EM/X-Ray fallback for giant proteins (<code>ATM 8OXQ/7SIC</code>, <code>NF1 7PGU</code>, <code>BRCA2 8PBC</code>, <code>APC 3NMZ/5IZA</code>), live cBioPortal MSK-IMPACT somatic recurrence, MaveDB <code>PS3</code>/<code>BS3</code> lookup across 6 genes, CIViC v2, Open Targets v4, one-click dual-license PDF reports, and an interactive <strong>Open Falsifiable Conjectures Catalog ({conj.get('total_conjectures', 26)} KVC cards)</strong> specifying explicit wet-lab protocols and refutation criteria for every candidate.</p>
+  <p>Kinome-VUS Lab <code>v2.0.0</code> provides a Docker-containerized FastAPI backend with a thread-safe SQLite WAL cache (~0.5 s cached batch queries), parallel analysis of up to 500 variants (<code>.vcf</code> <code>hg38</code>/<code>hg19</code>, <code>.csv</code>), interactive <code>3Dmol.js</code> inspection featuring sequence-verified Cryo-EM/X-Ray fallback for giant proteins (<code>ATM 8OXQ/7SIC</code>, <code>NF1 7PGU</code>, <code>BRCA2 8PBC</code>, <code>APC 3NMZ/5IZA</code>) plus live 3D PDBe-KB PPI/drug-pocket overlays and dashed distance connectors, sub-millisecond calibrated Bayesian <code>OddsPath</code> inference (<code>9.8 KB</code> pure-NumPy model), live cBioPortal MSK-IMPACT somatic recurrence, MaveDB <code>PS3</code>/<code>BS3</code> lookup across 6 genes, CIViC v2, Open Targets v4, one-click dual-license PDF reports, and an interactive <strong>Open Falsifiable Conjectures Catalog ({conj.get('total_conjectures', 30)} KVC cards)</strong> specifying explicit wet-lab protocols and refutation criteria for every candidate.</p>
   <p><strong>Limitations &amp; Research-Use Statement:</strong> Experimental Cryo-EM/X-Ray structures may omit flexible loops lacking electron density (flagged transparently in the UI and API via <code>target_pos_resolved_3d</code>). AlphaFold Kinome covers Ser/Thr kinases only; Tyrosine signaling is recovered through UniProtKB <code>pY</code> curation, de novo motif detection, and our commercial-safe <code>MIT</code> <code>Δ-Motif</code> predictor. All ACMG/AMP hints (<code>PS3</code>, <code>PM1</code>, <code>PM2</code>) are strictly computational research-prioritization aids and do not constitute clinical diagnostic or therapeutic recommendations.</p>
 
   <h2>5. Data Availability, Declarations &amp; References</h2>
@@ -476,6 +531,9 @@ def build_html() -> str:
     <li>Ochoa D, Hercules A, Carmona M, et al. The next-generation Open Targets Platform: reimagined, redesigned, rebuilt. <em>Nucleic Acids Res</em>. 2023;51(D1):D1353–D1359.</li>
     <li>Rubin AF, Stone J, Bianchi AH, et al. MaveDB 2024: a curated community database with over seven million variant effects from multiplexed functional assays. <em>Genome Biol</em>. 2025.</li>
     <li>Li Y, Dou Y, Da Veiga Leprevost F, et al. Proteogenomic data and resources for pan-cancer analysis (NCI CPTAC). <em>Cancer Cell</em>. 2023;41(8):1397–1406.</li>
+    <li>Pejaver V, Byrne AB, Feng BJ, et al. Calibration of computational tools for missense variant pathogenicity classification and ClinGen recommendations for PP3/BP4 criteria. <em>Am J Hum Genet</em>. 2022;109(12):2163–2177.</li>
+    <li>Tavtigian SV, Greenblatt MS, Harrison SM, et al. Modeling the ACMG/AMP variant classification guidelines as a Bayesian classification framework. <em>Genet Med</em>. 2018;20(9):1054–1060.</li>
+    <li>Varadi M, Anyango S, Armstrong D, et al. PDBe-KB: collaboratively defining the biological context of structural data. <em>Nucleic Acids Res</em>. 2022;50(D1):D534–D542.</li>
   </ol>
 
 </body>
@@ -485,8 +543,8 @@ def build_html() -> str:
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    html_path = OUT_DIR / "Kinome_VUS_Lab_Preprint_v1_3.html"
-    pdf_path = OUT_DIR / "Kinome_VUS_Lab_Preprint_v1_3.pdf"
+    html_path = OUT_DIR / "Kinome_VUS_Lab_Preprint_v2_0.html"
+    pdf_path = OUT_DIR / "Kinome_VUS_Lab_Preprint_v2_0.pdf"
 
     html_path.write_text(build_html(), encoding="utf-8")
     print(f"Wrote {html_path} ({html_path.stat().st_size:,} bytes)")

@@ -295,6 +295,21 @@ def build_variant_report_pdf(payload: dict[str, Any], sample_label: str = "Live 
             f"Somatic MSK-IMPACT: {exact_n} exact {'tumor' if exact_n == 1 else 'tumors'} ({som.get('same_codon_tumors', 0)} same codon)  |  MIT Delta-Motif: {dm_txt}"
         )
 
+        # PDBe-KB Experimental 3D PPI / Drug Pocket + Kinome-VUS v2.0 Calibrated Bayesian OddsPath
+        pk = v.get("pdbe_kb_3d") or {}
+        ppi_n = [f"{p['partner_name']} ({p['partner_acc']})" for p in (pk.get("ppi_partners") or [])[:2]]
+        drg_n = [d["code"] for d in (pk.get("drug_ligands") or [])[:3]] + [c["code"] for c in (pk.get("cofactor_ligands") or [])[:2]]
+        if ppi_n or drg_n:
+            lines.append(
+                f"PDBe-KB 3D Complex (CC0): PPI={', '.join(ppi_n) if ppi_n else 'None'}  |  Drug/ATP Pocket={', '.join(drg_n) if drg_n else 'None'}"
+            )
+        cv2 = v.get("calibrated_v2") or {}
+        if cv2.get("p_pathogenic") is not None:
+            ci = cv2.get("lr_ci95") or [1.0, 1.0]
+            lines.append(
+                f"Kinome-VUS v2.0 Calibrated Bayesian Score: P(Path)={cv2['p_pathogenic']:.3f} | LR+={cv2['lr_plus']:.2f} [95% CI {ci[0]:.2f}-{ci[1]:.2f}] -> {cv2['acmg_bayesian_tier']} ({cv2['bayesian_points']:+d} pts)"
+            )
+
         # ClinVar / gnomAD / CIViC / Drugs
         af = v.get("max_gnomad_af")
         af_str = f"{af:.2e}" if isinstance(af, (int, float)) else "Absent (PM2)"

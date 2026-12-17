@@ -1,0 +1,2178 @@
+{
+  "experiment": "Experiment G: Experimental 3D PPI Interfaces & Drug/ATP Binding Pockets (EMBL-EBI PDBe-KB, CC0)",
+  "pdbe_gene_coverage": {
+    "total_genes": 150,
+    "genes_with_experimental_pdbe_data": 146,
+    "genes_with_biological_ppi": 140,
+    "genes_with_drug_pockets": 114,
+    "genes_with_cofactor_pockets": 86
+  },
+  "pooled_150_genes": {
+    "cohort": "pooled_150_genes",
+    "total_variants": 122277,
+    "fisher_tests": [
+      {
+        "label": "Biological 3D PPI Interface (All Regions, Commercial CC0)",
+        "n_path": 5673,
+        "n_ben": 11177,
+        "path_hit": 1501,
+        "path_pct": 26.46,
+        "ben_hit": 1097,
+        "ben_pct": 9.81,
+        "or": 3.306,
+        "ci_95": [
+          3.034,
+          3.601
+        ],
+        "p_value": 2.213e-166,
+        "sig": true
+      },
+      {
+        "label": "Experimental 3D Drug/Inhibitor Pocket (All Regions, Commercial CC0)",
+        "n_path": 5673,
+        "n_ben": 11177,
+        "path_hit": 815,
+        "path_pct": 14.37,
+        "ben_hit": 108,
+        "ben_pct": 0.97,
+        "or": 17.194,
+        "ci_95": [
+          13.977,
+          20.981
+        ],
+        "p_value": 9.6112e-278,
+        "sig": true
+      },
+      {
+        "label": "Experimental 3D ATP/Cofactor Pocket (All Regions, Commercial CC0)",
+        "n_path": 5673,
+        "n_ben": 11177,
+        "path_hit": 408,
+        "path_pct": 7.19,
+        "ben_hit": 34,
+        "ben_pct": 0.3,
+        "or": 25.397,
+        "ci_95": [
+          17.675,
+          35.526
+        ],
+        "p_value": 9.2404e-153,
+        "sig": true
+      },
+      {
+        "label": "Within pLDDT >= 70 ONLY: Biological 3D PPI Interface",
+        "n_path": 4865,
+        "n_ben": 5273,
+        "path_hit": 1330,
+        "path_pct": 27.34,
+        "ben_hit": 781,
+        "ben_pct": 14.81,
+        "or": 2.164,
+        "ci_95": [
+          1.96,
+          2.388
+        ],
+        "p_value": 1.2941e-54,
+        "sig": true
+      },
+      {
+        "label": "Within pLDDT >= 70 ONLY: Drug / ATP Binding Pocket",
+        "n_path": 4865,
+        "n_ben": 5273,
+        "path_hit": 960,
+        "path_pct": 19.73,
+        "ben_hit": 111,
+        "ben_pct": 2.11,
+        "or": 11.433,
+        "ci_95": [
+          9.319,
+          13.914
+        ],
+        "p_value": 7.4924e-204,
+        "sig": true
+      },
+      {
+        "label": "EXPOSED SURFACE ONLY (NV >= 0.45, CN <= 14): Biological 3D PPI Interface",
+        "n_path": 571,
+        "n_ben": 1819,
+        "path_hit": 293,
+        "path_pct": 51.31,
+        "ben_hit": 399,
+        "ben_pct": 21.94,
+        "or": 3.751,
+        "ci_95": [
+          3.074,
+          4.568
+        ],
+        "p_value": 4.4039e-39,
+        "sig": true
+      },
+      {
+        "label": "EXPOSED SURFACE ONLY: Drug / ATP Binding Pocket",
+        "n_path": 571,
+        "n_ben": 1819,
+        "path_hit": 102,
+        "path_pct": 17.86,
+        "ben_hit": 30,
+        "ben_pct": 1.65,
+        "or": 12.969,
+        "ci_95": [
+          8.443,
+          19.434
+        ],
+        "p_value": 1.0541e-40,
+        "sig": true
+      },
+      {
+        "label": "SYNERGY (Commercial-Safe): 3D Structured Phosphosite \u2229 (PPI or Drug/ATP Pocket)",
+        "n_path": 5673,
+        "n_ben": 11177,
+        "path_hit": 97,
+        "path_pct": 1.71,
+        "ben_hit": 15,
+        "ben_pct": 0.13,
+        "or": 12.945,
+        "ci_95": [
+          7.36,
+          21.54
+        ],
+        "p_value": 3.1165e-31,
+        "sig": true
+      },
+      {
+        "label": "SYNERGY (Academic): 3D Structured Phosphosite \u2229 (PPI or Drug/ATP Pocket)",
+        "n_path": 5673,
+        "n_ben": 11177,
+        "path_hit": 196,
+        "path_pct": 3.45,
+        "ben_hit": 33,
+        "ben_pct": 0.3,
+        "or": 12.085,
+        "ci_95": [
+          8.262,
+          17.24
+        ],
+        "p_value": 3.521e-60,
+        "sig": true
+      },
+      {
+        "label": "Within pLDDT >= 70 ONLY: Synergy Phospho 3D \u2229 (PPI or Drug/ATP Pocket)",
+        "n_path": 4865,
+        "n_ben": 5273,
+        "path_hit": 196,
+        "path_pct": 4.03,
+        "ben_hit": 33,
+        "ben_pct": 0.63,
+        "or": 6.666,
+        "ci_95": [
+          4.554,
+          9.516
+        ],
+        "p_value": 3.3312e-33,
+        "sig": true
+      },
+      {
+        "label": "AlphaMissense Blindspots (pLDDT >= 70, AM < 0.564): PPI or Drug/ATP Pocket",
+        "n_path": 446,
+        "n_ben": 4325,
+        "path_hit": 103,
+        "path_pct": 23.09,
+        "ben_hit": 631,
+        "ben_pct": 14.59,
+        "or": 1.758,
+        "ci_95": [
+          1.393,
+          2.231
+        ],
+        "p_value": 6.5928e-06,
+        "sig": true
+      },
+      {
+        "label": "EXPOSED AM Blindspots (NV >= 0.45, AM < 0.564): Phospho 3D OR PPI/Drug Pocket",
+        "n_path": 135,
+        "n_ben": 1652,
+        "path_hit": 45,
+        "path_pct": 33.33,
+        "ben_hit": 360,
+        "ben_pct": 21.79,
+        "or": 1.794,
+        "ci_95": [
+          1.239,
+          2.622
+        ],
+        "p_value": 0.0036639,
+        "sig": true
+      }
+    ],
+    "joint_logistic_commercial": {
+      "mode": "commercial",
+      "n_variants": 15296,
+      "terms": {
+        "phospho_3d": {
+          "beta": 0.6541,
+          "adj_or": 1.923,
+          "ci_95": [
+            1.294,
+            2.859
+          ],
+          "p_value": 0.0012261,
+          "sig": true
+        },
+        "pdbe_ppi_bio": {
+          "beta": 0.6482,
+          "adj_or": 1.912,
+          "ci_95": [
+            1.682,
+            2.174
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "pdbe_drug_or_atp": {
+          "beta": 1.6792,
+          "adj_or": 5.361,
+          "ci_95": [
+            4.295,
+            6.692
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "plddt_10": {
+          "beta": 0.0637,
+          "adj_or": 1.066,
+          "ci_95": [
+            1.027,
+            1.106
+          ],
+          "p_value": 0.00066877,
+          "sig": true
+        },
+        "nv_exposure": {
+          "beta": -0.4396,
+          "adj_or": 0.644,
+          "ci_95": [
+            0.408,
+            1.018
+          ],
+          "p_value": 0.059613,
+          "sig": false
+        },
+        "cn_10a_10": {
+          "beta": 1.4954,
+          "adj_or": 4.461,
+          "ci_95": [
+            3.767,
+            5.283
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "loo_gene_logodds": {
+          "beta": 0.9155,
+          "adj_or": 2.498,
+          "ci_95": [
+            2.405,
+            2.594
+          ],
+          "p_value": 0.0,
+          "sig": true
+        }
+      }
+    },
+    "joint_logistic_academic": {
+      "mode": "academic",
+      "n_variants": 15296,
+      "terms": {
+        "phospho_3d": {
+          "beta": 0.4191,
+          "adj_or": 1.521,
+          "ci_95": [
+            1.157,
+            1.999
+          ],
+          "p_value": 0.0026715,
+          "sig": true
+        },
+        "pdbe_ppi_bio": {
+          "beta": 0.6468,
+          "adj_or": 1.909,
+          "ci_95": [
+            1.679,
+            2.171
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "pdbe_drug_or_atp": {
+          "beta": 1.6883,
+          "adj_or": 5.41,
+          "ci_95": [
+            4.335,
+            6.753
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "plddt_10": {
+          "beta": 0.062,
+          "adj_or": 1.064,
+          "ci_95": [
+            1.026,
+            1.104
+          ],
+          "p_value": 0.00094311,
+          "sig": true
+        },
+        "nv_exposure": {
+          "beta": -0.424,
+          "adj_or": 0.654,
+          "ci_95": [
+            0.414,
+            1.034
+          ],
+          "p_value": 0.069416,
+          "sig": false
+        },
+        "cn_10a_10": {
+          "beta": 1.4989,
+          "adj_or": 4.477,
+          "ci_95": [
+            3.78,
+            5.302
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "loo_gene_logodds": {
+          "beta": 0.9127,
+          "adj_or": 2.491,
+          "ci_95": [
+            2.399,
+            2.587
+          ],
+          "p_value": 0.0,
+          "sig": true
+        }
+      }
+    },
+    "mechanistic_overlap_in_pathogenic_phospho_hits": {
+      "pathogenic_phospho_hits_in_pdbe_genes": 342,
+      "on_biological_ppi_interface": 146,
+      "on_drug_or_atp_pocket": 116,
+      "on_either_ppi_or_drug_pocket": 196,
+      "pct_explained_by_ppi_or_drug": 57.31
+    }
+  },
+  "discovery_100_genes": {
+    "cohort": "discovery_100_genes",
+    "total_variants": 102688,
+    "fisher_tests": [
+      {
+        "label": "Biological 3D PPI Interface (All Regions, Commercial CC0)",
+        "n_path": 4708,
+        "n_ben": 10016,
+        "path_hit": 1339,
+        "path_pct": 28.44,
+        "ben_hit": 1019,
+        "ben_pct": 10.17,
+        "or": 3.509,
+        "ci_95": [
+          3.205,
+          3.841
+        ],
+        "p_value": 8.5299e-164,
+        "sig": true
+      },
+      {
+        "label": "Experimental 3D Drug/Inhibitor Pocket (All Regions, Commercial CC0)",
+        "n_path": 4708,
+        "n_ben": 10016,
+        "path_hit": 726,
+        "path_pct": 15.42,
+        "ben_hit": 97,
+        "ben_pct": 0.97,
+        "or": 18.644,
+        "ci_95": [
+          14.975,
+          23.001
+        ],
+        "p_value": 7.4577e-264,
+        "sig": true
+      },
+      {
+        "label": "Experimental 3D ATP/Cofactor Pocket (All Regions, Commercial CC0)",
+        "n_path": 4708,
+        "n_ben": 10016,
+        "path_hit": 359,
+        "path_pct": 7.63,
+        "ben_hit": 30,
+        "ben_pct": 0.3,
+        "or": 27.477,
+        "ci_95": [
+          18.668,
+          39.233
+        ],
+        "p_value": 1.3871e-142,
+        "sig": true
+      },
+      {
+        "label": "Within pLDDT >= 70 ONLY: Biological 3D PPI Interface",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 1182,
+        "path_pct": 29.56,
+        "ben_hit": 730,
+        "ben_pct": 15.55,
+        "or": 2.28,
+        "ci_95": [
+          2.054,
+          2.529
+        ],
+        "p_value": 1.1288e-55,
+        "sig": true
+      },
+      {
+        "label": "Within pLDDT >= 70 ONLY: Drug / ATP Binding Pocket",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 861,
+        "path_pct": 21.53,
+        "ben_hit": 100,
+        "ben_pct": 2.13,
+        "or": 12.61,
+        "ci_95": [
+          10.161,
+          15.512
+        ],
+        "p_value": 7.8552e-200,
+        "sig": true
+      },
+      {
+        "label": "EXPOSED SURFACE ONLY (NV >= 0.45, CN <= 14): Biological 3D PPI Interface",
+        "n_path": 445,
+        "n_ben": 1591,
+        "path_hit": 253,
+        "path_pct": 56.85,
+        "ben_hit": 374,
+        "ben_pct": 23.51,
+        "or": 4.288,
+        "ci_95": [
+          3.435,
+          5.336
+        ],
+        "p_value": 8.5183e-39,
+        "sig": true
+      },
+      {
+        "label": "EXPOSED SURFACE ONLY: Drug / ATP Binding Pocket",
+        "n_path": 445,
+        "n_ben": 1591,
+        "path_hit": 94,
+        "path_pct": 21.12,
+        "ben_hit": 26,
+        "ben_pct": 1.63,
+        "or": 16.12,
+        "ci_95": [
+          10.167,
+          24.811
+        ],
+        "p_value": 1.6242e-42,
+        "sig": true
+      },
+      {
+        "label": "SYNERGY (Commercial-Safe): 3D Structured Phosphosite \u2229 (PPI or Drug/ATP Pocket)",
+        "n_path": 4708,
+        "n_ben": 10016,
+        "path_hit": 88,
+        "path_pct": 1.87,
+        "ben_hit": 13,
+        "ben_pct": 0.13,
+        "or": 14.656,
+        "ci_95": [
+          7.996,
+          25.191
+        ],
+        "p_value": 9.5607e-31,
+        "sig": true
+      },
+      {
+        "label": "SYNERGY (Academic): 3D Structured Phosphosite \u2229 (PPI or Drug/ATP Pocket)",
+        "n_path": 4708,
+        "n_ben": 10016,
+        "path_hit": 181,
+        "path_pct": 3.84,
+        "ben_hit": 31,
+        "ben_pct": 0.31,
+        "or": 12.878,
+        "ci_95": [
+          8.691,
+          18.582
+        ],
+        "p_value": 3.453e-59,
+        "sig": true
+      },
+      {
+        "label": "Within pLDDT >= 70 ONLY: Synergy Phospho 3D \u2229 (PPI or Drug/ATP Pocket)",
+        "n_path": 3999,
+        "n_ben": 4696,
+        "path_hit": 181,
+        "path_pct": 4.53,
+        "ben_hit": 31,
+        "ben_pct": 0.66,
+        "or": 7.134,
+        "ci_95": [
+          4.811,
+          10.302
+        ],
+        "p_value": 3.0811e-33,
+        "sig": true
+      },
+      {
+        "label": "AlphaMissense Blindspots (pLDDT >= 70, AM < 0.564): PPI or Drug/ATP Pocket",
+        "n_path": 340,
+        "n_ben": 3831,
+        "path_hit": 87,
+        "path_pct": 25.59,
+        "ben_hit": 580,
+        "ben_pct": 15.14,
+        "or": 1.927,
+        "ci_95": [
+          1.493,
+          2.504
+        ],
+        "p_value": 2.0423e-06,
+        "sig": true
+      },
+      {
+        "label": "EXPOSED AM Blindspots (NV >= 0.45, AM < 0.564): Phospho 3D OR PPI/Drug Pocket",
+        "n_path": 106,
+        "n_ben": 1436,
+        "path_hit": 36,
+        "path_pct": 33.96,
+        "ben_hit": 327,
+        "ben_pct": 22.77,
+        "or": 1.744,
+        "ci_95": [
+          1.154,
+          2.665
+        ],
+        "p_value": 0.012299,
+        "sig": true
+      }
+    ],
+    "joint_logistic_commercial": {
+      "mode": "commercial",
+      "n_variants": 13295,
+      "terms": {
+        "phospho_3d": {
+          "beta": 0.6645,
+          "adj_or": 1.944,
+          "ci_95": [
+            1.218,
+            3.1
+          ],
+          "p_value": 0.0052888,
+          "sig": true
+        },
+        "pdbe_ppi_bio": {
+          "beta": 0.6536,
+          "adj_or": 1.922,
+          "ci_95": [
+            1.673,
+            2.209
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "pdbe_drug_or_atp": {
+          "beta": 1.7243,
+          "adj_or": 5.608,
+          "ci_95": [
+            4.423,
+            7.111
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "plddt_10": {
+          "beta": 0.0915,
+          "adj_or": 1.096,
+          "ci_95": [
+            1.052,
+            1.142
+          ],
+          "p_value": 1.2137e-05,
+          "sig": true
+        },
+        "nv_exposure": {
+          "beta": -0.9994,
+          "adj_or": 0.368,
+          "ci_95": [
+            0.223,
+            0.609
+          ],
+          "p_value": 9.975e-05,
+          "sig": true
+        },
+        "cn_10a_10": {
+          "beta": 1.34,
+          "adj_or": 3.819,
+          "ci_95": [
+            3.181,
+            4.585
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "loo_gene_logodds": {
+          "beta": 0.905,
+          "adj_or": 2.472,
+          "ci_95": [
+            2.372,
+            2.576
+          ],
+          "p_value": 0.0,
+          "sig": true
+        }
+      }
+    },
+    "joint_logistic_academic": {
+      "mode": "academic",
+      "n_variants": 13295,
+      "terms": {
+        "phospho_3d": {
+          "beta": 0.3734,
+          "adj_or": 1.453,
+          "ci_95": [
+            1.073,
+            1.966
+          ],
+          "p_value": 0.015644,
+          "sig": true
+        },
+        "pdbe_ppi_bio": {
+          "beta": 0.6534,
+          "adj_or": 1.922,
+          "ci_95": [
+            1.673,
+            2.209
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "pdbe_drug_or_atp": {
+          "beta": 1.7384,
+          "adj_or": 5.688,
+          "ci_95": [
+            4.488,
+            7.21
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "plddt_10": {
+          "beta": 0.0896,
+          "adj_or": 1.094,
+          "ci_95": [
+            1.05,
+            1.14
+          ],
+          "p_value": 1.8692e-05,
+          "sig": true
+        },
+        "nv_exposure": {
+          "beta": -0.9823,
+          "adj_or": 0.374,
+          "ci_95": [
+            0.226,
+            0.62
+          ],
+          "p_value": 0.00013268,
+          "sig": true
+        },
+        "cn_10a_10": {
+          "beta": 1.3441,
+          "adj_or": 3.835,
+          "ci_95": [
+            3.194,
+            4.605
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "loo_gene_logodds": {
+          "beta": 0.9019,
+          "adj_or": 2.464,
+          "ci_95": [
+            2.364,
+            2.568
+          ],
+          "p_value": 0.0,
+          "sig": true
+        }
+      }
+    },
+    "mechanistic_overlap_in_pathogenic_phospho_hits": {
+      "pathogenic_phospho_hits_in_pdbe_genes": 297,
+      "on_biological_ppi_interface": 135,
+      "on_drug_or_atp_pocket": 110,
+      "on_either_ppi_or_drug_pocket": 181,
+      "pct_explained_by_ppi_or_drug": 60.94
+    }
+  },
+  "external_replication_50_genes": {
+    "cohort": "external_replication_50_genes",
+    "total_variants": 19589,
+    "fisher_tests": [
+      {
+        "label": "Biological 3D PPI Interface (All Regions, Commercial CC0)",
+        "n_path": 965,
+        "n_ben": 1161,
+        "path_hit": 162,
+        "path_pct": 16.79,
+        "ben_hit": 78,
+        "ben_pct": 6.72,
+        "or": 2.801,
+        "ci_95": [
+          2.1,
+          3.71
+        ],
+        "p_value": 3.7286e-13,
+        "sig": true
+      },
+      {
+        "label": "Experimental 3D Drug/Inhibitor Pocket (All Regions, Commercial CC0)",
+        "n_path": 965,
+        "n_ben": 1161,
+        "path_hit": 89,
+        "path_pct": 9.22,
+        "ben_hit": 11,
+        "ben_pct": 0.95,
+        "or": 10.622,
+        "ci_95": [
+          5.494,
+          18.994
+        ],
+        "p_value": 1.1081e-20,
+        "sig": true
+      },
+      {
+        "label": "Experimental 3D ATP/Cofactor Pocket (All Regions, Commercial CC0)",
+        "n_path": 965,
+        "n_ben": 1161,
+        "path_hit": 49,
+        "path_pct": 5.08,
+        "ben_hit": 4,
+        "ben_pct": 0.34,
+        "or": 15.473,
+        "ci_95": [
+          5.272,
+          36.608
+        ],
+        "p_value": 2.4566e-13,
+        "sig": true
+      },
+      {
+        "label": "Within pLDDT >= 70 ONLY: Biological 3D PPI Interface",
+        "n_path": 866,
+        "n_ben": 577,
+        "path_hit": 148,
+        "path_pct": 17.09,
+        "ben_hit": 51,
+        "ben_pct": 8.84,
+        "or": 2.126,
+        "ci_95": [
+          1.509,
+          2.958
+        ],
+        "p_value": 5.728e-06,
+        "sig": true
+      },
+      {
+        "label": "Within pLDDT >= 70 ONLY: Drug / ATP Binding Pocket",
+        "n_path": 866,
+        "n_ben": 577,
+        "path_hit": 99,
+        "path_pct": 11.43,
+        "ben_hit": 11,
+        "ben_pct": 1.91,
+        "or": 6.641,
+        "ci_95": [
+          3.435,
+          11.872
+        ],
+        "p_value": 9.04e-13,
+        "sig": true
+      },
+      {
+        "label": "EXPOSED SURFACE ONLY (NV >= 0.45, CN <= 14): Biological 3D PPI Interface",
+        "n_path": 126,
+        "n_ben": 228,
+        "path_hit": 40,
+        "path_pct": 31.75,
+        "ben_hit": 25,
+        "ben_pct": 10.96,
+        "or": 3.777,
+        "ci_95": [
+          2.144,
+          6.513
+        ],
+        "p_value": 2.8863e-06,
+        "sig": true
+      },
+      {
+        "label": "EXPOSED SURFACE ONLY: Drug / ATP Binding Pocket",
+        "n_path": 126,
+        "n_ben": 228,
+        "path_hit": 8,
+        "path_pct": 6.35,
+        "ben_hit": 4,
+        "ben_pct": 1.75,
+        "or": 3.797,
+        "ci_95": [
+          1.117,
+          11.462
+        ],
+        "p_value": 0.03076,
+        "sig": true
+      },
+      {
+        "label": "SYNERGY (Commercial-Safe): 3D Structured Phosphosite \u2229 (PPI or Drug/ATP Pocket)",
+        "n_path": 965,
+        "n_ben": 1161,
+        "path_hit": 9,
+        "path_pct": 0.93,
+        "ben_hit": 2,
+        "ben_pct": 0.17,
+        "or": 5.456,
+        "ci_95": [
+          1.141,
+          18.603
+        ],
+        "p_value": 0.028483,
+        "sig": true
+      },
+      {
+        "label": "SYNERGY (Academic): 3D Structured Phosphosite \u2229 (PPI or Drug/ATP Pocket)",
+        "n_path": 965,
+        "n_ben": 1161,
+        "path_hit": 15,
+        "path_pct": 1.55,
+        "ben_hit": 2,
+        "ben_pct": 0.17,
+        "or": 9.15,
+        "ci_95": [
+          1.983,
+          28.844
+        ],
+        "p_value": 0.00033913,
+        "sig": true
+      },
+      {
+        "label": "Within pLDDT >= 70 ONLY: Synergy Phospho 3D \u2229 (PPI or Drug/ATP Pocket)",
+        "n_path": 866,
+        "n_ben": 577,
+        "path_hit": 15,
+        "path_pct": 1.73,
+        "ben_hit": 2,
+        "ben_pct": 0.35,
+        "or": 5.068,
+        "ci_95": [
+          1.097,
+          16.004
+        ],
+        "p_value": 0.022144,
+        "sig": true
+      },
+      {
+        "label": "AlphaMissense Blindspots (pLDDT >= 70, AM < 0.564): PPI or Drug/ATP Pocket",
+        "n_path": 106,
+        "n_ben": 494,
+        "path_hit": 16,
+        "path_pct": 15.09,
+        "ben_hit": 51,
+        "ben_pct": 10.32,
+        "or": 1.544,
+        "ci_95": [
+          0.863,
+          2.857
+        ],
+        "p_value": 0.17352,
+        "sig": false
+      },
+      {
+        "label": "EXPOSED AM Blindspots (NV >= 0.45, AM < 0.564): Phospho 3D OR PPI/Drug Pocket",
+        "n_path": 29,
+        "n_ben": 216,
+        "path_hit": 9,
+        "path_pct": 31.03,
+        "ben_hit": 33,
+        "ben_pct": 15.28,
+        "or": 2.495,
+        "ci_95": [
+          1.082,
+          5.956
+        ],
+        "p_value": 0.061332,
+        "sig": false
+      }
+    ],
+    "joint_logistic_commercial": {
+      "mode": "commercial",
+      "n_variants": 2001,
+      "terms": {
+        "phospho_3d": {
+          "beta": 0.5869,
+          "adj_or": 1.798,
+          "ci_95": [
+            0.835,
+            3.874
+          ],
+          "p_value": 0.13387,
+          "sig": false
+        },
+        "pdbe_ppi_bio": {
+          "beta": 0.888,
+          "adj_or": 2.43,
+          "ci_95": [
+            1.676,
+            3.525
+          ],
+          "p_value": 2.8481e-06,
+          "sig": true
+        },
+        "pdbe_drug_or_atp": {
+          "beta": 1.5421,
+          "adj_or": 4.675,
+          "ci_95": [
+            2.446,
+            8.933
+          ],
+          "p_value": 3.046e-06,
+          "sig": true
+        },
+        "plddt_10": {
+          "beta": -0.0836,
+          "adj_or": 0.92,
+          "ci_95": [
+            0.844,
+            1.003
+          ],
+          "p_value": 0.05801,
+          "sig": false
+        },
+        "nv_exposure": {
+          "beta": 2.1974,
+          "adj_or": 9.002,
+          "ci_95": [
+            2.839,
+            28.539
+          ],
+          "p_value": 0.0001895,
+          "sig": true
+        },
+        "cn_10a_10": {
+          "beta": 2.3934,
+          "adj_or": 10.951,
+          "ci_95": [
+            6.88,
+            17.431
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "loo_gene_logodds": {
+          "beta": 0.8785,
+          "adj_or": 2.407,
+          "ci_95": [
+            2.17,
+            2.671
+          ],
+          "p_value": 0.0,
+          "sig": true
+        }
+      }
+    },
+    "joint_logistic_academic": {
+      "mode": "academic",
+      "n_variants": 2001,
+      "terms": {
+        "phospho_3d": {
+          "beta": 0.6002,
+          "adj_or": 1.822,
+          "ci_95": [
+            0.952,
+            3.489
+          ],
+          "p_value": 0.070112,
+          "sig": false
+        },
+        "pdbe_ppi_bio": {
+          "beta": 0.8876,
+          "adj_or": 2.429,
+          "ci_95": [
+            1.675,
+            3.524
+          ],
+          "p_value": 2.9132e-06,
+          "sig": true
+        },
+        "pdbe_drug_or_atp": {
+          "beta": 1.5319,
+          "adj_or": 4.627,
+          "ci_95": [
+            2.42,
+            8.849
+          ],
+          "p_value": 3.6358e-06,
+          "sig": true
+        },
+        "plddt_10": {
+          "beta": -0.0866,
+          "adj_or": 0.917,
+          "ci_95": [
+            0.841,
+            1.0
+          ],
+          "p_value": 0.04996,
+          "sig": true
+        },
+        "nv_exposure": {
+          "beta": 2.1993,
+          "adj_or": 9.019,
+          "ci_95": [
+            2.845,
+            28.589
+          ],
+          "p_value": 0.00018672,
+          "sig": true
+        },
+        "cn_10a_10": {
+          "beta": 2.3996,
+          "adj_or": 11.019,
+          "ci_95": [
+            6.921,
+            17.542
+          ],
+          "p_value": 0.0,
+          "sig": true
+        },
+        "loo_gene_logodds": {
+          "beta": 0.877,
+          "adj_or": 2.404,
+          "ci_95": [
+            2.167,
+            2.667
+          ],
+          "p_value": 0.0,
+          "sig": true
+        }
+      }
+    },
+    "mechanistic_overlap_in_pathogenic_phospho_hits": {
+      "pathogenic_phospho_hits_in_pdbe_genes": 45,
+      "on_biological_ppi_interface": 11,
+      "on_drug_or_atp_pocket": 6,
+      "on_either_ppi_or_drug_pocket": 15,
+      "pct_explained_by_ppi_or_drug": 33.33
+    }
+  },
+  "open_conjectures_pdbe_hits": [
+    {
+      "id": "KVC-004",
+      "gene": "TP53",
+      "variant": "T140A",
+      "ppi_partners": [
+        "Cellular tumor antigen p53 (P04637)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": []
+    },
+    {
+      "id": "KVC-006",
+      "gene": "VHL",
+      "variant": "S111I",
+      "ppi_partners": [
+        "Hypoxia-inducible factor 1-alpha (Q16665)",
+        "Endothelial PAS domain-containing protein 1 (Q99814)",
+        "Receptor-interacting serine/threonine-protein kinase 1 (Q13546)"
+      ],
+      "drug_ligands": [
+        "A1CBM: 2-(5-amino-1H-1,3-benzimidazol-1-yl)ethan-1-ol",
+        "A1CBL: 1-[(2-fluorophenyl)methyl]-4-(propan-2-yl)piperazine",
+        "DV2: ~{N}-[(2~{S})-1-[(2~{S},4~{R})-2-[[4-(4-methyl-1,3-thia"
+      ],
+      "cofactor_ligands": []
+    },
+    {
+      "id": "KVC-008",
+      "gene": "STK11",
+      "variant": "S307N",
+      "ppi_partners": [
+        "Calcium-binding protein 39 (Q9Y376)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": []
+    },
+    {
+      "id": "KVC-012",
+      "gene": "CDKN1B",
+      "variant": "Y89D",
+      "ppi_partners": [
+        "Cyclin-dependent kinase 2 (P24941)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": []
+    },
+    {
+      "id": "KVC-018",
+      "gene": "TGFBR1",
+      "variant": "T176M",
+      "ppi_partners": [
+        "TGF-beta receptor type-1 (P36897)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": []
+    },
+    {
+      "id": "KVC-022",
+      "gene": "LCK",
+      "variant": "S71G",
+      "ppi_partners": [
+        "Tyrosine-protein kinase Lck (P06239)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": []
+    },
+    {
+      "id": "KVC-028",
+      "gene": "IRAK4",
+      "variant": "R20W",
+      "ppi_partners": [
+        "Interleukin-1 receptor-associated kinase 4 (Q9NWZ3)",
+        "Interleukin-1 receptor-associated kinase-like 2 (O43187)",
+        "Myeloid differentiation primary response protein MyD88 (Q99836)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": []
+    }
+  ],
+  "total_am_blindspot_vus_on_phospho_and_pdbe": 226,
+  "top_flagship_phospho_pdbe_vus": [
+    {
+      "gene": "TP53",
+      "uniprot": "P04637",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage / Cell Cycle",
+      "variant": "S149C",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "S149",
+      "top_kinase": "CHEK1",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 96.19,
+      "nv_exposure": 0.6172,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.0758,
+      "ppi_partners": [
+        "Cellular tumor antigen p53 (P04637)",
+        "Maltose/maltodextrin-binding periplasmic protein (P0AEX9)",
+        "Ubiquitin-protein ligase E3A (Q05086)"
+      ],
+      "drug_ligands": [
+        "A1JMP: 1-~{tert}-butyl-~{N}-[[3-[4-[[(3~{S},4~{R})-3-fluoranyl",
+        "A1JMR: 4-[3-[4-[[(3~{S},4~{R})-3-fluoranyl-1-methyl-piperidin-"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "TP53",
+      "uniprot": "P04637",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage / Cell Cycle",
+      "variant": "S149F",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "S149",
+      "top_kinase": "CHEK1",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 96.19,
+      "nv_exposure": 0.6172,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.1304,
+      "ppi_partners": [
+        "Cellular tumor antigen p53 (P04637)",
+        "Maltose/maltodextrin-binding periplasmic protein (P0AEX9)",
+        "Ubiquitin-protein ligase E3A (Q05086)"
+      ],
+      "drug_ligands": [
+        "A1JMP: 1-~{tert}-butyl-~{N}-[[3-[4-[[(3~{S},4~{R})-3-fluoranyl",
+        "A1JMR: 4-[3-[4-[[(3~{S},4~{R})-3-fluoranyl-1-methyl-piperidin-"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "TP53",
+      "uniprot": "P04637",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage / Cell Cycle",
+      "variant": "S149Y",
+      "impact_type": "DIRECT_PHOSPHO_SWAP",
+      "phosphosite": "S149",
+      "top_kinase": "CHEK1",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 96.19,
+      "nv_exposure": 0.6172,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.1357,
+      "ppi_partners": [
+        "Cellular tumor antigen p53 (P04637)",
+        "Maltose/maltodextrin-binding periplasmic protein (P0AEX9)",
+        "Ubiquitin-protein ligase E3A (Q05086)"
+      ],
+      "drug_ligands": [
+        "A1JMP: 1-~{tert}-butyl-~{N}-[[3-[4-[[(3~{S},4~{R})-3-fluoranyl",
+        "A1JMR: 4-[3-[4-[[(3~{S},4~{R})-3-fluoranyl-1-methyl-piperidin-"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "VHL",
+      "uniprot": "P40337",
+      "cohort": "discovery_100",
+      "pathway": "Hypoxia / Ubiquitination",
+      "variant": "R69C",
+      "impact_type": "MOTIF_KEY_POSITION",
+      "phosphosite": "S72",
+      "top_kinase": "ATM",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 96.19,
+      "nv_exposure": 0.7368,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.1594,
+      "ppi_partners": [
+        "von Hippel-Lindau disease tumor suppressor (P40337)",
+        "SWI/SNF-related matrix-associated actin-dependent regulator  (P51531)",
+        "Hypoxia-inducible factor 1-alpha (Q16665)"
+      ],
+      "drug_ligands": [
+        "A1CBL: 1-[(2-fluorophenyl)methyl]-4-(propan-2-yl)piperazine",
+        "LFE: ~{N}-[(5~{S},7~{R},11~{S},23~{S})-11-~{tert}-butyl-34-(",
+        "A1LY0: SHD931"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "VHL",
+      "uniprot": "P40337",
+      "cohort": "discovery_100",
+      "pathway": "Hypoxia / Ubiquitination",
+      "variant": "R69G",
+      "impact_type": "MOTIF_KEY_POSITION",
+      "phosphosite": "S72",
+      "top_kinase": "ATM",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 96.19,
+      "nv_exposure": 0.7368,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.2863,
+      "ppi_partners": [
+        "von Hippel-Lindau disease tumor suppressor (P40337)",
+        "SWI/SNF-related matrix-associated actin-dependent regulator  (P51531)",
+        "Hypoxia-inducible factor 1-alpha (Q16665)"
+      ],
+      "drug_ligands": [
+        "A1CBL: 1-[(2-fluorophenyl)methyl]-4-(propan-2-yl)piperazine",
+        "LFE: ~{N}-[(5~{S},7~{R},11~{S},23~{S})-11-~{tert}-butyl-34-(",
+        "A1LY0: SHD931"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "VHL",
+      "uniprot": "P40337",
+      "cohort": "discovery_100",
+      "pathway": "Hypoxia / Ubiquitination",
+      "variant": "R69L",
+      "impact_type": "MOTIF_KEY_POSITION",
+      "phosphosite": "S72",
+      "top_kinase": "ATM",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 96.19,
+      "nv_exposure": 0.7368,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.3213,
+      "ppi_partners": [
+        "von Hippel-Lindau disease tumor suppressor (P40337)",
+        "SWI/SNF-related matrix-associated actin-dependent regulator  (P51531)",
+        "Hypoxia-inducible factor 1-alpha (Q16665)"
+      ],
+      "drug_ligands": [
+        "A1CBL: 1-[(2-fluorophenyl)methyl]-4-(propan-2-yl)piperazine",
+        "LFE: ~{N}-[(5~{S},7~{R},11~{S},23~{S})-11-~{tert}-butyl-34-(",
+        "A1LY0: SHD931"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "CHEK2",
+      "uniprot": "O96017",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage Checkpoint",
+      "variant": "E305Q",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "S357",
+      "top_kinase": "CHEK2",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 89.75,
+      "nv_exposure": 0.5186,
+      "cn_10a": 12,
+      "is_exposed_surface": true,
+      "am_score": 0.3424,
+      "ppi_partners": [
+        "Serine/threonine-protein kinase Chk2 (O96017)"
+      ],
+      "drug_ligands": [
+        "WTJ: 2-AMINO-5-(2,3-DIHYDROTHIENO[3,4-B][1,4]DIOXIN-5-YL)-N-",
+        "Z0O: 1-(TERT-BUTYL)-3-(QUINOXALIN-6-YL)UREA",
+        "RU5: 2-[4-(4-CHLOROPHENOXY)PHENYL]-1H-BENZIMIDAZOLE-6-CARBOX"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "CHEK2",
+      "uniprot": "O96017",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage Checkpoint",
+      "variant": "E305G",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "S357",
+      "top_kinase": "CHEK2",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 89.75,
+      "nv_exposure": 0.5186,
+      "cn_10a": 12,
+      "is_exposed_surface": true,
+      "am_score": 0.4457,
+      "ppi_partners": [
+        "Serine/threonine-protein kinase Chk2 (O96017)"
+      ],
+      "drug_ligands": [
+        "WTJ: 2-AMINO-5-(2,3-DIHYDROTHIENO[3,4-B][1,4]DIOXIN-5-YL)-N-",
+        "Z0O: 1-(TERT-BUTYL)-3-(QUINOXALIN-6-YL)UREA",
+        "RU5: 2-[4-(4-CHLOROPHENOXY)PHENYL]-1H-BENZIMIDAZOLE-6-CARBOX"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "CHEK2",
+      "uniprot": "O96017",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage Checkpoint",
+      "variant": "E305D",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "S357",
+      "top_kinase": "CHEK2",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 89.75,
+      "nv_exposure": 0.5186,
+      "cn_10a": 12,
+      "is_exposed_surface": true,
+      "am_score": 0.5067,
+      "ppi_partners": [
+        "Serine/threonine-protein kinase Chk2 (O96017)"
+      ],
+      "drug_ligands": [
+        "WTJ: 2-AMINO-5-(2,3-DIHYDROTHIENO[3,4-B][1,4]DIOXIN-5-YL)-N-",
+        "Z0O: 1-(TERT-BUTYL)-3-(QUINOXALIN-6-YL)UREA",
+        "RU5: 2-[4-(4-CHLOROPHENOXY)PHENYL]-1H-BENZIMIDAZOLE-6-CARBOX"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "TP53",
+      "uniprot": "P04637",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage / Cell Cycle",
+      "variant": "K101Q",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "S269",
+      "top_kinase": "AURKB",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 96.19,
+      "nv_exposure": 0.5832,
+      "cn_10a": 9,
+      "is_exposed_surface": true,
+      "am_score": 0.1082,
+      "ppi_partners": [
+        "Cellular tumor antigen p53 (P04637)",
+        "Protein E6 (P03126)",
+        "Maltose/maltodextrin-binding periplasmic protein (P0AEX9)"
+      ],
+      "drug_ligands": [
+        "QN8: (2~{R})-2-methyl-1-azabicyclo[2.2.2]octan-3-one"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": false
+    },
+    {
+      "gene": "TP53",
+      "uniprot": "P04637",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage / Cell Cycle",
+      "variant": "K101E",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "S269",
+      "top_kinase": "AURKB",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 96.19,
+      "nv_exposure": 0.5832,
+      "cn_10a": 9,
+      "is_exposed_surface": true,
+      "am_score": 0.1266,
+      "ppi_partners": [
+        "Cellular tumor antigen p53 (P04637)",
+        "Protein E6 (P03126)",
+        "Maltose/maltodextrin-binding periplasmic protein (P0AEX9)"
+      ],
+      "drug_ligands": [
+        "QN8: (2~{R})-2-methyl-1-azabicyclo[2.2.2]octan-3-one"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": false
+    },
+    {
+      "gene": "VHL",
+      "uniprot": "P40337",
+      "cohort": "discovery_100",
+      "pathway": "Hypoxia / Ubiquitination",
+      "variant": "T105S",
+      "impact_type": "DIRECT_PHOSPHO_SWAP",
+      "phosphosite": "T105",
+      "top_kinase": "NRK",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 98.69,
+      "nv_exposure": 0.4964,
+      "cn_10a": 13,
+      "is_exposed_surface": true,
+      "am_score": 0.1804,
+      "ppi_partners": [
+        "Elongin-C (Q15369)",
+        "Hypoxia-inducible factor 1-alpha (Q16665)",
+        "Endothelial PAS domain-containing protein 1 (Q99814)"
+      ],
+      "drug_ligands": [
+        "CAD: CACODYLIC ACID"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": false
+    },
+    {
+      "gene": "VHL",
+      "uniprot": "P40337",
+      "cohort": "discovery_100",
+      "pathway": "Hypoxia / Ubiquitination",
+      "variant": "T105A",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "T105",
+      "top_kinase": "NRK",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 98.69,
+      "nv_exposure": 0.4964,
+      "cn_10a": 13,
+      "is_exposed_surface": true,
+      "am_score": 0.1928,
+      "ppi_partners": [
+        "Elongin-C (Q15369)",
+        "Hypoxia-inducible factor 1-alpha (Q16665)",
+        "Endothelial PAS domain-containing protein 1 (Q99814)"
+      ],
+      "drug_ligands": [
+        "CAD: CACODYLIC ACID"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": false
+    },
+    {
+      "gene": "TP53",
+      "uniprot": "P04637",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage / Cell Cycle",
+      "variant": "S260F",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "T155",
+      "top_kinase": "STK11",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 96.38,
+      "nv_exposure": 0.5276,
+      "cn_10a": 11,
+      "is_exposed_surface": true,
+      "am_score": 0.1977,
+      "ppi_partners": [
+        "Cellular tumor antigen p53 (P04637)"
+      ],
+      "drug_ligands": [
+        "A1LU0: 2-[(2~{Z})-2-(3-ethynylphenyl)imino-4-oxidanylidene-1,3"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": false
+    },
+    {
+      "gene": "VHL",
+      "uniprot": "P40337",
+      "cohort": "discovery_100",
+      "pathway": "Hypoxia / Ubiquitination",
+      "variant": "T105M",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "T105",
+      "top_kinase": "NRK",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 98.69,
+      "nv_exposure": 0.4964,
+      "cn_10a": 13,
+      "is_exposed_surface": true,
+      "am_score": 0.2007,
+      "ppi_partners": [
+        "Elongin-C (Q15369)",
+        "Hypoxia-inducible factor 1-alpha (Q16665)",
+        "Endothelial PAS domain-containing protein 1 (Q99814)"
+      ],
+      "drug_ligands": [
+        "CAD: CACODYLIC ACID"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": false
+    },
+    {
+      "gene": "TP53",
+      "uniprot": "P04637",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage / Cell Cycle",
+      "variant": "K101N",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "S269",
+      "top_kinase": "AURKB",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 96.19,
+      "nv_exposure": 0.5832,
+      "cn_10a": 9,
+      "is_exposed_surface": true,
+      "am_score": 0.2094,
+      "ppi_partners": [
+        "Cellular tumor antigen p53 (P04637)",
+        "Protein E6 (P03126)",
+        "Maltose/maltodextrin-binding periplasmic protein (P0AEX9)"
+      ],
+      "drug_ligands": [
+        "QN8: (2~{R})-2-methyl-1-azabicyclo[2.2.2]octan-3-one"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": false
+    },
+    {
+      "gene": "JAK3",
+      "uniprot": "P52333",
+      "cohort": "replication_50",
+      "pathway": "Immunology / JAK-STAT",
+      "variant": "A877V",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "Y939",
+      "top_kinase": "",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 88.69,
+      "nv_exposure": 0.5054,
+      "cn_10a": 11,
+      "is_exposed_surface": true,
+      "am_score": 0.2494,
+      "ppi_partners": [
+        "Tyrosine-protein kinase JAK3 (P52333)"
+      ],
+      "drug_ligands": [
+        "DTV: (2S,3S)-1,4-DIMERCAPTOBUTANE-2,3-DIOL"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": false
+    },
+    {
+      "gene": "PTPN11",
+      "uniprot": "Q06124",
+      "cohort": "discovery_100",
+      "pathway": "RAS / MAPK Phosphatase",
+      "variant": "K364R",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "Y62",
+      "top_kinase": "",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 93.88,
+      "nv_exposure": 0.5784,
+      "cn_10a": 9,
+      "is_exposed_surface": true,
+      "am_score": 0.1975,
+      "ppi_partners": [],
+      "drug_ligands": [
+        "JZG: 3-{1-[3-(biphenyl-4-ylamino)-3-oxopropyl]-1H-1,2,3-tria"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": false
+    },
+    {
+      "gene": "ALK",
+      "uniprot": "Q9UM73",
+      "cohort": "discovery_100",
+      "pathway": "RTK Signaling",
+      "variant": "G1121S",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "Y1131",
+      "top_kinase": "",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 85.31,
+      "nv_exposure": 0.4651,
+      "cn_10a": 14,
+      "is_exposed_surface": true,
+      "am_score": 0.5165,
+      "ppi_partners": [],
+      "drug_ligands": [
+        "0UU: methyl cis-4-[2-(benzoylamino)-6-(piperidin-1-ylmethyl)"
+      ],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": false
+    },
+    {
+      "gene": "FH",
+      "uniprot": "P07954",
+      "cohort": "discovery_100",
+      "pathway": "Metabolism / TCA Cycle",
+      "variant": "T85A",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "T85",
+      "top_kinase": "",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 98.19,
+      "nv_exposure": 0.767,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.0651,
+      "ppi_partners": [
+        "Fumarate hydratase, mitochondrial (P07954)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "SMAD2",
+      "uniprot": "Q15796",
+      "cohort": "replication_50",
+      "pathway": "TGF-Beta Signaling",
+      "variant": "S460T",
+      "impact_type": "DIRECT_PHOSPHO_SWAP",
+      "phosphosite": "S460",
+      "top_kinase": "CSNK1D",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 81.75,
+      "nv_exposure": 0.5057,
+      "cn_10a": 9,
+      "is_exposed_surface": true,
+      "am_score": 0.0715,
+      "ppi_partners": [
+        "SMAD family member 2 (Q15796)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "RAD51C",
+      "uniprot": "O43502",
+      "cohort": "discovery_100",
+      "pathway": "DNA Repair (HR)",
+      "variant": "P21A",
+      "impact_type": "MOTIF_KEY_POSITION",
+      "phosphosite": "S20",
+      "top_kinase": "MAPK14",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 84.44,
+      "nv_exposure": 0.7282,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.0853,
+      "ppi_partners": [
+        "DNA repair protein RAD51 homolog 2 (O15315)",
+        "DNA repair protein XRCC3 (O43542)",
+        "DNA repair protein RAD51 homolog 4 (O75771)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "LCK",
+      "uniprot": "P06239",
+      "cohort": "replication_50",
+      "pathway": "Immunology / T-Cell Kinase",
+      "variant": "S71G",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "S71",
+      "top_kinase": "MAPKAPK2",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 93.38,
+      "nv_exposure": 0.5152,
+      "cn_10a": 12,
+      "is_exposed_surface": true,
+      "am_score": 0.0988,
+      "ppi_partners": [
+        "Tyrosine-protein kinase Lck (P06239)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "TP53",
+      "uniprot": "P04637",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage / Cell Cycle",
+      "variant": "S20L",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "S20",
+      "top_kinase": "CHEK1",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 71.25,
+      "nv_exposure": 0.5741,
+      "cn_10a": 8,
+      "is_exposed_surface": true,
+      "am_score": 0.1261,
+      "ppi_partners": [
+        "Cellular tumor antigen p53 (P04637)",
+        "Annexin A2 (P07355)",
+        "Protein S100-P (P25815)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "RAD51C",
+      "uniprot": "O43502",
+      "cohort": "discovery_100",
+      "pathway": "DNA Repair (HR)",
+      "variant": "P21T",
+      "impact_type": "MOTIF_KEY_POSITION",
+      "phosphosite": "S20",
+      "top_kinase": "MAPK14",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 84.44,
+      "nv_exposure": 0.7282,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.1278,
+      "ppi_partners": [
+        "DNA repair protein RAD51 homolog 2 (O15315)",
+        "DNA repair protein XRCC3 (O43542)",
+        "DNA repair protein RAD51 homolog 4 (O75771)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "RAD51C",
+      "uniprot": "O43502",
+      "cohort": "discovery_100",
+      "pathway": "DNA Repair (HR)",
+      "variant": "P21S",
+      "impact_type": "MOTIF_KEY_POSITION",
+      "phosphosite": "S20",
+      "top_kinase": "MAPK14",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 84.44,
+      "nv_exposure": 0.7282,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.1409,
+      "ppi_partners": [
+        "DNA repair protein RAD51 homolog 2 (O15315)",
+        "DNA repair protein XRCC3 (O43542)",
+        "DNA repair protein RAD51 homolog 4 (O75771)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "FH",
+      "uniprot": "P07954",
+      "cohort": "discovery_100",
+      "pathway": "Metabolism / TCA Cycle",
+      "variant": "T85R",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "T85",
+      "top_kinase": "",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 98.19,
+      "nv_exposure": 0.767,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.1495,
+      "ppi_partners": [
+        "Fumarate hydratase, mitochondrial (P07954)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "FH",
+      "uniprot": "P07954",
+      "cohort": "discovery_100",
+      "pathway": "Metabolism / TCA Cycle",
+      "variant": "T85K",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "T85",
+      "top_kinase": "",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 98.19,
+      "nv_exposure": 0.767,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.1833,
+      "ppi_partners": [
+        "Fumarate hydratase, mitochondrial (P07954)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "TGFBR1",
+      "uniprot": "P36897",
+      "cohort": "replication_50",
+      "pathway": "TGF-Beta Receptor Kinase",
+      "variant": "T176M",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "T176",
+      "top_kinase": "TGFBR1",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 70.5,
+      "nv_exposure": 0.5036,
+      "cn_10a": 11,
+      "is_exposed_surface": true,
+      "am_score": 0.1975,
+      "ppi_partners": [
+        "TGF-beta receptor type-1 (P36897)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "RAD51C",
+      "uniprot": "O43502",
+      "cohort": "discovery_100",
+      "pathway": "DNA Repair (HR)",
+      "variant": "P21L",
+      "impact_type": "MOTIF_KEY_POSITION",
+      "phosphosite": "S20",
+      "top_kinase": "MAPK14",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 84.44,
+      "nv_exposure": 0.7282,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.2094,
+      "ppi_partners": [
+        "DNA repair protein RAD51 homolog 2 (O15315)",
+        "DNA repair protein XRCC3 (O43542)",
+        "DNA repair protein RAD51 homolog 4 (O75771)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "TP53",
+      "uniprot": "P04637",
+      "cohort": "discovery_100",
+      "pathway": "DNA Damage / Cell Cycle",
+      "variant": "S20P",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "S20",
+      "top_kinase": "CHEK1",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 71.25,
+      "nv_exposure": 0.5741,
+      "cn_10a": 8,
+      "is_exposed_surface": true,
+      "am_score": 0.2161,
+      "ppi_partners": [
+        "Cellular tumor antigen p53 (P04637)",
+        "Annexin A2 (P07355)",
+        "Protein S100-P (P25815)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "SMAD2",
+      "uniprot": "Q15796",
+      "cohort": "replication_50",
+      "pathway": "TGF-Beta Signaling",
+      "variant": "R462H",
+      "impact_type": "MOTIF_KEY_POSITION",
+      "phosphosite": "S465",
+      "top_kinase": "AKT1",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 85.56,
+      "nv_exposure": 0.5942,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.2237,
+      "ppi_partners": [
+        "SMAD family member 2 (Q15796)",
+        "SMAD family member 4 (Q13485)",
+        "14-3-3 protein sigma (P31947)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "RAD51C",
+      "uniprot": "O43502",
+      "cohort": "discovery_100",
+      "pathway": "DNA Repair (HR)",
+      "variant": "S20Y",
+      "impact_type": "DIRECT_PHOSPHO_SWAP",
+      "phosphosite": "S20",
+      "top_kinase": "MAPK14",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 86.81,
+      "nv_exposure": 0.5574,
+      "cn_10a": 13,
+      "is_exposed_surface": true,
+      "am_score": 0.2487,
+      "ppi_partners": [
+        "DNA repair protein RAD51 homolog 2 (O15315)",
+        "DNA repair protein XRCC3 (O43542)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "SMAD2",
+      "uniprot": "Q15796",
+      "cohort": "replication_50",
+      "pathway": "TGF-Beta Signaling",
+      "variant": "S458T",
+      "impact_type": "DIRECT_PHOSPHO_SWAP",
+      "phosphosite": "S458",
+      "top_kinase": "CDK5",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 81.44,
+      "nv_exposure": 0.5286,
+      "cn_10a": 10,
+      "is_exposed_surface": true,
+      "am_score": 0.2703,
+      "ppi_partners": [
+        "SMAD family member 2 (Q15796)",
+        "SMAD family member 4 (Q13485)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "RIPK1",
+      "uniprot": "Q13546",
+      "cohort": "replication_50",
+      "pathway": "Cell Death / Necroptosis Kinase",
+      "variant": "K163M",
+      "impact_type": "MOTIF_KEY_POSITION",
+      "phosphosite": "S166",
+      "top_kinase": "RIPK1",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 71.5,
+      "nv_exposure": 0.6608,
+      "cn_10a": 10,
+      "is_exposed_surface": true,
+      "am_score": 0.2742,
+      "ppi_partners": [
+        "Receptor-interacting serine/threonine-protein kinase 1 (Q13546)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "RAD51C",
+      "uniprot": "O43502",
+      "cohort": "discovery_100",
+      "pathway": "DNA Repair (HR)",
+      "variant": "S20F",
+      "impact_type": "DIRECT_PHOSPHO_ABOLITION",
+      "phosphosite": "S20",
+      "top_kinase": "MAPK14",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 86.81,
+      "nv_exposure": 0.5574,
+      "cn_10a": 13,
+      "is_exposed_surface": true,
+      "am_score": 0.304,
+      "ppi_partners": [
+        "DNA repair protein RAD51 homolog 2 (O15315)",
+        "DNA repair protein XRCC3 (O43542)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "IRAK4",
+      "uniprot": "Q9NWZ3",
+      "cohort": "replication_50",
+      "pathway": "Innate Immunity Kinase",
+      "variant": "R20W",
+      "impact_type": "MOTIF_KEY_POSITION",
+      "phosphosite": "S23",
+      "top_kinase": "IRAK4",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 89.81,
+      "nv_exposure": 0.4518,
+      "cn_10a": 12,
+      "is_exposed_surface": true,
+      "am_score": 0.3137,
+      "ppi_partners": [
+        "Interleukin-1 receptor-associated kinase 4 (Q9NWZ3)",
+        "Interleukin-1 receptor-associated kinase-like 2 (O43187)",
+        "Myeloid differentiation primary response protein MyD88 (Q99836)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "MET",
+      "uniprot": "P08581",
+      "cohort": "discovery_100",
+      "pathway": "RTK Signaling",
+      "variant": "Q1256E",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "T1293",
+      "top_kinase": "NEK2",
+      "is_novel_kinome": true,
+      "commercial_safe": false,
+      "plddt": 81.88,
+      "nv_exposure": 0.5018,
+      "cn_10a": 14,
+      "is_exposed_surface": true,
+      "am_score": 0.323,
+      "ppi_partners": [
+        "Hepatocyte growth factor receptor (P08581)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "CBL",
+      "uniprot": "P22681",
+      "cohort": "discovery_100",
+      "pathway": "RTK Ubiquitination",
+      "variant": "Q365E",
+      "impact_type": "SPATIAL_3D_PROXIMAL",
+      "phosphosite": "S439",
+      "top_kinase": "PAK1",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 80.06,
+      "nv_exposure": 0.5544,
+      "cn_10a": 10,
+      "is_exposed_surface": true,
+      "am_score": 0.3233,
+      "ppi_partners": [
+        "Ubiquitin-conjugating enzyme E2 L3 (P68036)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    },
+    {
+      "gene": "SMAD2",
+      "uniprot": "Q15796",
+      "cohort": "replication_50",
+      "pathway": "TGF-Beta Signaling",
+      "variant": "R462C",
+      "impact_type": "MOTIF_KEY_POSITION",
+      "phosphosite": "S465",
+      "top_kinase": "AKT1",
+      "is_novel_kinome": false,
+      "commercial_safe": true,
+      "plddt": 85.56,
+      "nv_exposure": 0.5942,
+      "cn_10a": 7,
+      "is_exposed_surface": true,
+      "am_score": 0.3765,
+      "ppi_partners": [
+        "SMAD family member 2 (Q15796)",
+        "SMAD family member 4 (Q13485)",
+        "14-3-3 protein sigma (P31947)"
+      ],
+      "drug_ligands": [],
+      "cofactor_ligands": [],
+      "cptac_prox_hit": true
+    }
+  ]
+}

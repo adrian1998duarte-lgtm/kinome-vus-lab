@@ -829,9 +829,25 @@ def compute_acmg_research_tags(
     mavedb_info: dict[str, Any] | None = None,
     somatic_info: dict[str, Any] | None = None,
     delta_motif: dict[str, Any] | None = None,
+    pdbe_info: dict[str, Any] | None = None,
+    calibrated_v2: dict[str, Any] | None = None,
 ) -> list[dict[str, str]]:
     """Produce transparent, research-only ACMG/AMP-aligned evidence hints (NOT a clinical diagnosis)."""
     tags = []
+
+    if calibrated_v2 and calibrated_v2.get("acmg_bayesian_tier") not in (None, "Indeterminate"):
+        tier = calibrated_v2["acmg_bayesian_tier"]
+        lvl = "moderate" if tier in ("PP3_Strong", "PP3_Moderate") else ("benign" if tier.startswith("BP4_") else "supporting")
+        ci = calibrated_v2.get("lr_ci95") or [1.0, 1.0]
+        tags.append({
+            "code": f"{tier} (Kinome-VUS v2.0 Bayesian OddsPath)",
+            "level": lvl,
+            "reason": (
+                f"Calibrated P(Path)={calibrated_v2['p_pathogenic']:.3f} | "
+                f"LR+={calibrated_v2['lr_plus']:.2f} [95% CI {ci[0]:.2f}-{ci[1]:.2f}] "
+                f"({calibrated_v2['bayesian_points']:+d} Bayesian pts; ClinGen/Pejaver 2022 thresholds)."
+            ),
+        })
 
     if mavedb_info and mavedb_info.get("has_wetlab_data"):
         if mavedb_info.get("any_damaging"):
@@ -848,6 +864,21 @@ def compute_acmg_research_tags(
                 "level": "benign",
                 "reason": f"{m0['assay_name']}: score={m0['score']} (normal/neutral range in this assay; verify cell/kinase context).",
             })
+
+    if pdbe_info and (pdbe_info.get("is_drug_ligand_pocket") or pdbe_info.get("is_cofactor_atp_pocket")):
+        ligs = [d["code"] for d in (pdbe_info.get("drug_ligands") or [])] + [c["code"] for c in (pdbe_info.get("cofactor_ligands") or [])]
+        tags.append({
+            "code": "PM1_DRUG_POCKET (PDBe-KB 3D Ligand/ATP Pocket)",
+            "level": "moderate",
+            "reason": f"Experimental Cryo-EM/X-Ray binding pocket ({', '.join(ligs[:4])}; OR=17.2x-25.4x across 150 genes, CC0 commercial-safe).",
+        })
+    elif pdbe_info and pdbe_info.get("is_ppi_interface"):
+        partners = [f"{p['partner_name']} ({p['partner_acc']})" for p in (pdbe_info.get("ppi_partners") or [])[:2]]
+        tags.append({
+            "code": "PM1_PPI_INTERFACE (PDBe-KB 3D Protein Interface)",
+            "level": "supporting",
+            "reason": f"Experimental 3D biological PPI interface with {', '.join(partners)} (exposed-surface OR=3.75x, CC0 commercial-safe).",
+        })
 
     if is_structured and (
         impact_type in ("DIRECT_PHOSPHO_ABOLITION", "DIRECT_PHOSPHOMIMETIC", "MOTIF_KEY_POSITION", "SPATIAL_3D_PROXIMAL")
