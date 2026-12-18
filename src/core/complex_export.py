@@ -19,6 +19,8 @@ from pathlib import Path
 from typing import Any
 
 from src.core.clients_commercial import fetch_uniprot_protein
+from src.core.gene_panel import ONCOLOGY_PANEL
+from src.core.gene_panel_replication_50 import REPLICATION_PANEL_50
 from src.core.pdbe_kb_client import lookup_pdbe_kb_residue_context
 from src.core.spatial_and_clinical import resolve_gene_to_uniprot
 
@@ -30,6 +32,7 @@ PTM_CCD_MAP = {
 
 # Fast built-in Swiss-Prot accessions for common human kinases & flagship PPI partners (avoids extra lookups!)
 KNOWN_PARTNER_ACC = {
+    **{g["gene"].upper(): g["uniprot"] for g in (ONCOLOGY_PANEL + REPLICATION_PANEL_50)},
     "AKT1": "P31749", "ATM": "Q13315", "ATR": "Q13535", "BRAF": "P15056", "CDK2": "P24941",
     "CDK7": "P50613", "CHEK1": "O14757", "CHEK2": "O96017", "CSNK2A1": "P68400", "EGFR": "P00533",
     "ERBB2": "P04626", "GSK3B": "P49841", "IRAK4": "Q9NWZ3", "JAK3": "P52333", "LCK": "P06239",
@@ -100,11 +103,13 @@ def build_complex_export_bundle(
 ) -> dict[str, Any]:
     """Generate both AlphaFold 3 Server JSON (3-state WT/Phospho/Mut) and Boltz-1 YAML payloads."""
     g = gene.strip().upper()
-    v = variant.strip().upper().replace("P.", "")
+    v = re.sub(r"^P\.", "", variant.strip().upper())
     mm = VAR_RE.match(v)
     if not mm:
         raise ValueError(f"Invalid missense variant format: '{variant}' (expected e.g. R816H, S307N, Y89D).")
     ref, pos, alt = mm.group(1), int(mm.group(2)), mm.group(3)
+    if ref == alt:
+        raise ValueError(f"Synonymous substitution '{v}' is not a missense variant.")
 
     db_path = raw_dir.parent / "cache" / "kinome_cache.sqlite"
     acc = KNOWN_PARTNER_ACC.get(g)
@@ -188,7 +193,7 @@ def build_complex_export_bundle(
 
     # 2. Official Boltz-1 YAML (WT + Mutant pair cleanly formatted for `boltz predict`)
     boltz_wt_yaml = (
-        f"# Kinome-VUS Lab v2.1 — Boltz-1 Wild-Type Complex ({g} [{sub_start}-{sub_end}] + {p_label} [{part_start}-{part_end}])\n"
+        f"# Kinome-VUS Lab v2.2 — Boltz-1 Wild-Type Complex ({g} [{sub_start}-{sub_end}] + {p_label} [{part_start}-{part_end}])\n"
         f"# Run on free Google Colab GPU T4: `boltz predict {safe_tag}_WT.yaml --use_msa_server`\n"
         f"version: 1\n"
         f"sequences:\n"
@@ -205,7 +210,7 @@ def build_complex_export_bundle(
         f"      sequence: {part_seq}\n"
     )
     boltz_mut_yaml = (
-        f"# Kinome-VUS Lab v2.1 — Boltz-1 Mutant Complex ({g} {v} [{sub_start}-{sub_end}] + {p_label} [{part_start}-{part_end}])\n"
+        f"# Kinome-VUS Lab v2.2 — Boltz-1 Mutant Complex ({g} {v} [{sub_start}-{sub_end}] + {p_label} [{part_start}-{part_end}])\n"
         f"# Compare ipTM / pAE interface confidence against WT complex!\n"
         f"version: 1\n"
         f"sequences:\n"

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,29 +23,29 @@
         <div>
           <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span data-i18n="kicker">Kinome-VUS Web Platform v2.2 · 20.000 Genes · Supervivencia 16k+ Pacientes · AF3/Boltz · DOI 10.5281/zenodo.25112187</span>
+            <span data-i18n="kicker">Kinome-VUS Web Platform v2.2 · 20,000 Human Genes · 16k+ Patient Survival · AF3/Boltz · DOI 10.5281/zenodo.25112187</span>
           </div>
           <h1 data-i18n="hero_title" class="text-2xl font-bold tracking-tight mt-1 text-white">
-            Proteogenómica Estructural 3D, Explorador 20k Genes y Modelado de Complejos VUS
+            3D Structural Proteogenomics, 20k-Gene Explorer &amp; Kinase-VUS Complex Modeling
           </h1>
           <p data-i18n="hero_sub" class="text-sm text-slate-400 mt-0.5">
-            Visor 3D Pro (AlphaFold v6 + Cryo-EM PDBe) · Lollipop 2D · PDBe-KB PPI/Fármacos · Score Bayesiano v2.0 (LR+) · Supervivencia MSK+TCGA · Exportador AF3 / Boltz-1
+            Pro 3D Viewer (AlphaFold v6 + Cryo-EM PDBe) · 2D Lollipop · PDBe-KB PPI/Drug Pockets · Calibrated Bayesian Score v2.0 (LR+) · MSK+TCGA Survival · AF3 / Boltz-1 Export
           </p>
         </div>
 
-        <!-- Language + Dual License Mode Switchers -->
+        <!-- Language (EN default, 1-click ES) + Dual License Mode Switchers -->
         <div class="flex flex-col items-end gap-1.5 no-print">
           <div class="flex flex-wrap items-center justify-end gap-2">
-            <div class="inline-flex rounded-xl bg-slate-950 border border-slate-800 p-1 text-xs font-semibold">
-              <button id="lang-btn-es" onclick="setLang('es')" class="px-2.5 py-1.5 rounded-lg transition-colors">ES</button>
-              <button id="lang-btn-en" onclick="setLang('en')" class="px-2.5 py-1.5 rounded-lg transition-colors">EN</button>
+            <div class="inline-flex rounded-xl bg-slate-950 border border-slate-800 p-1 text-xs font-semibold" role="group" aria-label="Language switcher">
+              <button id="lang-btn-en" onclick="setLang('en')" class="px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold transition-colors">EN</button>
+              <button id="lang-btn-es" onclick="setLang('es')" class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-colors">ES</button>
             </div>
             <div class="inline-flex rounded-xl bg-slate-950 border border-slate-800 p-1 text-xs font-semibold">
               <button id="mode-btn-commercial" onclick="setAppMode('commercial')" data-i18n="mode_com" class="px-3 py-1.5 rounded-lg transition-colors">
-                Modo Comercial (CC BY 4.0 / CC0 / MIT)
+                Commercial Mode (CC BY 4.0 / CC0 / MIT)
               </button>
               <button id="mode-btn-academic" onclick="setAppMode('academic')" data-i18n="mode_aca" class="px-3 py-1.5 rounded-lg transition-colors">
-                Modo Académico (Full Kinome NC)
+                Academic Mode (Full Kinome NC)
               </button>
             </div>
           </div>
@@ -57,22 +57,22 @@
       <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800 no-print">
         <div class="flex flex-wrap gap-2 text-xs font-semibold">
           <button id="tab-byod" onclick="switchTab('byod')" data-i18n="tab_byod" class="px-3.5 py-2 rounded-xl transition-colors">
-            1. Analizador BYOD + Visor 3D
+            1. Live BYOD + 3D Viewer
           </button>
           <button id="tab-explorer" onclick="switchTab('explorer')" data-i18n="tab_explorer" class="px-3.5 py-2 rounded-xl transition-colors">
-            2. Explorador 20k Genes (Lollipop 2D)
+            2. 20k-Gene Explorer (2D Lollipop)
           </button>
           <button id="tab-catalog" onclick="switchTab('catalog')" data-i18n="tab_catalog" class="px-3.5 py-2 rounded-xl transition-colors">
-            3. Catálogo 100 Genes
+            3. 100-Gene Catalog
           </button>
           <button id="tab-stats" onclick="switchTab('stats')" data-i18n="tab_stats" class="px-3.5 py-2 rounded-xl transition-colors">
-            4. Validación, Superficie y Supervivencia
+            4. Validation, Surface &amp; Survival
           </button>
           <button id="tab-figures" onclick="switchTab('figures')" data-i18n="tab_figures" class="px-3.5 py-2 rounded-xl transition-colors">
-            5. Figuras SVG (7)
+            5. SVG Figures (7)
           </button>
           <button id="tab-conjectures" onclick="switchTab('conjectures')" data-i18n="tab_conjectures" class="px-3.5 py-2 rounded-xl transition-colors">
-            6. Conjeturas Abiertas (32)
+            6. Open Conjectures (32)
           </button>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -86,7 +86,7 @@
             API Docs
           </a>
           <a id="btn-export-csv" href="/api/export/academic" data-i18n="btn_csv100" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700">
-            CSV 100 Genes
+            100-Gene CSV
           </a>
         </div>
       </div>
@@ -99,25 +99,25 @@
         <!-- Left: Input Panel -->
         <section class="lg:col-span-5 card rounded-2xl p-5 space-y-4 no-print">
           <div>
-            <h2 class="text-base font-bold text-white">Analizar variantes humanas en vivo (hasta 500 por lote)</h2>
-            <p class="text-xs text-slate-400 mt-0.5">
-              Pega variantes (<code class="text-sky-300">GEN VARIANTE</code> o <code class="text-sky-300">GEN,p.Ser435Leu</code>) o sube un archivo clínico <strong>.vcf (hg38/hg19)</strong> o <strong>.csv</strong>. Incluye respaldo 3D Cryo-EM/X-Ray para proteínas gigantes.
+            <h2 data-i18n="byod_title" class="text-base font-bold text-white">Analyze human variants live (up to 500 per batch)</h2>
+            <p id="byod-desc" class="text-xs text-slate-400 mt-0.5">
+              Paste variants (<code class="text-sky-300">GENE VARIANT</code> or <code class="text-sky-300">GENE,p.Ser435Leu</code>) or upload a clinical <strong>.vcf (hg38/hg19)</strong> or <strong>.csv</strong> file. Includes Cryo-EM/X-Ray 3D fallback for giant proteins.
             </p>
           </div>
 
           <!-- Presets -->
           <div class="flex flex-wrap gap-1.5 text-xs">
-            <button onclick="loadPreset('wetlab')" class="px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-700 text-emerald-300 hover:bg-emerald-900/60">
-              Rescates Wet-Lab MaveDB (PS3)
+            <button onclick="loadPreset('wetlab')" data-i18n="pre_wetlab" class="px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-700 text-emerald-300 hover:bg-emerald-900/60">
+              Wet-Lab MaveDB Rescues (PS3)
             </button>
-            <button onclick="loadPreset('surface')" class="px-2.5 py-1 rounded-lg bg-sky-950/70 border border-sky-800 text-sky-300 hover:bg-sky-900/60">
-              Superficie Expuesta (STK11/BRAF/PTEN)
+            <button onclick="loadPreset('surface')" data-i18n="pre_surface" class="px-2.5 py-1 rounded-lg bg-sky-950/70 border border-sky-800 text-sky-300 hover:bg-sky-900/60">
+              Exposed Surface (STK11/BRAF/PTEN)
             </button>
-            <button onclick="loadPreset('giants')" class="px-2.5 py-1 rounded-lg bg-violet-950/70 border border-violet-700 text-violet-300 hover:bg-violet-900/60">
-              Proteínas Gigantes 3D (ATM/NF1/APC)
+            <button onclick="loadPreset('giants')" data-i18n="pre_giants" class="px-2.5 py-1 rounded-lg bg-violet-950/70 border border-violet-700 text-violet-300 hover:bg-violet-900/60">
+              Giant 3D Proteins (ATM/NF1/APC)
             </button>
-            <button onclick="loadPreset('tyrosine')" class="px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-800 text-amber-300 hover:bg-amber-900/50">
-              Tirosinas pY (ALK/EGFR/PTEN)
+            <button onclick="loadPreset('tyrosine')" data-i18n="pre_tyrosine" class="px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-800 text-amber-300 hover:bg-amber-900/50">
+              Tyrosine pY (ALK/EGFR/PTEN)
             </button>
           </div>
 
@@ -126,7 +126,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <label class="text-xs text-slate-300 flex items-center gap-2 cursor-pointer px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-600">
-                <span>Subir .VCF / .CSV</span>
+                <span data-i18n="btn_upload">Upload .VCF / .CSV</span>
                 <input id="file-upload" type="file" accept=".vcf,.csv,.txt,.tsv" class="hidden" onchange="uploadFile()" />
               </label>
               <select id="vcf-assembly" class="px-2 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
@@ -134,8 +134,8 @@
                 <option value="hg19">hg19</option>
               </select>
             </div>
-            <button id="btn-run" onclick="runLiveAnalysis()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition-colors">
-              Ejecutar Análisis 3D + Clínico
+            <button id="btn-run" onclick="runLiveAnalysis()" data-i18n="btn_run" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition-colors">
+              Run 3D + Clinical Analysis
             </button>
           </div>
 
@@ -147,41 +147,41 @@
         <section class="lg:col-span-7 card rounded-2xl p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 id="mol-title" class="text-base font-bold text-white">Visor Molecular 3D (AlphaFold v6 + Cryo-EM/X-Ray PDBe)</h2>
-              <p id="mol-subtitle" class="text-xs text-slate-400">
-                Haz clic en cualquier variante para visualizar la estructura 3D, exposición en superficie (NV) y distancia en Ångströms.
+              <h2 id="mol-title" data-i18n="mol_default_title" class="text-base font-bold text-white">3D Molecular Viewer (AlphaFold v6 + Cryo-EM/X-Ray PDBe)</h2>
+              <p id="mol-subtitle" data-i18n="mol_default_sub" class="text-xs text-slate-400">
+                Click any variant to inspect its 3D structure, surface exposure (NV), PPI/drug pockets, and Ångström distances.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
-              <span class="px-2 py-0.5 rounded bg-rose-600/80 text-white">Mutación</span>
-              <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold">Fosfositio</span>
-              <span class="px-2 py-0.5 rounded bg-violet-600/80 text-white">PPI 3D</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-600/80 text-white">Fármaco/ATP</span>
+              <span data-i18n="leg_mut" class="px-2 py-0.5 rounded bg-rose-600/80 text-white">Mutation</span>
+              <span data-i18n="leg_phos" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold">Phosphosite</span>
+              <span data-i18n="leg_ppi" class="px-2 py-0.5 rounded bg-violet-600/80 text-white">3D PPI</span>
+              <span data-i18n="leg_drug" class="px-2 py-0.5 rounded bg-emerald-600/80 text-white">Drug/ATP</span>
               <span class="px-2 py-0.5 rounded bg-sky-600/80 text-white">pLDDT≥70</span>
             </div>
           </div>
 
           <div id="mol-viewer" class="mol-box flex items-center justify-center text-xs text-slate-500">
-            Ejecuta un análisis o elige un preset para cargar el modelo molecular 3D.
+            <span data-i18n="mol_empty">Run an analysis or choose a preset to load the 3D molecular structure.</span>
           </div>
 
           <!-- PyMOL-Grade Interactive 3D Layer Toolbar -->
           <div id="mol-toolbar" class="hidden flex flex-wrap items-center justify-between gap-2 text-[11px] no-print">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button id="tog-surface" onclick="toggle3DLayer('surface')" data-i18n="t3d_surface" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 font-semibold">Superficie 3D</button>
-              <button id="tog-ppi" onclick="toggle3DLayer('ppi')" data-i18n="t3d_ppi" class="px-2.5 py-1 rounded-lg bg-violet-600/30 border border-violet-500 text-violet-200 font-semibold">PPI 3D</button>
-              <button id="tog-drug" onclick="toggle3DLayer('drug')" data-i18n="t3d_drug" class="px-2.5 py-1 rounded-lg bg-emerald-600/30 border border-emerald-500 text-emerald-200 font-semibold">Fármaco/ATP</button>
-              <button id="tog-pocket" onclick="toggle3DLayer('pocket')" data-i18n="t3d_pocket" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 font-semibold">Bolsillo 8 Å</button>
-              <button id="tog-spin" onclick="toggle3DLayer('spin')" data-i18n="t3d_spin" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 font-semibold">Girar 360°</button>
+              <button id="tog-surface" onclick="toggle3DLayer('surface')" data-i18n="t3d_surface" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 font-semibold">3D Surface</button>
+              <button id="tog-ppi" onclick="toggle3DLayer('ppi')" data-i18n="t3d_ppi" class="px-2.5 py-1 rounded-lg bg-violet-600/40 border border-violet-400 text-violet-100 font-bold">3D PPI</button>
+              <button id="tog-drug" onclick="toggle3DLayer('drug')" data-i18n="t3d_drug" class="px-2.5 py-1 rounded-lg bg-emerald-600/40 border border-emerald-400 text-emerald-100 font-bold">Drug/ATP</button>
+              <button id="tog-pocket" onclick="toggle3DLayer('pocket')" data-i18n="t3d_pocket" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 font-semibold">8 Å Pocket</button>
+              <button id="tog-spin" onclick="toggle3DLayer('spin')" data-i18n="t3d_spin" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 font-semibold">Spin 360°</button>
             </div>
             <div class="flex items-center gap-1.5">
-              <button id="btn-png-3d" onclick="download3DPng()" data-i18n="t3d_png" class="px-2.5 py-1 rounded-lg bg-emerald-900/70 border border-emerald-700 hover:bg-emerald-800 text-emerald-200 font-semibold">PNG 3D</button>
-              <button id="btn-zoom-site" onclick="recenter3D()" data-i18n="t3d_recenter" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Centrar</button>
+              <button id="btn-png-3d" onclick="download3DPng()" data-i18n="t3d_png" class="px-2.5 py-1 rounded-lg bg-emerald-900/70 border border-emerald-700 hover:bg-emerald-800 text-emerald-200 font-semibold">3D PNG</button>
+              <button id="btn-zoom-site" onclick="recenter3D()" data-i18n="t3d_recenter" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Recenter</button>
             </div>
           </div>
 
           <div class="text-xs text-slate-400">
-            <span id="mol-source-note">Arrastra para rotar · Rueda para zoom · AlphaFold DB v6 (CC BY 4.0) / RCSB PDB (CC0)</span>
+            <span id="mol-source-note" data-i18n="mol_default_note">Drag to rotate · Scroll to zoom · AlphaFold DB v6 (CC BY 4.0) / RCSB PDB (CC0)</span>
           </div>
         </section>
       </div>
@@ -190,13 +190,13 @@
       <section id="live-results-wrap" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-7 card rounded-2xl p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-bold text-white">Resultados Priorizados (pulsa una fila para abrir ficha + 3D)</h3>
+            <h3 data-i18n="res_title" class="text-base font-bold text-white">Prioritized Results (click a row to open evidence card + 3D)</h3>
             <div class="flex items-center gap-2 no-print">
-              <button id="btn-export-pdf" onclick="exportCurrentPdf()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 transition-colors">
-                Descargar Reporte PDF
+              <button id="btn-export-pdf" onclick="exportCurrentPdf()" data-i18n="btn_pdf" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 transition-colors">
+                Download PDF Report
               </button>
-              <button onclick="exportCurrentCsv()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700">
-                CSV Lote
+              <button onclick="exportCurrentCsv()" data-i18n="btn_csv_batch" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700">
+                Batch CSV
               </button>
               <button onclick="exportCurrentJson()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700">
                 JSON
@@ -207,12 +207,12 @@
             <table class="w-full text-left border-collapse text-xs min-w-[640px]">
               <thead>
                 <tr class="border-b border-slate-800 text-slate-400 uppercase">
-                  <th class="py-2 pr-2">Gen / Var</th>
-                  <th class="py-2 px-2">Score</th>
-                  <th class="py-2 px-2">Impacto / Sitio</th>
-                  <th class="py-2 px-2">3D / Zona</th>
+                  <th data-i18n="th_gene_var" class="py-2 pr-2">Gene / Var</th>
+                  <th data-i18n="th_score" class="py-2 px-2">Score</th>
+                  <th data-i18n="th_impact" class="py-2 px-2">Impact / Site</th>
+                  <th data-i18n="th_zone" class="py-2 px-2">3D / Zone</th>
                   <th class="py-2 px-2">MaveDB (PS3)</th>
-                  <th class="py-2 pl-2">Tumores MSK</th>
+                  <th data-i18n="th_msk" class="py-2 pl-2">MSK Tumors</th>
                 </tr>
               </thead>
               <tbody id="live-tbody" class="divide-y divide-slate-800/80"></tbody>
@@ -222,7 +222,7 @@
 
         <!-- Deep Variant Evidence Card -->
         <aside id="variant-drawer" class="lg:col-span-5 card rounded-2xl p-5 space-y-4">
-          <div class="text-xs text-slate-400">Selecciona una variante para ver su ficha completa (Superficie 3D, MaveDB, cBioPortal, Δ-Motif, ACMG, CIViC y Open Targets).</div>
+          <div data-i18n="drawer_empty" class="text-xs text-slate-400">Select a variant to inspect its full evidence card (3D Surface, Biophysics, PDBe-KB, MaveDB, cBioPortal, Δ-Motif, ACMG, CIViC &amp; Open Targets).</div>
         </aside>
       </section>
     </main>
@@ -232,21 +232,21 @@
       <div class="card rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div data-i18n="exp_kicker" class="text-xs font-semibold uppercase tracking-wider text-sky-400">Explorador de Proteoma Humano Completo · 20.000+ Genes Swiss-Prot</div>
-            <h2 data-i18n="exp_title" class="text-lg font-bold text-white mt-0.5">Mapa Lollipop 2D Interactivo: Dominios, pLDDT, Fosfositios, PPI/Fármacos y ClinVar</h2>
-            <p data-i18n="exp_sub" class="text-xs text-slate-400 mt-0.5">Escribe cualquier gen humano (ej. ERBB2, STK11, TP53, CDKN1B, IDH1, SCN1A) y haz clic en cualquier mutación del mapa 2D para abrir su estructura 3D.</p>
+            <div data-i18n="exp_kicker" class="text-xs font-semibold uppercase tracking-wider text-sky-400">Full Human Proteome Explorer · 20,000+ Reviewed Swiss-Prot Genes</div>
+            <h2 data-i18n="exp_title" class="text-lg font-bold text-white mt-0.5">Interactive 2D Protein Lollipop Map: Domains, pLDDT, Phosphosites, PPI/Drug Pockets &amp; ClinVar</h2>
+            <p data-i18n="exp_sub" class="text-xs text-slate-400 mt-0.5">Enter ANY human gene (e.g. ERBB2, STK11, TP53, CDKN1B, IDH1, CFTR, SCN1A) and click any ClinVar lollipop on the 2D track to launch live 3D inspection.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <input id="gene-search-input" type="text" value="ERBB2" placeholder="ERBB2, STK11, SCN1A..." onkeydown="if(event.key==='Enter') runGeneExplorer()" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-xs text-white uppercase w-44 focus:outline-none focus:border-sky-500" />
             <button id="btn-gene-search" onclick="runGeneExplorer()" data-i18n="exp_btn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold">
-              Explorar Gen 2D
+              Explore 2D Gene
             </button>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <span data-i18n="exp_quick" class="text-slate-400 mr-1">Ejemplos rápidos:</span>
+            <span data-i18n="exp_quick" class="text-slate-400 mr-1">Quick examples:</span>
             <button onclick="quickExploreGene('ERBB2')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500 text-sky-300 font-mono">ERBB2</button>
             <button onclick="quickExploreGene('STK11')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500 text-sky-300 font-mono">STK11</button>
             <button onclick="quickExploreGene('TP53')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500 text-sky-300 font-mono">TP53</button>
@@ -260,27 +260,27 @@
             <label class="flex items-center gap-1 cursor-pointer"><input id="lf-path" type="checkbox" checked onchange="renderLollipopSvg()" class="accent-rose-500" /><span class="text-rose-300">Pathogenic</span></label>
             <label class="flex items-center gap-1 cursor-pointer"><input id="lf-vus" type="checkbox" checked onchange="renderLollipopSvg()" class="accent-amber-400" /><span class="text-amber-300">VUS</span></label>
             <label class="flex items-center gap-1 cursor-pointer"><input id="lf-ben" type="checkbox" checked onchange="renderLollipopSvg()" class="accent-emerald-400" /><span class="text-emerald-300">Benign</span></label>
-            <label class="flex items-center gap-1 cursor-pointer"><input id="lf-func" type="checkbox" onchange="renderLollipopSvg()" class="accent-sky-400" /><span data-i18n="exp_func_only" class="text-sky-300">Solo Fosfo/PPI/Fármaco</span></label>
+            <label class="flex items-center gap-1 cursor-pointer"><input id="lf-func" type="checkbox" onchange="renderLollipopSvg()" class="accent-sky-400" /><span data-i18n="exp_func_only" class="text-sky-300">Phospho/PPI/Drug Only</span></label>
           </div>
         </div>
 
         <div id="explorer-status" class="text-xs font-mono text-slate-400"></div>
         <div id="explorer-kpis" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
         <div id="lollipop-svg-wrap" class="rounded-xl bg-slate-950 border border-slate-800 p-3 overflow-x-auto">
-          <div class="text-xs text-slate-500 py-8 text-center">Selecciona o busca cualquier gen humano para generar el mapa Lollipop 2D interactivo.</div>
+          <div data-i18n="exp_empty" class="text-xs text-slate-500 py-8 text-center">Select or search any human gene to generate the interactive 2D Lollipop map.</div>
         </div>
 
         <div id="explorer-vus-wrap" class="hidden space-y-2">
-          <h3 data-i18n="exp_vus_tbl" class="text-sm font-bold text-white">VUS Priorizadas en Sitios 3D Funcionales (Fosfositios / Interfaces PPI / Bolsillos de Fármacos)</h3>
+          <h3 data-i18n="exp_vus_tbl" class="text-sm font-bold text-white">Prioritized Functional 3D VUS (Phosphosites / PPI Interfaces / Drug Pockets)</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs min-w-[660px]">
               <thead>
                 <tr class="border-b border-slate-800 text-slate-400 uppercase">
-                  <th class="py-2 pr-2">Variante VUS</th>
+                  <th data-i18n="th_vus_var" class="py-2 pr-2">VUS Variant</th>
                   <th class="py-2 px-2">pLDDT</th>
-                  <th class="py-2 px-2">Señal Funcional 3D</th>
+                  <th data-i18n="th_func3d" class="py-2 px-2">3D Functional Signal</th>
                   <th class="py-2 px-2">AlphaMissense</th>
-                  <th class="py-2 pl-2">Acción</th>
+                  <th data-i18n="th_action" class="py-2 pl-2">Action</th>
                 </tr>
               </thead>
               <tbody id="explorer-vus-tbody" class="divide-y divide-slate-800/80"></tbody>
@@ -294,14 +294,14 @@
     <section id="panel-catalog" class="hidden card rounded-2xl p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="cat-heading" class="text-lg font-bold text-white">Catálogo Oncológico Precomputado</h2>
-          <p class="text-xs text-slate-400">Pulsa cualquier variante para abrir su modelo 3D + validación húmeda MaveDB + cBioPortal + fármacos Open Targets.</p>
+          <h2 id="cat-heading" data-i18n="cat_title" class="text-lg font-bold text-white">Precomputed Oncology Catalog</h2>
+          <p data-i18n="cat_sub" class="text-xs text-slate-400">Click any variant to open its 3D structure + MaveDB wet-lab validation + cBioPortal + Open Targets drugs.</p>
         </div>
         <div class="flex flex-wrap gap-2 text-xs">
           <select id="cat-gene-filter" onchange="renderCatalog()" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200"></select>
           <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 cursor-pointer">
             <input id="cat-struct-only" type="checkbox" checked onchange="renderCatalog()" class="accent-sky-400" />
-            <span>Solo estructurados (pLDDT ≥ 70)</span>
+            <span data-i18n="cat_struct">Structured only (pLDDT ≥ 70)</span>
           </label>
         </div>
       </div>
@@ -309,13 +309,13 @@
         <table class="w-full text-left border-collapse text-xs min-w-[760px]">
           <thead>
             <tr class="border-b border-slate-800 text-slate-400 uppercase">
-              <th class="py-2 pr-2">Gen / VUS</th>
-              <th class="py-2 px-2">Score</th>
-              <th class="py-2 px-2">Impacto</th>
-              <th class="py-2 px-2">Sitio / Quinasa</th>
-              <th class="py-2 px-2">Dist. 3D</th>
+              <th data-i18n="th_gene_vus" class="py-2 pr-2">Gene / VUS</th>
+              <th data-i18n="th_score" class="py-2 px-2">Score</th>
+              <th data-i18n="th_imp_only" class="py-2 px-2">Impact</th>
+              <th data-i18n="th_site_kin" class="py-2 px-2">Site / Kinase</th>
+              <th data-i18n="th_dist3d" class="py-2 px-2">3D Dist.</th>
               <th class="py-2 px-2">pLDDT / AM</th>
-              <th class="py-2 pl-2">Acción</th>
+              <th data-i18n="th_action" class="py-2 pl-2">Action</th>
             </tr>
           </thead>
           <tbody id="cat-tbody" class="divide-y divide-slate-800/80"></tbody>
@@ -323,11 +323,11 @@
       </div>
     </section>
 
-    <!-- TAB 3: FULL VALIDATION + REVIEWER #2 + SURFACE + MAVEDB -->
+    <!-- TAB 4: FULL VALIDATION + REVIEWER #2 + SURFACE + MAVEDB + SURVIVAL -->
     <section id="panel-stats" class="hidden space-y-5">
       <div class="card rounded-2xl p-5 space-y-4">
         <div>
-          <h2 id="stats-heading" class="text-lg font-bold text-white">Validación Estadística Empírica</h2>
+          <h2 id="stats-heading" data-i18n="stats_title" class="text-lg font-bold text-white">Empirical Statistical Validation</h2>
           <p id="stats-license-note" class="text-xs text-slate-400 mt-0.5"></p>
         </div>
         <div id="stats-kpis" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
@@ -335,11 +335,11 @@
           <table class="w-full text-left border-collapse text-xs min-w-[680px]">
             <thead>
               <tr class="border-b border-slate-800 text-slate-400 uppercase">
-                <th class="py-2 pr-2">Prueba Estadística (100 Genes)</th>
-                <th class="py-2 px-2">Patogénicas</th>
-                <th class="py-2 px-2">Benignas</th>
-                <th class="py-2 px-2">Odds Ratio (IC 95 %)</th>
-                <th class="py-2 pl-2">p-valor</th>
+                <th data-i18n="th_stat_test" class="py-2 pr-2">Statistical Test (100 Genes)</th>
+                <th data-i18n="th_path" class="py-2 px-2">Pathogenic</th>
+                <th data-i18n="th_ben" class="py-2 px-2">Benign</th>
+                <th data-i18n="th_or" class="py-2 px-2">Odds Ratio (95% CI)</th>
+                <th data-i18n="th_pval" class="py-2 pl-2">p-value</th>
               </tr>
             </thead>
             <tbody id="stats-tbody" class="divide-y divide-slate-800/80"></tbody>
@@ -347,19 +347,19 @@
         </div>
       </div>
 
-      <!-- Reviewer #2 + Experiment A Surface Exposure -->
+      <!-- Reviewer #2 + Experiment A Surface Exposure + G/H/I -->
       <div class="card rounded-2xl p-5 space-y-4">
         <div>
-          <h3 class="text-base font-bold text-white">Auditoría Anti-Confusores (Revisor #2) y Experimento A (Superficie Expuesta vs. Núcleo)</h3>
-          <p class="text-xs text-slate-400">Pruebas estratificadas estrictamente dentro de dominios plegados (pLDDT ≥ 70), superficie expuesta (NV ≥ 0,45) y regresión logística multivariable ajustada.</p>
+          <h3 data-i18n="audit_title" class="text-base font-bold text-white">Reviewer #2 Confounder Audit, Surface Exposure (Exp. A), PDBe-KB (Exp. G), Bayesian v2 (Exp. H) &amp; Survival (Exp. I)</h3>
+          <p data-i18n="audit_sub" class="text-xs text-slate-400">Stratified controls within structured domains (pLDDT ≥ 70), pure exposed surfaces (NV ≥ 0.45), multivariable logistic regression, external 50-gene replication, 16,461-patient stratified Cox OS, and CPTAC Multi-PTM crosstalk.</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs min-w-[660px]">
             <thead>
               <tr class="border-b border-slate-800 text-slate-400 uppercase">
-                <th class="py-2 pr-2">Control Estricto</th>
-                <th class="py-2 px-2">OR / OR Ajustado (IC 95 %)</th>
-                <th class="py-2 pl-2">p-valor</th>
+                <th data-i18n="th_ctrl" class="py-2 pr-2">Strict Control / Benchmark</th>
+                <th data-i18n="th_or_adj" class="py-2 px-2">OR / Adj. OR / HR (95% CI)</th>
+                <th data-i18n="th_pval" class="py-2 pl-2">p-value</th>
               </tr>
             </thead>
             <tbody id="audit-tbody" class="divide-y divide-slate-800/80"></tbody>
@@ -370,18 +370,18 @@
       <!-- Experiment B: 31 Wet-Lab MaveDB Rescues -->
       <div class="card rounded-2xl p-5 space-y-4">
         <div>
-          <h3 id="mave-heading" class="text-base font-bold text-white">Experimento B: VUS Rescatadas Frente a AlphaMissense y Confirmadas en Laboratorio Húmedo (MaveDB)</h3>
-          <p class="text-xs text-slate-400">Variantes ClinVar VUS puntuadas &lt; 0,564 por AlphaMissense pero confirmadas con pérdida real de función en ensayos publicados de MaveDB.</p>
+          <h3 id="mave-heading" data-i18n="mave_title" class="text-base font-bold text-white">Experiment B: AlphaMissense-Blindspot VUS Confirmed in Wet-Lab Assays (MaveDB)</h3>
+          <p data-i18n="mave_sub" class="text-xs text-slate-400">ClinVar VUS scored &lt; 0.564 by AlphaMissense yet experimentally confirmed as Loss-of-Function in published MaveDB DMS assays.</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs min-w-[700px]">
             <thead>
               <tr class="border-b border-slate-800 text-slate-400 uppercase">
-                <th class="py-2 pr-2">Gen / VUS</th>
-                <th class="py-2 px-2">Mecanismo / Sitio</th>
+                <th data-i18n="th_gene_vus" class="py-2 pr-2">Gene / VUS</th>
+                <th data-i18n="th_mech_site" class="py-2 px-2">Mechanism / Site</th>
                 <th class="py-2 px-2">AlphaMissense</th>
-                <th class="py-2 px-2">Score MaveDB (LOF)</th>
-                <th class="py-2 pl-2">Acción</th>
+                <th data-i18n="th_mave_score" class="py-2 px-2">MaveDB Score (LOF)</th>
+                <th data-i18n="th_action" class="py-2 pl-2">Action</th>
               </tr>
             </thead>
             <tbody id="mave-tbody" class="divide-y divide-slate-800/80"></tbody>
@@ -390,54 +390,54 @@
       </div>
     </section>
 
-    <!-- TAB 4: PUBLICATION SVG FIGURES -->
+    <!-- TAB 5: PUBLICATION SVG FIGURES -->
     <section id="panel-figures" class="hidden space-y-5">
       <div class="card rounded-2xl p-5 space-y-4">
         <div>
-          <h2 class="text-lg font-bold text-white">Figuras Vectoriales de Publicación (SVG listas para bioRxiv / Zenodo)</h2>
-          <p class="text-xs text-slate-400">Generadas automáticamente a partir de los resultados reales de los 100 genes (102.688 variantes) y las 42.233 mediciones experimentales de MaveDB (6 genes incl. BRCA1 y VHL).</p>
+          <h2 data-i18n="fig_title" class="text-lg font-bold text-white">Publication Vector Figures (SVG Ready for bioRxiv / Zenodo)</h2>
+          <p data-i18n="fig_sub" class="text-xs text-slate-400">Programmatically generated from 150 human genes (122,277 ClinVar variants), 42,233 MaveDB wet-lab measurements (6 genes incl. BRCA1 &amp; VHL), 16,461 cancer patients (MSK+TCGA), and NCI CPTAC mass spectrometry.</p>
         </div>
         <div class="grid grid-cols-1 gap-5">
           <div class="subcard rounded-xl p-4 space-y-2">
-            <div class="flex justify-between items-center text-xs"><span class="font-bold text-white">Figura 1 — Forest Plot de Filtro Estructural 3D y Controles Anti-Confusores</span><a href="/figures/fig1_confounder_forest_plot.svg" download class="text-sky-400 underline">Descargar SVG</a></div>
+            <div class="flex justify-between items-center text-xs"><span data-i18n="fig1_t" class="font-bold text-white">Figure 1 — 3D Structural Gating Forest Plot &amp; Reviewer #2 Confounder Controls</span><a href="/figures/fig1_confounder_forest_plot.svg" download data-i18n="dl_svg" class="text-sky-400 underline">Download SVG</a></div>
             <img src="/figures/fig1_confounder_forest_plot.svg" alt="Figure 1 Forest Plot" class="w-full rounded-lg" />
           </div>
           <div class="subcard rounded-xl p-4 space-y-2">
-            <div class="flex justify-between items-center text-xs"><span class="font-bold text-white">Figura 2 — Experimento A: Superficie Expuesta vs. Núcleo Enterrado (Neighbor Vector)</span><a href="/figures/fig2_surface_vs_core.svg" download class="text-sky-400 underline">Descargar SVG</a></div>
+            <div class="flex justify-between items-center text-xs"><span data-i18n="fig2_t" class="font-bold text-white">Figure 2 — Experiment A: Exposed Surface vs. Buried Core (Durham Neighbor Vector)</span><a href="/figures/fig2_surface_vs_core.svg" download data-i18n="dl_svg" class="text-sky-400 underline">Download SVG</a></div>
             <img src="/figures/fig2_surface_vs_core.svg" alt="Figure 2 Surface vs Core" class="w-full rounded-lg" />
           </div>
           <div class="subcard rounded-xl p-4 space-y-2">
-            <div class="flex justify-between items-center text-xs"><span class="font-bold text-white">Figura 3 — Experimento B: Rescates VUS Confirmados en Laboratorio Húmedo (MaveDB)</span><a href="/figures/fig3_mavedb_wetlab_rescues.svg" download class="text-sky-400 underline">Descargar SVG</a></div>
+            <div class="flex justify-between items-center text-xs"><span data-i18n="fig3_t" class="font-bold text-white">Figure 3 — Experiment B: Wet-Lab Confirmed VUS Rescues (MaveDB PS3)</span><a href="/figures/fig3_mavedb_wetlab_rescues.svg" download data-i18n="dl_svg" class="text-sky-400 underline">Download SVG</a></div>
             <img src="/figures/fig3_mavedb_wetlab_rescues.svg" alt="Figure 3 MaveDB Rescues" class="w-full rounded-lg" />
           </div>
           <div class="subcard rounded-xl p-4 space-y-2">
-            <div class="flex justify-between items-center text-xs"><span class="font-bold text-white">Figura 4 — Top 20 Genes Oncológicos por Variantes VUS en Fosfositios y Motivos</span><a href="/figures/fig4_gene_landscape_top20.svg" download class="text-sky-400 underline">Descargar SVG</a></div>
+            <div class="flex justify-between items-center text-xs"><span data-i18n="fig4_t" class="font-bold text-white">Figure 4 — Top 20 Oncology Genes by VUS Hitting 3D Phosphosites &amp; Kinase Motifs</span><a href="/figures/fig4_gene_landscape_top20.svg" download data-i18n="dl_svg" class="text-sky-400 underline">Download SVG</a></div>
             <img src="/figures/fig4_gene_landscape_top20.svg" alt="Figure 4 Gene Landscape" class="w-full rounded-lg" />
           </div>
           <div class="subcard rounded-xl p-4 space-y-2">
-            <div class="flex justify-between items-center text-xs"><span class="font-bold text-white">Figura 5 — Replicación Externa en 50 Genes Nuevos (Exp. D), Contraste De Novo (Exp. C) y Espectrometría Tumoral NCI CPTAC (Exp. E)</span><a href="/figures/fig5_replication_and_cptac.svg" download class="text-sky-400 underline">Descargar SVG</a></div>
+            <div class="flex justify-between items-center text-xs"><span data-i18n="fig5_t" class="font-bold text-white">Figure 5 — External 50-Gene Replication (Exp. D), De Novo Contrast (Exp. C) &amp; NCI CPTAC Tumor MS/MS (Exp. E)</span><a href="/figures/fig5_replication_and_cptac.svg" download data-i18n="dl_svg" class="text-sky-400 underline">Download SVG</a></div>
             <img src="/figures/fig5_replication_and_cptac.svg" alt="Figure 5 External Replication and CPTAC" class="w-full rounded-lg" />
           </div>
           <div class="subcard rounded-xl p-4 space-y-2">
-            <div class="flex justify-between items-center text-xs"><span class="font-bold text-white">Figura 6 — Experimento G (Interfaces 3D PPI y Bolsillos de Fármacos PDBe-KB) y Experimento H (Score Bayesiano Calibrado ACMG v2.0)</span><a href="/figures/fig6_pdbe_and_bayesian_v2.svg" download class="text-sky-400 underline">Descargar SVG</a></div>
+            <div class="flex justify-between items-center text-xs"><span data-i18n="fig6_t" class="font-bold text-white">Figure 6 — Experiment G (PDBe-KB 3D PPI &amp; Drug Pockets) and Experiment H (Calibrated Bayesian ACMG Score v2.0)</span><a href="/figures/fig6_pdbe_and_bayesian_v2.svg" download data-i18n="dl_svg" class="text-sky-400 underline">Download SVG</a></div>
             <img src="/figures/fig6_pdbe_and_bayesian_v2.svg" alt="Figure 6 PDBe-KB and Calibrated Bayesian v2" class="w-full rounded-lg" />
           </div>
           <div class="subcard rounded-xl p-4 space-y-2">
-            <div class="flex justify-between items-center text-xs"><span class="font-bold text-white">Figura 7 — Experimento I: Selección Clonal y Supervivencia Estratificada (16.461 Pacientes MSK+TCGA) + Crosstalk Multi-PTM 3D (Ac-K ↔ Fosfo)</span><a href="/figures/fig7_clinical_survival_and_ptm_crosstalk.svg" download class="text-sky-400 underline">Descargar SVG</a></div>
+            <div class="flex justify-between items-center text-xs"><span data-i18n="fig7_t" class="font-bold text-white">Figure 7 — Experiment I: Clonal Selection &amp; Stratified Survival (16,461 MSK+TCGA Patients) + 3D Multi-PTM Crosstalk (Ac-K ↔ Phospho)</span><a href="/figures/fig7_clinical_survival_and_ptm_crosstalk.svg" download data-i18n="dl_svg" class="text-sky-400 underline">Download SVG</a></div>
             <img src="/figures/fig7_clinical_survival_and_ptm_crosstalk.svg" alt="Figure 7 Clinical Survival and Multi-PTM Crosstalk" class="w-full rounded-lg" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 5: OPEN FALSIFIABLE CONJECTURES (KVC CATALOG + EXP C & D) -->
+    <!-- TAB 6: OPEN FALSIFIABLE CONJECTURES (KVC CATALOG + EXP C & D) -->
     <section id="panel-conjectures" class="hidden space-y-5">
       <div class="card rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Catálogo de Ciencia Abierta · Formato de Hipótesis Falsables</div>
-            <h2 class="text-lg font-bold text-white mt-0.5">Conjeturas Experimentales Abiertas (KVC) y Replicación Externa en 50 Genes Nuevos</h2>
-            <p id="conj-license-note" class="text-xs text-slate-400 mt-0.5">Cada ficha incluye mecanismo 3D, evidencia cuantitativa, protocolo de laboratorio húmedo sugerido y criterio explícito de refutación.</p>
+            <div data-i18n="conj_kicker" class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Open Science Catalog · Falsifiable Hypothesis Format</div>
+            <h2 data-i18n="conj_title" class="text-lg font-bold text-white mt-0.5">Open Experimental Conjectures (KVC) &amp; Independent 50-Gene Replication</h2>
+            <p id="conj-license-note" data-i18n="conj_sub" class="text-xs text-slate-400 mt-0.5">Each hypothesis card includes 3D mechanism, quantitative evidence, suggested wet-lab protocol, explicit falsification criterion, and 1-click AF3/Boltz export.</p>
           </div>
           <div id="conj-kpis" class="flex flex-wrap gap-2 text-xs font-mono"></div>
         </div>
@@ -447,14 +447,14 @@
 
         <!-- Category Filters -->
         <div class="flex flex-wrap gap-2 text-xs font-semibold">
-          <button onclick="setConjFilter('ALL')" id="cf-ALL" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold">Todas</button>
-          <button onclick="setConjFilter('OPEN_FOR_WETLAB')" id="cf-OPEN_FOR_WETLAB" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Abiertas para Lab</button>
-          <button onclick="setConjFilter('CONFIRMED_WETLAB_PS3')" id="cf-CONFIRMED_WETLAB_PS3" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Confirmadas MaveDB (PS3)</button>
-          <button onclick="setConjFilter('EXTERNAL_50GENE_DISCOVERY')" id="cf-EXTERNAL_50GENE_DISCOVERY" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Cohorte Nueva (50 Genes)</button>
-          <button onclick="setConjFilter('PHOSPHOMIMETIC_LOCK')" id="cf-PHOSPHOMIMETIC_LOCK" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Fosfomiméticas (S/T/Y→D/E)</button>
-          <button onclick="setConjFilter('CPTAC_TUMOR_MS_CONFIRMED')" id="cf-CPTAC_TUMOR_MS_CONFIRMED" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">CPTAC Tumores MS/MS</button>
-          <button onclick="setConjFilter('PDBE_PPI_DRUG_SYNERGY')" id="cf-PDBE_PPI_DRUG_SYNERGY" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">PDBe-KB PPI + Fármacos</button>
-          <button onclick="setConjFilter('MULTI_PTM_3D_CROSSTALK')" id="cf-MULTI_PTM_3D_CROSSTALK" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Multi-PTM 3D (Ac-K)</button>
+          <button onclick="setConjFilter('ALL')" id="cf-ALL" data-i18n="cf_all" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold">All</button>
+          <button onclick="setConjFilter('OPEN_FOR_WETLAB')" id="cf-OPEN_FOR_WETLAB" data-i18n="cf_open" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Open for Wet-Lab</button>
+          <button onclick="setConjFilter('CONFIRMED_WETLAB_PS3')" id="cf-CONFIRMED_WETLAB_PS3" data-i18n="cf_ps3" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">MaveDB Confirmed (PS3)</button>
+          <button onclick="setConjFilter('EXTERNAL_50GENE_DISCOVERY')" id="cf-EXTERNAL_50GENE_DISCOVERY" data-i18n="cf_ext50" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">New 50-Gene Cohort</button>
+          <button onclick="setConjFilter('PHOSPHOMIMETIC_LOCK')" id="cf-PHOSPHOMIMETIC_LOCK" data-i18n="cf_pm" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Phosphomimetic (S/T/Y→D/E)</button>
+          <button onclick="setConjFilter('CPTAC_TUMOR_MS_CONFIRMED')" id="cf-CPTAC_TUMOR_MS_CONFIRMED" data-i18n="cf_cptac" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">CPTAC Tumor MS/MS</button>
+          <button onclick="setConjFilter('PDBE_PPI_DRUG_SYNERGY')" id="cf-PDBE_PPI_DRUG_SYNERGY" data-i18n="cf_pdbe" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">PDBe-KB PPI + Drugs</button>
+          <button onclick="setConjFilter('MULTI_PTM_3D_CROSSTALK')" id="cf-MULTI_PTM_3D_CROSSTALK" data-i18n="cf_ptm" class="px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800">Multi-PTM 3D (Ac-K)</button>
         </div>
 
         <div id="conj-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -465,7 +465,7 @@
 
   <script>
     let APP_MODE = 'academic';
-    let APP_LANG = 'es';
+    let APP_LANG = 'en';
     let OVERVIEW_DATA = null;
     let EXPERIMENTS_DATA = null;
     let CONJECTURES_DATA = null;
@@ -476,39 +476,12 @@
     let GL_VIEWER = null;
     let LAST_3D_DATA = null;
     let LAST_3D_VAR = null;
-    let LAST_3D_FOCUS = null;
+    let LAST_3D_FOCUS = [];
+    let LOAD_3D_SEQ = 0;
+    let EXPLORER_SEQ = 0;
     const VIEW3D_STATE = { surface: false, ppi: true, drug: true, pocket: false, spin: false };
 
     const I18N = {
-      es: {
-        kicker: 'Kinome-VUS Web Platform v2.2 · 20.000 Genes · Supervivencia 16k+ Pacientes · AF3/Boltz · DOI 10.5281/zenodo.25112187',
-        hero_title: 'Proteogenómica Estructural 3D, Explorador 20k Genes y Modelado de Complejos VUS',
-        hero_sub: 'Visor 3D Pro (AlphaFold v6 + Cryo-EM PDBe) · Lollipop 2D · PDBe-KB PPI/Fármacos · Score Bayesiano v2.0 (LR+) · Supervivencia MSK+TCGA · Exportador AF3 / Boltz-1',
-        mode_com: 'Modo Comercial (CC BY 4.0 / CC0 / MIT)',
-        mode_aca: 'Modo Académico (Full Kinome NC)',
-        tab_byod: '1. Analizador BYOD + Visor 3D',
-        tab_explorer: '2. Explorador 20k Genes (Lollipop 2D)',
-        tab_catalog: '3. Catálogo 100 Genes',
-        tab_stats: '4. Validación, Superficie y Supervivencia',
-        tab_figures: '5. Figuras SVG (7)',
-        tab_conjectures: '6. Conjeturas Abiertas (32)',
-        btn_preprint: 'Preprint PDF v2.1',
-        btn_csv100: 'CSV 100 Genes',
-        t3d_surface: 'Superficie 3D',
-        t3d_ppi: 'PPI 3D',
-        t3d_drug: 'Fármaco/ATP',
-        t3d_pocket: 'Bolsillo 8 Å',
-        t3d_spin: 'Girar 360°',
-        t3d_png: 'PNG 3D',
-        t3d_recenter: 'Centrar',
-        exp_kicker: 'Explorador de Proteoma Humano Completo · 20.000+ Genes Swiss-Prot',
-        exp_title: 'Mapa Lollipop 2D Interactivo: Dominios, pLDDT, Fosfositios, PPI/Fármacos y ClinVar',
-        exp_sub: 'Escribe cualquier gen humano (ej. ERBB2, STK11, TP53, CDKN1B, IDH1, SCN1A) y haz clic en cualquier mutación del mapa 2D para abrir su estructura 3D.',
-        exp_btn: 'Explorar Gen 2D',
-        exp_quick: 'Ejemplos rápidos:',
-        exp_func_only: 'Solo Fosfo/PPI/Fármaco',
-        exp_vus_tbl: 'VUS Priorizadas en Sitios 3D Funcionales (Fosfositios / Interfaces PPI / Bolsillos de Fármacos)',
-      },
       en: {
         kicker: 'Kinome-VUS Web Platform v2.2 · 20,000 Human Genes · 16k+ Patient Survival · AF3/Boltz · DOI 10.5281/zenodo.25112187',
         hero_title: '3D Structural Proteogenomics, 20k-Gene Explorer & Kinase-VUS Complex Modeling',
@@ -523,6 +496,21 @@
         tab_conjectures: '6. Open Conjectures (32)',
         btn_preprint: 'Preprint PDF v2.1',
         btn_csv100: '100-Gene CSV',
+        byod_title: 'Analyze human variants live (up to 500 per batch)',
+        pre_wetlab: 'Wet-Lab MaveDB Rescues (PS3)',
+        pre_surface: 'Exposed Surface (STK11/BRAF/PTEN)',
+        pre_giants: 'Giant 3D Proteins (ATM/NF1/APC)',
+        pre_tyrosine: 'Tyrosine pY (ALK/EGFR/PTEN)',
+        btn_upload: 'Upload .VCF / .CSV',
+        btn_run: 'Run 3D + Clinical Analysis',
+        mol_default_title: '3D Molecular Viewer (AlphaFold v6 + Cryo-EM/X-Ray PDBe)',
+        mol_default_sub: 'Click any variant to inspect its 3D structure, surface exposure (NV), PPI/drug pockets, and Ångström distances.',
+        leg_mut: 'Mutation',
+        leg_phos: 'Phosphosite',
+        leg_ppi: '3D PPI',
+        leg_drug: 'Drug/ATP',
+        mol_empty: 'Run an analysis or choose a preset to load the 3D molecular structure.',
+        mol_default_note: 'Drag to rotate · Scroll to zoom · AlphaFold DB v6 (CC BY 4.0) / RCSB PDB (CC0)',
         t3d_surface: '3D Surface',
         t3d_ppi: '3D PPI',
         t3d_drug: 'Drug/ATP',
@@ -530,44 +518,169 @@
         t3d_spin: 'Spin 360°',
         t3d_png: '3D PNG',
         t3d_recenter: 'Recenter',
+        res_title: 'Prioritized Results (click a row to open evidence card + 3D)',
+        btn_pdf: 'Download PDF Report',
+        btn_csv_batch: 'Batch CSV',
+        th_gene_var: 'Gene / Var',
+        th_score: 'Score',
+        th_impact: 'Impact / Site',
+        th_zone: '3D / Zone',
+        th_msk: 'MSK Tumors',
+        drawer_empty: 'Select a variant to inspect its full evidence card (3D Surface, Biophysics, PDBe-KB, MaveDB, cBioPortal, Δ-Motif, ACMG, CIViC & Open Targets).',
         exp_kicker: 'Full Human Proteome Explorer · 20,000+ Reviewed Swiss-Prot Genes',
         exp_title: 'Interactive 2D Protein Lollipop Map: Domains, pLDDT, Phosphosites, PPI/Drug Pockets & ClinVar',
-        exp_sub: 'Enter ANY human gene (e.g. ERBB2, STK11, TP53, CDKN1B, IDH1, SCN1A) and click any ClinVar lollipop on the 2D track to launch live 3D inspection.',
+        exp_sub: 'Enter ANY human gene (e.g. ERBB2, STK11, TP53, CDKN1B, IDH1, CFTR, SCN1A) and click any ClinVar lollipop on the 2D track to launch live 3D inspection.',
         exp_btn: 'Explore 2D Gene',
         exp_quick: 'Quick examples:',
         exp_func_only: 'Phospho/PPI/Drug Only',
+        exp_empty: 'Select or search any human gene to generate the interactive 2D Lollipop map.',
         exp_vus_tbl: 'Prioritized Functional 3D VUS (Phosphosites / PPI Interfaces / Drug Pockets)',
+        th_vus_var: 'VUS Variant',
+        th_func3d: '3D Functional Signal',
+        th_action: 'Action',
+        cat_title: 'Precomputed Oncology Catalog',
+        cat_sub: 'Click any variant to open its 3D structure + MaveDB wet-lab validation + cBioPortal + Open Targets drugs.',
+        cat_struct: 'Structured only (pLDDT ≥ 70)',
+        th_gene_vus: 'Gene / VUS',
+        th_imp_only: 'Impact',
+        th_site_kin: 'Site / Kinase',
+        th_dist3d: '3D Dist.',
+        stats_title: 'Empirical Statistical Validation',
+        th_stat_test: 'Statistical Test (100 Genes)',
+        th_path: 'Pathogenic',
+        th_ben: 'Benign',
+        th_or: 'Odds Ratio (95% CI)',
+        th_pval: 'p-value',
+        audit_title: 'Reviewer #2 Confounder Audit, Surface Exposure (Exp. A), PDBe-KB (Exp. G), Bayesian v2 (Exp. H) & Survival (Exp. I)',
+        audit_sub: 'Stratified controls within structured domains (pLDDT ≥ 70), pure exposed surfaces (NV ≥ 0.45), multivariable logistic regression, external 50-gene replication, 16,461-patient stratified Cox OS, and CPTAC Multi-PTM crosstalk.',
+        th_ctrl: 'Strict Control / Benchmark',
+        th_or_adj: 'OR / Adj. OR / HR (95% CI)',
+        mave_title: 'Experiment B: AlphaMissense-Blindspot VUS Confirmed in Wet-Lab Assays (MaveDB)',
+        mave_sub: 'ClinVar VUS scored < 0.564 by AlphaMissense yet experimentally confirmed as Loss-of-Function in published MaveDB DMS assays.',
+        th_mech_site: 'Mechanism / Site',
+        th_mave_score: 'MaveDB Score (LOF)',
+        fig_title: 'Publication Vector Figures (SVG Ready for bioRxiv / Zenodo)',
+        fig_sub: 'Programmatically generated from 150 human genes (122,277 ClinVar variants), 42,233 MaveDB wet-lab measurements (6 genes incl. BRCA1 & VHL), 16,461 cancer patients (MSK+TCGA), and NCI CPTAC mass spectrometry.',
+        dl_svg: 'Download SVG',
+        fig1_t: 'Figure 1 — 3D Structural Gating Forest Plot & Reviewer #2 Confounder Controls',
+        fig2_t: 'Figure 2 — Experiment A: Exposed Surface vs. Buried Core (Durham Neighbor Vector)',
+        fig3_t: 'Figure 3 — Experiment B: Wet-Lab Confirmed VUS Rescues (MaveDB PS3)',
+        fig4_t: 'Figure 4 — Top 20 Oncology Genes by VUS Hitting 3D Phosphosites & Kinase Motifs',
+        fig5_t: 'Figure 5 — External 50-Gene Replication (Exp. D), De Novo Contrast (Exp. C) & NCI CPTAC Tumor MS/MS (Exp. E)',
+        fig6_t: 'Figure 6 — Experiment G (PDBe-KB 3D PPI & Drug Pockets) and Experiment H (Calibrated Bayesian ACMG Score v2.0)',
+        fig7_t: 'Figure 7 — Experiment I: Clonal Selection & Stratified Survival (16,461 MSK+TCGA Patients) + 3D Multi-PTM Crosstalk (Ac-K ↔ Phospho)',
+        conj_kicker: 'Open Science Catalog · Falsifiable Hypothesis Format',
+        conj_title: 'Open Experimental Conjectures (KVC) & Independent 50-Gene Replication',
+        conj_sub: 'Each hypothesis card includes 3D mechanism, quantitative evidence, suggested wet-lab protocol, explicit falsification criterion, and 1-click AF3/Boltz export.',
+        cf_all: 'All',
+        cf_open: 'Open for Wet-Lab',
+        cf_ps3: 'MaveDB Confirmed (PS3)',
+        cf_ext50: 'New 50-Gene Cohort',
+        cf_pm: 'Phosphomimetic (S/T/Y→D/E)',
+        cf_cptac: 'CPTAC Tumor MS/MS',
+        cf_pdbe: 'PDBe-KB PPI + Drugs',
+        cf_ptm: 'Multi-PTM 3D (Ac-K)',
+      },
+      es: {
+        kicker: 'Kinome-VUS Web Platform v2.2 · 20.000 Genes · Supervivencia 16k+ Pacientes · AF3/Boltz · DOI 10.5281/zenodo.25112187',
+        hero_title: 'Proteogenómica Estructural 3D, Explorador 20k Genes y Modelado de Complejos VUS',
+        hero_sub: 'Visor 3D Pro (AlphaFold v6 + Cryo-EM PDBe) · Lollipop 2D · PDBe-KB PPI/Fármacos · Score Bayesiano v2.0 (LR+) · Supervivencia MSK+TCGA · Exportador AF3 / Boltz-1',
+        mode_com: 'Modo Comercial (CC BY 4.0 / CC0 / MIT)',
+        mode_aca: 'Modo Académico (Full Kinome NC)',
+        tab_byod: '1. Analizador BYOD + Visor 3D',
+        tab_explorer: '2. Explorador 20k Genes (Lollipop 2D)',
+        tab_catalog: '3. Catálogo 100 Genes',
+        tab_stats: '4. Validación, Superficie y Supervivencia',
+        tab_figures: '5. Figuras SVG (7)',
+        tab_conjectures: '6. Conjeturas Abiertas (32)',
+        btn_preprint: 'Preprint PDF v2.1',
+        btn_csv100: 'CSV 100 Genes',
+        byod_title: 'Analizar variantes humanas en vivo (hasta 500 por lote)',
+        pre_wetlab: 'Rescates Wet-Lab MaveDB (PS3)',
+        pre_surface: 'Superficie Expuesta (STK11/BRAF/PTEN)',
+        pre_giants: 'Proteínas Gigantes 3D (ATM/NF1/APC)',
+        pre_tyrosine: 'Tirosinas pY (ALK/EGFR/PTEN)',
+        btn_upload: 'Subir .VCF / .CSV',
+        btn_run: 'Ejecutar Análisis 3D + Clínico',
+        mol_default_title: 'Visor Molecular 3D (AlphaFold v6 + Cryo-EM/X-Ray PDBe)',
+        mol_default_sub: 'Haz clic en cualquier variante para visualizar la estructura 3D, exposición en superficie (NV), bolsillos PPI/fármacos y distancia en Ångströms.',
+        leg_mut: 'Mutación',
+        leg_phos: 'Fosfositio',
+        leg_ppi: 'PPI 3D',
+        leg_drug: 'Fármaco/ATP',
+        mol_empty: 'Ejecuta un análisis o elige un preset para cargar el modelo molecular 3D.',
+        mol_default_note: 'Arrastra para rotar · Rueda para zoom · AlphaFold DB v6 (CC BY 4.0) / RCSB PDB (CC0)',
+        t3d_surface: 'Superficie 3D',
+        t3d_ppi: 'PPI 3D',
+        t3d_drug: 'Fármaco/ATP',
+        t3d_pocket: 'Bolsillo 8 Å',
+        t3d_spin: 'Girar 360°',
+        t3d_png: 'PNG 3D',
+        t3d_recenter: 'Centrar',
+        res_title: 'Resultados Priorizados (pulsa una fila para abrir ficha + 3D)',
+        btn_pdf: 'Descargar Reporte PDF',
+        btn_csv_batch: 'CSV Lote',
+        th_gene_var: 'Gen / Var',
+        th_score: 'Score',
+        th_impact: 'Impacto / Sitio',
+        th_zone: '3D / Zona',
+        th_msk: 'Tumores MSK',
+        drawer_empty: 'Selecciona una variante para ver su ficha completa (Superficie 3D, Biofísica, PDBe-KB, MaveDB, cBioPortal, Δ-Motif, ACMG, CIViC y Open Targets).',
+        exp_kicker: 'Explorador de Proteoma Humano Completo · 20.000+ Genes Swiss-Prot',
+        exp_title: 'Mapa Lollipop 2D Interactivo: Dominios, pLDDT, Fosfositios, PPI/Fármacos y ClinVar',
+        exp_sub: 'Escribe cualquier gen humano (ej. ERBB2, STK11, TP53, CDKN1B, IDH1, CFTR, SCN1A) y haz clic en cualquier mutación del mapa 2D para abrir su estructura 3D.',
+        exp_btn: 'Explorar Gen 2D',
+        exp_quick: 'Ejemplos rápidos:',
+        exp_func_only: 'Solo Fosfo/PPI/Fármaco',
+        exp_empty: 'Selecciona o busca cualquier gen humano para generar el mapa Lollipop 2D interactivo.',
+        exp_vus_tbl: 'VUS Priorizadas en Sitios 3D Funcionales (Fosfositios / Interfaces PPI / Bolsillos de Fármacos)',
+        th_vus_var: 'Variante VUS',
+        th_func3d: 'Señal Funcional 3D',
+        th_action: 'Acción',
+        cat_title: 'Catálogo Oncológico Precomputado',
+        cat_sub: 'Pulsa cualquier variante para abrir su modelo 3D + validación húmeda MaveDB + cBioPortal + fármacos Open Targets.',
+        cat_struct: 'Solo estructurados (pLDDT ≥ 70)',
+        th_gene_vus: 'Gen / VUS',
+        th_imp_only: 'Impacto',
+        th_site_kin: 'Sitio / Quinasa',
+        th_dist3d: 'Dist. 3D',
+        stats_title: 'Validación Estadística Empírica',
+        th_stat_test: 'Prueba Estadística (100 Genes)',
+        th_path: 'Patogénicas',
+        th_ben: 'Benignas',
+        th_or: 'Odds Ratio (IC 95 %)',
+        th_pval: 'p-valor',
+        audit_title: 'Auditoría Anti-Confusores (Revisor #2), Superficie (Exp. A), PDBe-KB (Exp. G), Bayesiano v2 (Exp. H) y Supervivencia (Exp. I)',
+        audit_sub: 'Pruebas estratificadas dentro de dominios plegados (pLDDT ≥ 70), superficie expuesta (NV ≥ 0,45), regresión logística multivariable, replicación en 50 genes, supervivencia Cox en 16.461 pacientes y Multi-PTM CPTAC.',
+        th_ctrl: 'Control Estricto / Benchmark',
+        th_or_adj: 'OR / OR Ajustado / HR (IC 95 %)',
+        mave_title: 'Experimento B: VUS Rescatadas Frente a AlphaMissense y Confirmadas en Laboratorio Húmedo (MaveDB)',
+        mave_sub: 'Variantes ClinVar VUS puntuadas < 0,564 por AlphaMissense pero confirmadas con pérdida real de función en ensayos publicados de MaveDB.',
+        th_mech_site: 'Mecanismo / Sitio',
+        th_mave_score: 'Score MaveDB (LOF)',
+        fig_title: 'Figuras Vectoriales de Publicación (SVG listas para bioRxiv / Zenodo)',
+        fig_sub: 'Generadas a partir de 150 genes humanos (122.277 variantes ClinVar), 42.233 mediciones experimentales de MaveDB (6 genes incl. BRCA1 y VHL), 16.461 pacientes (MSK+TCGA) y espectrometría tumoral NCI CPTAC.',
+        dl_svg: 'Descargar SVG',
+        fig1_t: 'Figura 1 — Forest Plot de Filtro Estructural 3D y Controles Anti-Confusores',
+        fig2_t: 'Figura 2 — Experimento A: Superficie Expuesta vs. Núcleo Enterrado (Neighbor Vector)',
+        fig3_t: 'Figura 3 — Experimento B: Rescates VUS Confirmados en Laboratorio Húmedo (MaveDB)',
+        fig4_t: 'Figura 4 — Top 20 Genes Oncológicos por Variantes VUS en Fosfositios y Motivos',
+        fig5_t: 'Figura 5 — Replicación Externa en 50 Genes Nuevos (Exp. D), Contraste De Novo (Exp. C) y Espectrometría Tumoral NCI CPTAC (Exp. E)',
+        fig6_t: 'Figura 6 — Experimento G (Interfaces 3D PPI y Bolsillos de Fármacos PDBe-KB) y Experimento H (Score Bayesiano Calibrado ACMG v2.0)',
+        fig7_t: 'Figura 7 — Experimento I: Selección Clonal y Supervivencia Estratificada (16.461 Pacientes MSK+TCGA) + Crosstalk Multi-PTM 3D (Ac-K ↔ Fosfo)',
+        conj_kicker: 'Catálogo de Ciencia Abierta · Formato de Hipótesis Falsables',
+        conj_title: 'Conjeturas Experimentales Abiertas (KVC) y Replicación Externa en 50 Genes Nuevos',
+        conj_sub: 'Cada ficha incluye mecanismo 3D, evidencia cuantitativa, protocolo de laboratorio húmedo sugerido, criterio explícito de refutación y exportación AF3/Boltz.',
+        cf_all: 'Todas',
+        cf_open: 'Abiertas para Lab',
+        cf_ps3: 'Confirmadas MaveDB (PS3)',
+        cf_ext50: 'Cohorte Nueva (50 Genes)',
+        cf_pm: 'Fosfomiméticas (S/T/Y→D/E)',
+        cf_cptac: 'CPTAC Tumores MS/MS',
+        cf_pdbe: 'PDBe-KB PPI + Fármacos',
+        cf_ptm: 'Multi-PTM 3D (Ac-K)',
       }
     };
-
-    function t(key) {
-      return (I18N[APP_LANG] && I18N[APP_LANG][key]) || I18N.es[key] || key;
-    }
-
-    function setLang(lang) {
-      APP_LANG = (lang === 'en') ? 'en' : 'es';
-      try { localStorage.setItem('kinome_lang', APP_LANG); } catch (_) {}
-      document.documentElement.lang = APP_LANG;
-      document.getElementById('lang-btn-es').className = APP_LANG === 'es'
-        ? 'px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold'
-        : 'px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white';
-      document.getElementById('lang-btn-en').className = APP_LANG === 'en'
-        ? 'px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold'
-        : 'px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (k) el.textContent = t(k);
-      });
-      // Update license pill in active language
-      document.getElementById('license-pill').textContent = APP_MODE === 'commercial'
-        ? (APP_LANG === 'en'
-            ? 'Compliance: 100% Commercial-Safe (UniProt CC BY 4.0 · AFDB/PDBe-KB CC0 · MIT Δ-Motif · MaveDB · cBioPortal · CIViC · Open Targets)'
-            : 'Cumplimiento: 100% Comercial (UniProt CC BY 4.0 · AFDB/PDBe-KB CC0 · MIT Δ-Motif · MaveDB · cBioPortal · CIViC · Open Targets)')
-        : (APP_LANG === 'en'
-            ? 'Compliance: Academic / Non-Commercial Research (adds AlphaFold Kinome & AlphaMissense CC BY-NC 4.0)'
-            : 'Cumplimiento: Uso Académico / No Comercial (añade AlphaFold Kinome & AlphaMissense CC BY-NC 4.0)');
-      if (EXPLORER_DATA) renderLollipopSvg();
-    }
 
     const PRESETS = {
       wetlab: "CHEK2 S435L\nPTEN Y336C\nPTEN S113R\nTP53 T140A\nMSH2 S168Y\nVHL S111I\nBRCA1 I68K",
@@ -575,6 +688,10 @@
       giants: "ATM R3008H\nNF1 R1276Q\nBRCA2 S3291A\nAPC Y622C",
       tyrosine: "CDKN1B Y89D\nALK Y1131D\nPTEN Y336C\nEGFR Y869C\nEGFR Y1092C"
     };
+
+    function isEn() { return APP_LANG === 'en'; }
+    function tr(enTxt, esTxt) { return isEn() ? enTxt : esTxt; }
+    function t(key) { return (I18N[APP_LANG] && I18N[APP_LANG][key]) || I18N.en[key] || key; }
 
     function escHtml(val) {
       return String(val ?? '')
@@ -585,39 +702,86 @@
         .replace(/'/g, '&#39;');
     }
 
+    function updateLicensePill() {
+      document.getElementById('license-pill').textContent = APP_MODE === 'commercial'
+        ? tr(
+            'Compliance: 100% Commercial-Safe (UniProt CC BY 4.0 · AFDB/PDBe-KB CC0 · MIT Δ-Motif · MaveDB · cBioPortal · CIViC · Open Targets)',
+            'Cumplimiento: 100% Comercial (UniProt CC BY 4.0 · AFDB/PDBe-KB CC0 · MIT Δ-Motif · MaveDB · cBioPortal · CIViC · Open Targets)'
+          )
+        : tr(
+            'Compliance: Academic / Non-Commercial Research (adds AlphaFold Kinome & AlphaMissense CC BY-NC 4.0)',
+            'Cumplimiento: Uso Académico / No Comercial (añade AlphaFold Kinome & AlphaMissense CC BY-NC 4.0)'
+          );
+    }
+
+    function setLang(lang) {
+      APP_LANG = (lang === 'es') ? 'es' : 'en';
+      document.documentElement.lang = APP_LANG;
+      document.getElementById('lang-btn-en').className = APP_LANG === 'en'
+        ? 'px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold transition-colors'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-colors';
+      document.getElementById('lang-btn-es').className = APP_LANG === 'es'
+        ? 'px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold transition-colors'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-colors';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (k) el.textContent = t(k);
+      });
+
+      document.getElementById('byod-desc').innerHTML = tr(
+        'Paste variants (<code class="text-sky-300">GENE VARIANT</code> or <code class="text-sky-300">GENE,p.Ser435Leu</code>) or upload a clinical <strong>.vcf (hg38/hg19)</strong> or <strong>.csv</strong> file. Includes Cryo-EM/X-Ray 3D fallback for giant proteins.',
+        'Pega variantes (<code class="text-sky-300">GEN VARIANTE</code> o <code class="text-sky-300">GEN,p.Ser435Leu</code>) o sube un archivo clínico <strong>.vcf (hg38/hg19)</strong> o <strong>.csv</strong>. Incluye respaldo 3D Cryo-EM/X-Ray para proteínas gigantes.'
+      );
+
+      updateLicensePill();
+      if (LAST_3D_VAR) update3DHeaderText(LAST_3D_VAR);
+      if (LIVE_DATA && LIVE_DATA.results && LIVE_DATA.results.length) {
+        renderLiveResults(false);
+        if (SELECTED_VARIANT !== null && LIVE_DATA.results[SELECTED_VARIANT]) {
+          renderVariantDrawer(LIVE_DATA.results[SELECTED_VARIANT]);
+        }
+      }
+      if (EXPLORER_DATA) renderGeneExplorer();
+      if (OVERVIEW_DATA) {
+        populateCatalogFilter(true);
+        renderCatalog();
+        renderStats();
+      }
+      if (EXPERIMENTS_DATA) renderExperiments();
+      if (CONJECTURES_DATA) renderConjectures();
+    }
+
     function setAppMode(mode) {
-      APP_MODE = mode;
-      document.getElementById('mode-btn-commercial').className = mode === 'commercial'
-        ? 'px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold'
-        : 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white';
-      document.getElementById('mode-btn-academic').className = mode === 'academic'
-        ? 'px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold'
-        : 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white';
-      document.getElementById('license-pill').textContent = mode === 'commercial'
-        ? 'Cumplimiento: 100% Comercial (UniProt CC BY 4.0 · AFDB/PDBe · MIT Δ-Motif · MaveDB · cBioPortal · CIViC · Open Targets)'
-        : 'Cumplimiento: Uso Académico / No Comercial (añade AlphaFold Kinome & AlphaMissense CC BY-NC 4.0)';
-      document.getElementById('btn-export-csv').href = `/api/export/${mode}`;
+      APP_MODE = (mode === 'commercial') ? 'commercial' : 'academic';
+      document.getElementById('mode-btn-commercial').className = APP_MODE === 'commercial'
+        ? 'px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold transition-colors'
+        : 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-colors';
+      document.getElementById('mode-btn-academic').className = APP_MODE === 'academic'
+        ? 'px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold transition-colors'
+        : 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-colors';
+      document.getElementById('btn-export-csv').href = `/api/export/${APP_MODE}`;
+      updateLicensePill();
       loadOverview();
       loadConjectures();
       renderExperiments();
       // Strict dual-license UI isolation: never leave stale academic results visible after switching to commercial mode
-      if (LIVE_DATA && LIVE_DATA.mode !== mode) {
+      if (LIVE_DATA && LIVE_DATA.mode !== APP_MODE) {
         runLiveAnalysis();
       }
-      if (EXPLORER_DATA && EXPLORER_DATA.mode !== mode) {
+      if (EXPLORER_DATA && EXPLORER_DATA.mode !== APP_MODE) {
         runGeneExplorer();
       }
-      setLang(APP_LANG);
     }
 
-    function switchTab(tab) {
-      ['byod', 'explorer', 'catalog', 'stats', 'figures', 'conjectures'].forEach(t => {
-        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('tab-' + t).className = t === tab
-          ? 'px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 font-bold'
-          : 'px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800';
+    function switchTab(tab, skipAutoExplore = false) {
+      ['byod', 'explorer', 'catalog', 'stats', 'figures', 'conjectures'].forEach(tb => {
+        document.getElementById('panel-' + tb).classList.toggle('hidden', tb !== tab);
+        document.getElementById('tab-' + tb).className = tb === tab
+          ? 'px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 font-bold transition-colors'
+          : 'px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 transition-colors';
       });
-      if (tab === 'explorer' && !EXPLORER_DATA) {
+      if (tab === 'explorer' && !EXPLORER_DATA && !skipAutoExplore) {
         runGeneExplorer();
       }
     }
@@ -627,39 +791,51 @@
       runGeneExplorer();
     }
 
+    function exploreGeneFromVariant(sym) {
+      document.getElementById('gene-search-input').value = sym;
+      switchTab('explorer', true);
+      runGeneExplorer();
+    }
+
     async function runGeneExplorer() {
       const sym = (document.getElementById('gene-search-input').value || '').trim().toUpperCase();
       if (!sym) return;
+      const reqId = ++EXPLORER_SEQ;
       const st = document.getElementById('explorer-status');
       const btn = document.getElementById('btn-gene-search');
-      st.textContent = APP_LANG === 'en'
-        ? `Querying Swiss-Prot, AlphaFold DB v6, PDBe-KB & ClinVar for ${sym} (${APP_MODE.toUpperCase()})...`
-        : `Consultando Swiss-Prot, AlphaFold DB v6, PDBe-KB y ClinVar para ${sym} (${APP_MODE.toUpperCase()})...`;
+      st.textContent = tr(
+        `Querying Swiss-Prot, AlphaFold DB v6, PDBe-KB & ClinVar for ${sym} (${APP_MODE.toUpperCase()})...`,
+        `Consultando Swiss-Prot, AlphaFold DB v6, PDBe-KB y ClinVar para ${sym} (${APP_MODE.toUpperCase()})...`
+      );
       btn.disabled = true;
       try {
         const res = await fetch(`/api/gene/${encodeURIComponent(sym)}?mode=${encodeURIComponent(APP_MODE)}`);
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Gene not found');
+        if (reqId !== EXPLORER_SEQ) return;
+        if (!res.ok) throw new Error(data.detail || tr('Gene not found', 'Gen no encontrado'));
         EXPLORER_DATA = data;
-        st.textContent = `${data.gene} (${data.uniprot}) · ${data.protein_name} · ${data.length} aa · ${data.total_verified_variants.toLocaleString()} ClinVar missense · ${data.phosphosites.length} phosphosites`;
         renderGeneExplorer();
       } catch (err) {
+        if (reqId !== EXPLORER_SEQ) return;
         st.textContent = `Error: ${err.message}`;
       } finally {
-        btn.disabled = false;
+        if (reqId === EXPLORER_SEQ) btn.disabled = false;
       }
     }
 
     function renderGeneExplorer() {
       const d = EXPLORER_DATA;
       if (!d) return;
+      const loc = isEn() ? 'en-US' : 'es-ES';
+      document.getElementById('explorer-status').textContent = `${d.gene} (${d.uniprot}) · ${d.protein_name} · ${d.length} aa · ${d.total_verified_variants.toLocaleString(loc)} ClinVar missense · ${d.phosphosites.length} ${tr('phosphosites', 'fosfositios')}`;
+
       const cc = d.clinvar_counts || {};
       document.getElementById('explorer-kpis').innerHTML = [
-        ['UniProt / Len', `${d.uniprot}`, `${d.length} aa · ${d.domains.length} domains`],
-        ['ClinVar Missense', `${d.total_verified_variants.toLocaleString()}`, `P=${cc.Pathogenic||0} · VUS=${cc.VUS||0} · B=${cc.Benign||0}`],
-        [APP_LANG === 'en' ? 'Phosphosites' : 'Fosfositios', `${d.phosphosites.length}`, `${d.phosphosites.filter(s => s.is_tyrosine).length} pY · ${d.phosphosites.filter(s => s.is_novel).length} novel`],
+        [tr('UniProt / Length', 'UniProt / Longitud'), `${d.uniprot}`, `${d.length} aa · ${d.domains.length} ${tr('domains', 'dominios')}`],
+        ['ClinVar Missense', `${d.total_verified_variants.toLocaleString(loc)}`, `P=${cc.Pathogenic||0} · VUS=${cc.VUS||0} · B=${cc.Benign||0}`],
+        [tr('Phosphosites', 'Fosfositios'), `${d.phosphosites.length}`, `${d.phosphosites.filter(s => s.is_tyrosine).length} pY · ${d.phosphosites.filter(s => s.is_novel).length} ${tr('novel', 'nuevos')}`],
         ['PDBe-KB 3D (CC0)', `${d.ppi_ranges.length} PPI / ${d.drug_ranges.length} Drug`, `${d.acetyl_sites.length} CPTAC Ac-K`],
-        [APP_LANG === 'en' ? 'Functional 3D VUS' : 'VUS 3D Funcionales', `${d.top_functional_vus.length}`, APP_LANG === 'en' ? 'Click lollipop -> 3D' : 'Clic en punto -> 3D'],
+        [tr('Functional 3D VUS', 'VUS 3D Funcionales'), `${d.top_functional_vus.length}`, tr('Click lollipop -> 3D', 'Clic en punto -> 3D')],
       ].map(([k, v, s]) => `<div class="subcard rounded-xl p-2.5"><div class="text-[11px] text-slate-400">${escHtml(k)}</div><div class="text-base font-bold text-white font-mono mt-0.5">${escHtml(v)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(s)}</div></div>`).join('');
 
       renderLollipopSvg();
@@ -715,9 +891,13 @@
       const parts = [
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="w-full min-w-[760px] h-auto select-none" style="font-family:system-ui,-apple-system,Segoe UI,sans-serif">`,
         `<rect width="${W}" height="${H}" fill="#020617" rx="10"/>`,
-        `<text x="${padL}" y="20" fill="#f8fafc" font-size="12" font-weight="700">${escHtml(d.gene)} (${escHtml(d.uniprot)}) — ${d.length} aa · ${APP_LANG === 'en' ? 'Click any lollipop to open 3D Viewer' : 'Haz clic en cualquier punto para abrir el Visor 3D'}</text>`,
+        `<text x="${padL}" y="20" fill="#f8fafc" font-size="12" font-weight="700">${escHtml(d.gene)} (${escHtml(d.uniprot)}) — ${d.length} aa · ${tr('Click any lollipop to open 3D Viewer', 'Haz clic en cualquier punto para abrir el Visor 3D')}</text>`,
         `<text x="${W-padR}" y="20" text-anchor="end" fill="#94a3b8" font-size="10">● Rose: Pathogenic · ● Amber: VUS · ● Green: Benign · ◆ Gold: Phospho · Violet: PPI · Teal: Drug/ATP</text>`,
       ];
+
+      if (lollis.length === 0) {
+        parts.push(`<text x="${padL + plotW / 2}" y="92" text-anchor="middle" fill="#64748b" font-size="11">${tr('No ClinVar variants match the active filter.', 'Ninguna variante ClinVar coincide con el filtro activo.')}</text>`);
+      }
 
       // Lollipops (top track y=36..136)
       lollis.forEach(lp => {
@@ -781,7 +961,7 @@
         const pts = d.plddt_curve.map(([p, v]) => `${sx(p).toFixed(1)},${(yPlddtTop + plddtH * (1 - v / 100)).toFixed(1)}`).join(' ');
         parts.push(`<polyline points="${pts}" fill="none" stroke="#38bdf8" stroke-width="1.8"/>`);
       } else {
-        parts.push(`<text x="${padL+plotW/2}" y="${yPlddtTop+plddtH/2+4}" text-anchor="middle" fill="#64748b" font-size="10">Giant &gt;2,700 aa protein (Cryo-EM/X-Ray 3D fallback active on variant inspection)</text>`);
+        parts.push(`<text x="${padL+plotW/2}" y="${yPlddtTop+plddtH/2+4}" text-anchor="middle" fill="#64748b" font-size="10">${tr('Giant >2,700 aa protein (Cryo-EM/X-Ray 3D fallback active on variant inspection)', 'Proteína gigante >2.700 aa (respaldo 3D Cryo-EM/X-Ray activo al inspeccionar variantes)')}</text>`);
       }
 
       // Residue ruler ticks
@@ -803,10 +983,10 @@
 
     async function loadOverview() {
       try {
-        const r = await fetch(`/api/overview?mode=${APP_MODE}`);
+        const r = await fetch(`/api/overview?mode=${encodeURIComponent(APP_MODE)}`);
         if (!r.ok) return;
         OVERVIEW_DATA = await r.json();
-        populateCatalogFilter();
+        populateCatalogFilter(false);
         renderCatalog();
         renderStats();
       } catch (e) { console.error(e); }
@@ -823,7 +1003,7 @@
 
     async function loadConjectures() {
       try {
-        const r = await fetch(`/api/conjectures?mode=${APP_MODE}`);
+        const r = await fetch(`/api/conjectures?mode=${encodeURIComponent(APP_MODE)}`);
         if (!r.ok) return;
         CONJECTURES_DATA = await r.json();
         renderConjectures();
@@ -844,40 +1024,41 @@
 
     function renderConjectures() {
       if (!CONJECTURES_DATA) return;
-      document.getElementById('conj-license-note').textContent = CONJECTURES_DATA.license_notice || '';
+      document.getElementById('conj-license-note').textContent = CONJECTURES_DATA.license_notice || t('conj_sub');
       document.getElementById('conj-kpis').innerHTML = `
-        <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">Total: <strong>${CONJECTURES_DATA.total_conjectures}</strong></span>
-        <span class="px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-700 text-emerald-300">Confirmadas PS3: <strong>${CONJECTURES_DATA.confirmed_wetlab_count}</strong></span>
-        <span class="px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-700 text-amber-300">Abiertas para Lab: <strong>${CONJECTURES_DATA.open_wetlab_count}</strong></span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">Total: <strong>${escHtml(CONJECTURES_DATA.total_conjectures)}</strong></span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-700 text-emerald-300">${tr('Confirmed PS3', 'Confirmadas PS3')}: <strong>${escHtml(CONJECTURES_DATA.confirmed_wetlab_count)}</strong></span>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-700 text-amber-300">${tr('Open for Lab', 'Abiertas para Lab')}: <strong>${escHtml(CONJECTURES_DATA.open_wetlab_count)}</strong></span>
       `;
 
-      // Replication & Exp C banner
       const expC = CONJECTURES_DATA.experiment_c_summary;
       const expD = CONJECTURES_DATA.experiment_d_summary;
       const dTests = APP_MODE === 'commercial' ? (expD?.commercial_tests || []) : (expD?.academic_tests || []);
-      const dMain = dTests.find(t => t.label.includes('Combined Structured'));
-      const dWithin = dTests.find(t => t.label.includes('Within pLDDT'));
-      const dExp = dTests.find(t => t.label.includes('EXPOSED SURFACE'));
+      const dMain = dTests.find(x => x.label.includes('Combined Structured'));
+      const dWithin = dTests.find(x => x.label.includes('Within pLDDT'));
+      const dExp = dTests.find(x => x.label.includes('EXPOSED SURFACE'));
 
       let bannerHtml = '';
       if (expD && dMain) {
         bannerHtml += `
           <div class="subcard rounded-xl p-3.5 border-l-4 border-emerald-500 space-y-1 text-xs">
-            <div class="font-bold text-emerald-300">Experimento D — Replicación Externa Independiente (${escHtml(expD.panel_size)} Genes Nuevos · 0 % Solape)</div>
-            <div class="text-slate-300">Replicado fuera de muestra en inmunología, RASopatías, TGF-β y quinasas neurodesarrollales (${APP_MODE.toUpperCase()}):
-              <strong class="text-white">3D Estructurado OR=${escHtml(dMain.or)}×</strong> (p=${escHtml(dMain.p_value)}) ·
-              ${dWithin ? `Dentro de pLDDT≥70: <strong class="text-white">OR=${escHtml(dWithin.or)}×</strong> (p=${escHtml(dWithin.p_value)})` : ''}
-              ${dExp ? ` · Superficie Expuesta: <strong class="text-white">OR=${escHtml(dExp.or)}×</strong> (p=${escHtml(dExp.p_value)})` : ''}
+            <div class="font-bold text-emerald-300">${tr(`Experiment D — Independent External Replication (${escHtml(expD.panel_size)} Unseen Genes · 0% Overlap)`, `Experimento D — Replicación Externa Independiente (${escHtml(expD.panel_size)} Genes Nuevos · 0 % Solape)`)}</div>
+            <div class="text-slate-300">${tr(`Out-of-sample replication across immunology, RASopathies, TGF-β & neurodevelopmental kinases (${APP_MODE.toUpperCase()}):`, `Replicado fuera de muestra en inmunología, RASopatías, TGF-β y quinasas neurodesarrollales (${APP_MODE.toUpperCase()}):`)}
+              <strong class="text-white">${tr('3D Structured', '3D Estructurado')} OR=${escHtml(dMain.or)}×</strong> (p=${escHtml(dMain.p_value)}) ·
+              ${dWithin ? `${tr('Within pLDDT≥70', 'Dentro de pLDDT≥70')}: <strong class="text-white">OR=${escHtml(dWithin.or)}×</strong> (p=${escHtml(dWithin.p_value)})` : ''}
+              ${dExp ? ` · ${tr('Exposed Surface', 'Superficie Expuesta')}: <strong class="text-white">OR=${escHtml(dExp.or)}×</strong> (p=${escHtml(dExp.p_value)})` : ''}
             </div>
           </div>`;
       }
       if (expC && expC.denovo_exposed_surface) {
         bannerHtml += `
           <div class="subcard rounded-xl p-3.5 border-l-4 border-amber-500 space-y-1 text-xs">
-            <div class="font-bold text-amber-300">Experimento C — Fosfomiméticas (S/T/Y→D/E) vs. Creación De Novo (Hallazgo Negativo Honesto)</div>
+            <div class="font-bold text-amber-300">${tr('Experiment C — Phosphomimetic (S/T/Y→D/E) vs. De Novo Creation (Honest Negative Control)', 'Experimento C — Fosfomiméticas (S/T/Y→D/E) vs. Creación De Novo (Hallazgo Negativo Honesto)')}</div>
             <div class="text-slate-300">
-              Las sustituciones <strong>fosfomiméticas</strong> registran <strong class="text-white">0 Benignas / 10.016</strong> (100 % Patogénicas clasificadas + VUS <code>CDKN1B Y89D</code>).
-              En cambio, crear motivos <em>de novo</em> genéricos en superficie está <strong>empobrecido (OR=${escHtml(expC.denovo_exposed_surface.or)}×, p=${escHtml(expC.denovo_exposed_surface.p_value)})</strong> — contraste de 51× frente a destruir sitios existentes (OR=10,93×).
+              ${tr(
+                `Direct <strong>phosphomimetic</strong> substitutions show <strong class="text-white">0 Benign / 10,016</strong> (100% Pathogenic among classified + VUS <code>CDKN1B Y89D</code>). Conversely, generic exposed <em>de novo</em> motif creation is <strong>depleted (OR=${escHtml(expC.denovo_exposed_surface.or)}×, p=${escHtml(expC.denovo_exposed_surface.p_value)})</strong> — a 51× opposite divergence from losing existing sites (OR=10.93×).`,
+                `Las sustituciones <strong>fosfomiméticas</strong> registran <strong class="text-white">0 Benignas / 10.016</strong> (100 % Patogénicas clasificadas + VUS <code>CDKN1B Y89D</code>). En cambio, crear motivos <em>de novo</em> genéricos en superficie está <strong>empobrecido (OR=${escHtml(expC.denovo_exposed_surface.or)}×, p=${escHtml(expC.denovo_exposed_surface.p_value)})</strong> — contraste de 51× frente a destruir sitios existentes (OR=10,93×).`
+              )}
             </div>
           </div>`;
       }
@@ -893,10 +1074,10 @@
         const ce = c.computational_evidence || {};
         const ae = c.academic_only_evidence || null;
         const stBadge = c.status === 'CONFIRMED_WETLAB_PS3'
-          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-600 font-mono text-[10px] font-bold">CONFIRMADA WET-LAB (PS3)</span>'
-          : '<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-600 font-mono text-[10px] font-bold">ABIERTA PARA LAB HÚMEDO</span>';
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-600 font-mono text-[10px] font-bold">${tr('WET-LAB CONFIRMED (PS3)', 'CONFIRMADA WET-LAB (PS3)')}</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-600 font-mono text-[10px] font-bold">${tr('OPEN FOR WET-LAB', 'ABIERTA PARA LAB HÚMEDO')}</span>`;
         const amPill = (ae && ae.am_pathogenicity !== null && ae.am_pathogenicity !== undefined)
-          ? `<span class="px-1.5 py-0.5 rounded ${ae.is_am_blindspot ? 'bg-rose-500/20 text-rose-300 border border-rose-700' : 'bg-slate-800 text-slate-300'} font-mono text-[10px]">AM=${escHtml(ae.am_pathogenicity)} ${ae.is_am_blindspot ? '(CEGUERA)' : ''}</span>`
+          ? `<span class="px-1.5 py-0.5 rounded ${ae.is_am_blindspot ? 'bg-rose-500/20 text-rose-300 border border-rose-700' : 'bg-slate-800 text-slate-300'} font-mono text-[10px]">AM=${escHtml(ae.am_pathogenicity)} ${ae.is_am_blindspot ? tr('(BLINDSPOT)', '(CEGUERA)') : ''}</span>`
           : '';
         const calObj = (APP_MODE === 'academic' && ae && ae.calibrated_v2_academic) ? ae.calibrated_v2_academic : (ce.calibrated_v2_commercial || null);
         const bayesPill = calObj
@@ -917,18 +1098,18 @@
               <p class="text-xs text-slate-300 leading-relaxed">${escHtml(c.hypothesis)}</p>
               <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
                 ${zoneBadge(ce.surface_zone)}
-                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">Sitio: ${escHtml(ce.phosphosite)} (${escHtml(kinTxt)})</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">${tr('Site', 'Sitio')}: ${escHtml(ce.phosphosite)} (${escHtml(kinTxt)})</span>
                 <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">pLDDT=${escHtml(ce.plddt ?? '—')} · NV=${escHtml(ce.nv_exposure ?? '—')}</span>
-                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">MSK=${escHtml(ce.cbioportal_exact_tumors)} (${escHtml(ce.cbioportal_codon_tumors)} codón)</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">MSK=${escHtml(ce.cbioportal_exact_tumors)} (${escHtml(ce.cbioportal_codon_tumors)} ${tr('codon', 'codón')})</span>
                 ${amPill}
                 ${bayesPill}
               </div>
               <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-2.5 space-y-1.5 text-[11px]">
-                <div><strong class="text-sky-300">Protocolo experimental sugerido:</strong> <span class="text-slate-300">${escHtml(c.suggested_wetlab_protocol)}</span></div>
-                <div><strong class="text-rose-300">Criterio de falsación (refutación):</strong> <span class="text-slate-400">${escHtml(c.falsification_criterion)}</span></div>
-                <div><strong class="text-emerald-300">Estado MaveDB:</strong> <span class="text-slate-300">${escHtml(ce.mavedb_summary)}</span></div>
-                <div><strong class="text-amber-300">MS/MS Tumores (NCI CPTAC / PRIDE):</strong> <span class="text-slate-300">${escHtml(ce.cptac_ms_summary || '—')}</span></div>
-                <div><strong class="text-violet-300">Complejo 3D PDBe-KB (CC0):</strong> <span class="text-slate-300">${escHtml(ce.pdbe_summary || '—')}</span></div>
+                <div><strong class="text-sky-300">${tr('Suggested wet-lab protocol:', 'Protocolo experimental sugerido:')}</strong> <span class="text-slate-300">${escHtml(c.suggested_wetlab_protocol)}</span></div>
+                <div><strong class="text-rose-300">${tr('Falsification criterion:', 'Criterio de falsación (refutación):')}</strong> <span class="text-slate-400">${escHtml(c.falsification_criterion)}</span></div>
+                <div><strong class="text-emerald-300">${tr('MaveDB status:', 'Estado MaveDB:')}</strong> <span class="text-slate-300">${escHtml(ce.mavedb_summary)}</span></div>
+                <div><strong class="text-amber-300">${tr('Tumor MS/MS (NCI CPTAC / PRIDE):', 'MS/MS Tumores (NCI CPTAC / PRIDE):')}</strong> <span class="text-slate-300">${escHtml(ce.cptac_ms_summary || '—')}</span></div>
+                <div><strong class="text-violet-300">${tr('3D PDBe-KB Complex (CC0):', 'Complejo 3D PDBe-KB (CC0):')}</strong> <span class="text-slate-300">${escHtml(ce.pdbe_summary || '—')}</span></div>
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
@@ -937,13 +1118,13 @@
                 <a href="/api/export/af3?gene=${encodeURIComponent(c.gene)}&variant=${encodeURIComponent(c.variant)}&mode=${encodeURIComponent(APP_MODE)}" class="px-2 py-1 rounded-lg bg-violet-500/20 border border-violet-600 text-violet-200 hover:bg-violet-500 hover:text-slate-950 font-semibold text-[11px]">AF3 JSON</a>
                 <a href="/api/export/boltz?gene=${encodeURIComponent(c.gene)}&variant=${encodeURIComponent(c.variant)}&mode=${encodeURIComponent(APP_MODE)}&state=mut" class="px-2 py-1 rounded-lg bg-emerald-500/20 border border-emerald-600 text-emerald-200 hover:bg-emerald-500 hover:text-slate-950 font-semibold text-[11px]">Boltz YAML</a>
                 <button onclick="sendToLive3D('${escHtml(c.gene)}', '${escHtml(c.variant)}')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-600 text-sky-300 hover:bg-sky-500 hover:text-slate-950 font-semibold text-[11px]">
-                  Inspeccionar 3D
+                  ${tr('Inspect 3D', 'Inspeccionar 3D')}
                 </button>
               </div>
             </div>
           </article>
         `;
-      }).join('') || '<div class="text-xs text-slate-400">Sin conjeturas en esta categoría para el modo actual.</div>';
+      }).join('') || `<div class="text-xs text-slate-400">${tr('No conjectures in this category for the active mode.', 'Sin conjeturas en esta categoría para el modo actual.')}</div>`;
     }
 
     async function runLiveAnalysis() {
@@ -952,7 +1133,10 @@
       const status = document.getElementById('live-status');
       const errBox = document.getElementById('live-errors');
       errBox.classList.add('hidden');
-      status.textContent = `Analizando en vivo (${APP_MODE.toUpperCase()}) · 3D PDB/Cryo-EM, Superficie NV, MaveDB, cBioPortal, gnomAD, CIViC y Open Targets...`;
+      status.textContent = tr(
+        `Running live analysis (${APP_MODE.toUpperCase()}) · 3D PDB/Cryo-EM, NV Surface, Biophysics, PDBe-KB, MaveDB, cBioPortal, gnomAD, CIViC & Open Targets...`,
+        `Analizando en vivo (${APP_MODE.toUpperCase()}) · 3D PDB/Cryo-EM, Superficie NV, Biofísica, PDBe-KB, MaveDB, cBioPortal, gnomAD, CIViC y Open Targets...`
+      );
       document.getElementById('btn-run').disabled = true;
 
       try {
@@ -962,14 +1146,17 @@
           body: JSON.stringify({ variants_text: txt, mode: APP_MODE })
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Error en análisis');
+        if (!res.ok) throw new Error(data.detail || tr('Analysis error', 'Error en análisis'));
         LIVE_DATA = data;
-        status.textContent = `Listo: ${data.analyzed_count} variantes analizadas en modo ${data.mode.toUpperCase()}.`;
+        status.textContent = tr(
+          `Done: ${data.analyzed_count} variant(s) analyzed in ${data.mode.toUpperCase()} mode.`,
+          `Listo: ${data.analyzed_count} variante(s) analizada(s) en modo ${data.mode.toUpperCase()}.`
+        );
         if (data.errors && data.errors.length) {
           errBox.classList.remove('hidden');
           errBox.innerHTML = data.errors.map(e => `<div>• ${escHtml(e)}</div>`).join('');
         }
-        renderLiveResults();
+        renderLiveResults(true);
       } catch (err) {
         status.textContent = '';
         errBox.classList.remove('hidden');
@@ -982,6 +1169,7 @@
     async function uploadFile() {
       const inp = document.getElementById('file-upload');
       if (!inp.files.length) return;
+      const fname = inp.files[0].name;
       const form = new FormData();
       form.append('file', inp.files[0]);
       form.append('mode', APP_MODE);
@@ -989,18 +1177,21 @@
       const status = document.getElementById('live-status');
       const errBox = document.getElementById('live-errors');
       errBox.classList.add('hidden');
-      status.textContent = `Procesando archivo ${inp.files[0].name}...`;
+      status.textContent = tr(`Processing file ${fname}...`, `Procesando archivo ${fname}...`);
       try {
         const res = await fetch('/api/upload', { method: 'POST', body: form });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Error procesando archivo');
+        if (!res.ok) throw new Error(data.detail || tr('File processing error', 'Error procesando archivo'));
         LIVE_DATA = data;
-        status.textContent = `Archivo ${data.input_format || ''} procesado: ${data.analyzed_count} variantes analizadas.`;
+        status.textContent = tr(
+          `${data.input_format || 'File'} processed: ${data.analyzed_count} variant(s) analyzed.`,
+          `Archivo ${data.input_format || ''} procesado: ${data.analyzed_count} variante(s) analizada(s).`
+        );
         if (data.errors && data.errors.length) {
           errBox.classList.remove('hidden');
           errBox.innerHTML = data.errors.slice(0, 10).map(e => `<div>• ${escHtml(e)}</div>`).join('');
         }
-        renderLiveResults();
+        renderLiveResults(true);
       } catch (err) {
         status.textContent = '';
         errBox.classList.remove('hidden');
@@ -1011,19 +1202,22 @@
     }
 
     function zoneBadge(zone) {
-      if (zone === 'EXPOSED_SURFACE') return '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-700 font-mono text-[10px]">SUPERFICIE</span>';
-      if (zone === 'BURIED_CORE') return '<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-700 font-mono text-[10px]">NÚCLEO 3D</span>';
+      if (zone === 'EXPOSED_SURFACE') return `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-700 font-mono text-[10px]">${tr('SURFACE', 'SUPERFICIE')}</span>`;
+      if (zone === 'BURIED_CORE') return `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-700 font-mono text-[10px]">${tr('3D CORE', 'NÚCLEO 3D')}</span>`;
       if (zone === 'DISORDERED_IDR') return '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-700 font-mono text-[10px]">IDR</span>';
-      return '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">' + (zone || '—') + '</span>';
+      return '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">' + escHtml(zone || '—') + '</span>';
     }
 
-    function renderLiveResults() {
+    function renderLiveResults(autoSelectFirst = true) {
       const wrap = document.getElementById('live-results-wrap');
-      if (!LIVE_DATA || !LIVE_DATA.results.length) {
+      if (!LIVE_DATA || !LIVE_DATA.results || !LIVE_DATA.results.length) {
         wrap.classList.add('hidden');
         return;
       }
       wrap.classList.remove('hidden');
+      if (autoSelectFirst || SELECTED_VARIANT === null || SELECTED_VARIANT >= LIVE_DATA.results.length) {
+        SELECTED_VARIANT = 0;
+      }
       document.getElementById('live-tbody').innerHTML = LIVE_DATA.results.map((v, i) => {
         const distTxt = v.distance_3d_angstroms !== null ? `${v.distance_3d_angstroms} Å` : '—';
         let maveBadge = '<span class="text-slate-500">—</span>';
@@ -1035,69 +1229,67 @@
             ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-700 font-mono font-bold">LOF (${escHtml(hitM.score)})</span>`
             : `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">Neutral (${escHtml(hitM.score)})</span>`;
         }
+        const codonLbl = tr('codon', 'codón');
         const somTxt = v.cbioportal_somatic
           ? (v.cbioportal_somatic.exact_variant_tumors > 0
-              ? `<span class="text-amber-300 font-bold font-mono">${v.cbioportal_somatic.exact_variant_tumors} exact</span> <span class="text-slate-400 text-[10px]">(${v.cbioportal_somatic.same_codon_tumors} codón)</span>`
-              : (v.cbioportal_somatic.same_codon_tumors > 0 ? `<span class="text-slate-300 font-mono">${v.cbioportal_somatic.same_codon_tumors} codón</span>` : '<span class="text-slate-500">0</span>'))
+              ? `<span class="text-amber-300 font-bold font-mono">${v.cbioportal_somatic.exact_variant_tumors} exact</span> <span class="text-slate-400 text-[10px]">(${v.cbioportal_somatic.same_codon_tumors} ${codonLbl})</span>`
+              : (v.cbioportal_somatic.same_codon_tumors > 0 ? `<span class="text-slate-300 font-mono">${v.cbioportal_somatic.same_codon_tumors} ${codonLbl}</span>` : '<span class="text-slate-500">0</span>'))
           : '—';
         return `
-          <tr onclick="inspectVariant(${i})" class="hover:bg-slate-800/70 cursor-pointer transition-colors ${SELECTED_VARIANT === i ? 'bg-sky-950/40' : ''}">
+          <tr data-row-idx="${i}" onclick="inspectVariant(${i})" class="hover:bg-slate-800/70 cursor-pointer transition-colors ${SELECTED_VARIANT === i ? 'bg-sky-950/40' : ''}">
             <td class="py-2.5 pr-2 font-bold text-white">${escHtml(v.gene)} <span class="font-mono text-sky-400">${escHtml(v.variant)}</span></td>
-            <td class="py-2.5 px-2 font-mono font-bold ${v.priority_score >= 70 ? 'text-amber-400' : 'text-slate-300'}">${v.priority_score}</td>
+            <td class="py-2.5 px-2 font-mono font-bold ${v.priority_score >= 70 ? 'text-amber-400' : 'text-slate-300'}">${escHtml(v.priority_score)}</td>
             <td class="py-2.5 px-2">
               <div class="font-semibold text-slate-200">${escHtml(v.impact_type)}</div>
-              <div class="text-[11px] text-slate-400">${v.phosphosite_pos ? `${escHtml(v.phosphosite_aa)}${v.phosphosite_pos} (${escHtml(v.top_kinase || 'UniProt')})` : (v.denovo_phosphosite ? 'De novo S/T/Y' : 'Sin sitio cercano')}</div>
+              <div class="text-[11px] text-slate-400">${v.phosphosite_pos ? `${escHtml(v.phosphosite_aa)}${v.phosphosite_pos} (${escHtml(v.top_kinase || 'UniProt')})` : (v.denovo_phosphosite ? 'De novo S/T/Y' : tr('No nearby site', 'Sin sitio cercano'))}</div>
             </td>
-            <td class="py-2.5 px-2 space-y-0.5"><div class="font-mono text-sky-300">${distTxt}</div><div>${zoneBadge(v.surface_zone)}</div></td>
+            <td class="py-2.5 px-2 space-y-0.5"><div class="font-mono text-sky-300">${escHtml(distTxt)}</div><div>${zoneBadge(v.surface_zone)}</div></td>
             <td class="py-2.5 px-2">${maveBadge}</td>
             <td class="py-2.5 pl-2">${somTxt}</td>
           </tr>
         `;
       }).join('');
-      inspectVariant(0);
+      if (autoSelectFirst) inspectVariant(0);
     }
 
-    function inspectVariant(idx) {
-      SELECTED_VARIANT = idx;
-      const v = LIVE_DATA.results[idx];
+    function renderVariantDrawer(v) {
       const drawer = document.getElementById('variant-drawer');
-
-      const acmgHtml = (v.acmg_research_tags || []).map(t => {
-        const cls = t.level === 'warning' ? 'bg-amber-500/20 border-amber-500 text-amber-300'
-          : t.level === 'moderate' ? 'bg-rose-500/20 border-rose-500 text-rose-300'
-          : t.level === 'benign' ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+      const acmgHtml = (v.acmg_research_tags || []).map(tag => {
+        const cls = tag.level === 'warning' ? 'bg-amber-500/20 border-amber-500 text-amber-300'
+          : tag.level === 'moderate' ? 'bg-rose-500/20 border-rose-500 text-rose-300'
+          : tag.level === 'benign' ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
           : 'bg-sky-500/20 border-sky-500 text-sky-300';
-        return `<div class="p-2 rounded-lg border text-xs ${cls}"><div class="font-bold font-mono">${escHtml(t.code)}</div><div class="text-[11px] opacity-90 mt-0.5">${escHtml(t.reason)}</div></div>`;
-      }).join('') || '<div class="text-xs text-slate-500">Sin etiquetas ACMG de investigación activadas.</div>';
+        return `<div class="p-2 rounded-lg border text-xs ${cls}"><div class="font-bold font-mono">${escHtml(tag.code)}</div><div class="text-[11px] opacity-90 mt-0.5">${escHtml(tag.reason)}</div></div>`;
+      }).join('') || `<div class="text-xs text-slate-500">${tr('No research ACMG tags triggered.', 'Sin etiquetas ACMG de investigación activadas.')}</div>`;
 
       const maveHtml = (v.mavedb_wetlab && v.mavedb_wetlab.has_wetlab_data)
         ? v.mavedb_wetlab.measurements.map(m => `
             <div class="text-xs py-1 border-b border-slate-800/60">
               <div class="flex justify-between gap-2">
                 <a href="${escHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline font-semibold">${escHtml(m.assay_name)}</a>
-                <span class="font-mono font-bold ${m.damaging ? 'text-rose-400' : 'text-emerald-400'}">${escHtml(m.score)} (${m.damaging ? 'DAÑINO PS3' : 'Neutral BS3'})</span>
+                <span class="font-mono font-bold ${m.damaging ? 'text-rose-400' : 'text-emerald-400'}">${escHtml(m.score)} (${m.damaging ? tr('DAMAGING PS3', 'DAÑINO PS3') : 'Neutral BS3'})</span>
               </div>
-              <div class="text-[11px] text-slate-400 font-mono">Calibración ClinVar: Patogénicas=${escHtml(m.path_median)} · Benignas=${escHtml(m.ben_median)} · Corte=${escHtml(m.cutoff)}</div>
+              <div class="text-[11px] text-slate-400 font-mono">${tr('ClinVar Calibration: Pathogenic=', 'Calibración ClinVar: Patogénicas=')}${escHtml(m.path_median)} · ${tr('Benign=', 'Benignas=')}${escHtml(m.ben_median)} · ${tr('Cutoff=', 'Corte=')}${escHtml(m.cutoff)}</div>
             </div>
           `).join('')
-        : '<div class="text-xs text-slate-500">Sin ensayo calibrado en MaveDB para esta variante (candidata experimental abierta).</div>';
+        : `<div class="text-xs text-slate-500">${tr('No calibrated MaveDB assay for this variant (open experimental candidate).', 'Sin ensayo calibrado en MaveDB para esta variante (candidata experimental abierta).')}</div>`;
 
       const somHtml = v.cbioportal_somatic
-        ? `<div class="text-xs text-slate-200 font-mono">MSK-IMPACT (10.945 tumores): <strong class="text-amber-300">${v.cbioportal_somatic.exact_variant_tumors}</strong> tumores exactos · <strong>${v.cbioportal_somatic.same_codon_tumors}</strong> en mismo codón (${v.cbioportal_somatic.gene_total_tumors_muts} muts totales en ${escHtml(v.gene)})</div>`
-        : '<div class="text-xs text-slate-500">Sin datos de cBioPortal.</div>';
+        ? `<div class="text-xs text-slate-200 font-mono">MSK-IMPACT (10,945 ${tr('tumors', 'tumores')}): <strong class="text-amber-300">${v.cbioportal_somatic.exact_variant_tumors}</strong> ${tr('exact tumors', 'tumores exactos')} · <strong>${v.cbioportal_somatic.same_codon_tumors}</strong> ${tr('same codon', 'en mismo codón')} (${v.cbioportal_somatic.gene_total_tumors_muts} ${tr('total muts in', 'muts totales en')} ${escHtml(v.gene)})</div>`
+        : `<div class="text-xs text-slate-500">${tr('No cBioPortal data.', 'Sin datos de cBioPortal.')}</div>`;
 
       const dm = v.commercial_delta_motif;
       const dmHtml = dm && dm.best_family
-        ? `<div class="text-xs font-mono text-slate-200"><strong>${escHtml(dm.best_family)}</strong> (sitio ${escHtml(dm.site_pos)}): WT=${escHtml(dm.wt_score)} → Mut=${escHtml(dm.mut_score)} (<span class="${dm.delta < 0 ? 'text-rose-400' : 'text-emerald-400'} font-bold">Δ=${dm.delta >= 0 ? '+' : ''}${escHtml(dm.delta)}</span> · ${escHtml(dm.effect)})</div>`
-        : '<div class="text-xs text-slate-500">Sin cambio significativo Δ-Motif comercial (&lt;0,15).</div>';
+        ? `<div class="text-xs font-mono text-slate-200"><strong>${escHtml(dm.best_family)}</strong> (${tr('site', 'sitio')} ${escHtml(dm.site_pos)}): WT=${escHtml(dm.wt_score)} → Mut=${escHtml(dm.mut_score)} (<span class="${dm.delta < 0 ? 'text-rose-400' : 'text-emerald-400'} font-bold">Δ=${dm.delta >= 0 ? '+' : ''}${escHtml(dm.delta)}</span> · ${escHtml(dm.effect)})</div>`
+        : `<div class="text-xs text-slate-500">${tr('No significant commercial Δ-Motif shift (<0.15).', 'Sin cambio significativo Δ-Motif comercial (<0,15).')}</div>`;
 
       const civicHtml = v.civic && v.civic.exact_match
-        ? `<div class="text-xs"><a href="${escHtml(v.civic.exact_match.url)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline font-semibold">CIViC #${escHtml(v.civic.exact_match.id)} (${escHtml(v.civic.exact_match.evidence_count)} ítems)</a> · ${escHtml((v.civic.exact_match.diseases || []).join(', '))}</div>`
-        : `<div class="text-xs text-slate-400">Sin ficha exacta en CIViC (${v.civic ? v.civic.gene_total_variants : 0} variantes documentadas en ${escHtml(v.gene)}).</div>`;
+        ? `<div class="text-xs"><a href="${escHtml(v.civic.exact_match.url)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline font-semibold">CIViC #${escHtml(v.civic.exact_match.id)} (${escHtml(v.civic.exact_match.evidence_count)} ${tr('items', 'ítems')})</a> · ${escHtml((v.civic.exact_match.diseases || []).join(', '))}</div>`
+        : `<div class="text-xs text-slate-400">${tr(`No exact CIViC match (${v.civic ? v.civic.gene_total_variants : 0} documented variants in ${escHtml(v.gene)}).`, `Sin ficha exacta en CIViC (${v.civic ? v.civic.gene_total_variants : 0} variantes documentadas en ${escHtml(v.gene)}).`)}</div>`;
 
       const drugsHtml = (v.drug_context && v.drug_context.drugs && v.drug_context.drugs.length)
         ? `<div class="flex flex-wrap gap-1.5 mt-1.5">${v.drug_context.drugs.map(d => `<span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px] text-slate-200">${escHtml(d.name)} <span class="text-sky-400 font-mono">(${escHtml(d.stage)})</span></span>`).join('')}</div>`
-        : `<div class="text-xs text-slate-500 mt-1">Sin fármacos clínicos en Open Targets para ${escHtml(v.drug_context ? v.drug_context.target : v.gene)}.</div>`;
+        : `<div class="text-xs text-slate-500 mt-1">${tr(`No clinical drugs in Open Targets for ${escHtml(v.drug_context ? v.drug_context.target : v.gene)}.`, `Sin fármacos clínicos en Open Targets para ${escHtml(v.drug_context ? v.drug_context.target : v.gene)}.`)}</div>`;
 
       const pk = v.pdbe_kb_3d || {};
       const ppiStr = (pk.ppi_partners || []).map(p => `${p.partner_name} (${p.partner_acc})`).join(', ');
@@ -1107,23 +1299,23 @@
       ].join(', ');
       const pdbeHtml = (ppiStr || drgStr)
         ? `<div class="space-y-1 text-xs">
-            ${ppiStr ? `<div><strong class="text-violet-300">Interfaz PPI 3D (PDBe-KB):</strong> <span class="text-slate-200">${escHtml(ppiStr)}</span></div>` : ''}
-            ${drgStr ? `<div><strong class="text-emerald-300">Bolsillo Fármaco/ATP 3D:</strong> <span class="text-slate-200">${escHtml(drgStr)}</span></div>` : ''}
+            ${ppiStr ? `<div><strong class="text-violet-300">${tr('3D PPI Interface (PDBe-KB):', 'Interfaz PPI 3D (PDBe-KB):')}</strong> <span class="text-slate-200">${escHtml(ppiStr)}</span></div>` : ''}
+            ${drgStr ? `<div><strong class="text-emerald-300">${tr('3D Drug/ATP Pocket:', 'Bolsillo Fármaco/ATP 3D:')}</strong> <span class="text-slate-200">${escHtml(drgStr)}</span></div>` : ''}
            </div>`
-        : '<div class="text-xs text-slate-500">Sin interfaz PPI biológica ni bolsillo de ligando experimental en PDBe-KB en esta posición.</div>';
+        : `<div class="text-xs text-slate-500">${tr('No experimental biological PPI interface or drug/ATP pocket in PDBe-KB at this position.', 'Sin interfaz PPI biológica ni bolsillo de ligando experimental en PDBe-KB en esta posición.')}</div>`;
 
       const cv2 = v.calibrated_v2 || null;
       const cv2Html = cv2
         ? `<div class="subcard rounded-xl p-3 border-l-4 border-violet-500 space-y-1 text-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-violet-300">Score Bayesiano Calibrado v2.0 (ClinGen/Pejaver)</span>
+              <span class="font-bold text-violet-300">${tr('Calibrated Bayesian Score v2.0 (ClinGen/Pejaver)', 'Score Bayesiano Calibrado v2.0 (ClinGen/Pejaver)')}</span>
               <span class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-200 font-mono font-bold">${escHtml(cv2.acmg_bayesian_tier)} (${cv2.bayesian_points >= 0 ? '+' : ''}${escHtml(cv2.bayesian_points)} pts)</span>
             </div>
             <div class="font-mono text-slate-200">
-              P(Patogénica) = <strong class="text-white">${escHtml((cv2.p_pathogenic * 100).toFixed(1))}%</strong> ·
-              LR+ = <strong class="text-sky-300">${escHtml(cv2.lr_plus)}×</strong> [IC 95%: ${escHtml(cv2.lr_ci95[0])}–${escHtml(cv2.lr_ci95[1])}]
+              ${tr('P(Pathogenic)', 'P(Patogénica)')} = <strong class="text-white">${escHtml((cv2.p_pathogenic * 100).toFixed(1))}%</strong> ·
+              LR+ = <strong class="text-sky-300">${escHtml(cv2.lr_plus)}×</strong> [${tr('95% CI', 'IC 95%')}: ${escHtml(cv2.lr_ci95[0])}–${escHtml(cv2.lr_ci95[1])}]
             </div>
-            <div class="text-[11px] text-slate-400">Modelo: ${escHtml(cv2.model_name)}</div>
+            <div class="text-[11px] text-slate-400">${tr('Model', 'Modelo')}: ${escHtml(cv2.model_name)}</div>
           </div>`
         : '';
 
@@ -1132,15 +1324,15 @@
         ? `<div class="space-y-1.5 text-xs">
             <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
               <div class="rounded-lg bg-slate-950 border border-slate-800 p-2">
-                <div class="text-slate-400 text-[10px]">${APP_LANG === 'en' ? 'Charge (pH 7.4)' : 'Carga (pH 7.4)'}</div>
+                <div class="text-slate-400 text-[10px]">${tr('Charge (pH 7.4)', 'Carga (pH 7.4)')}</div>
                 <div class="font-bold ${Math.abs(bio.delta_charge) >= 0.9 ? 'text-rose-300' : 'text-white'}">${bio.charge_wt >= 0 ? '+' : ''}${escHtml(bio.charge_wt)} → ${bio.charge_mut >= 0 ? '+' : ''}${escHtml(bio.charge_mut)} (Δ${bio.delta_charge >= 0 ? '+' : ''}${escHtml(bio.delta_charge)})</div>
               </div>
               <div class="rounded-lg bg-slate-950 border border-slate-800 p-2">
-                <div class="text-slate-400 text-[10px]">${APP_LANG === 'en' ? 'Hydropathy KD' : 'Hidrofobicidad KD'}</div>
+                <div class="text-slate-400 text-[10px]">${tr('Hydropathy KD', 'Hidrofobicidad KD')}</div>
                 <div class="font-bold ${Math.abs(bio.delta_kd) >= 2.5 ? 'text-amber-300' : 'text-white'}">${escHtml(bio.kd_wt)} → ${escHtml(bio.kd_mut)} (Δ${bio.delta_kd >= 0 ? '+' : ''}${escHtml(bio.delta_kd)})</div>
               </div>
               <div class="rounded-lg bg-slate-950 border border-slate-800 p-2">
-                <div class="text-slate-400 text-[10px]">${APP_LANG === 'en' ? 'Volume (Å³)' : 'Volumen (Å³)'}</div>
+                <div class="text-slate-400 text-[10px]">${tr('Volume (Å³)', 'Volumen (Å³)')}</div>
                 <div class="font-bold ${Math.abs(bio.delta_volume_a3) >= 40 ? 'text-sky-300' : 'text-white'}">${escHtml(bio.volume_wt_a3)} → ${escHtml(bio.volume_mut_a3)} (${bio.delta_volume_a3 >= 0 ? '+' : ''}${escHtml(bio.delta_volume_a3)})</div>
               </div>
             </div>
@@ -1156,7 +1348,7 @@
             <h3 class="text-lg font-bold text-white">${escHtml(v.gene)} ${escHtml(v.variant)} ${zoneBadge(v.surface_zone)}</h3>
             <div class="text-xs text-slate-400">${escHtml(v.protein_name)}</div>
           </div>
-          <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-sky-500 text-slate-950">Score ${v.priority_score}/100</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-sky-500 text-slate-950">Score ${escHtml(v.priority_score)}/100</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 no-print">
@@ -1166,83 +1358,123 @@
           <a href="/api/export/boltz?gene=${encodeURIComponent(v.gene)}&variant=${encodeURIComponent(v.variant)}&mode=${encodeURIComponent(APP_MODE)}${v.phosphosite_pos ? `&phosphosite_pos=${encodeURIComponent(v.phosphosite_pos)}` : ''}&state=mut" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 border border-emerald-500 text-emerald-200 hover:bg-emerald-500 hover:text-slate-950 text-[11px] font-semibold">
             Boltz-1 (.yaml)
           </a>
-          <button onclick="quickExploreGene('${escHtml(v.gene)}'); switchTab('explorer');" class="px-2.5 py-1 rounded-lg bg-sky-600/25 border border-sky-500 text-sky-200 hover:bg-sky-500 hover:text-slate-950 text-[11px] font-semibold">
-            ${APP_LANG === 'en' ? '2D Lollipop' : 'Mapa 2D Gen'}
+          <button onclick="exploreGeneFromVariant('${escHtml(v.gene)}')" class="px-2.5 py-1 rounded-lg bg-sky-600/25 border border-sky-500 text-sky-200 hover:bg-sky-500 hover:text-slate-950 text-[11px] font-semibold">
+            ${tr('2D Lollipop', 'Mapa 2D Gen')}
           </button>
           <button onclick="copyShareLink('${escHtml(v.gene)}', '${escHtml(v.variant)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold">
-            ${APP_LANG === 'en' ? 'Copy Link' : 'Copiar Enlace'}
+            ${tr('Copy Link', 'Copiar Enlace')}
           </button>
         </div>
 
         ${cv2Html}
 
-        ${bioHtml ? `<div class="space-y-1"><div class="text-xs font-semibold uppercase tracking-wider text-slate-400">${APP_LANG === 'en' ? 'WT vs. Mutant Biophysics & 3D Microenvironment (MIT)' : 'Biofísica WT vs. Mutado y Microentorno 3D (MIT)'}</div><div class="subcard rounded-xl p-3">${bioHtml}</div></div>` : ''}
+        ${bioHtml ? `<div class="space-y-1"><div class="text-xs font-semibold uppercase tracking-wider text-slate-400">${tr('WT vs. Mutant Biophysics & 3D Microenvironment (MIT)', 'Biofísica WT vs. Mutado y Microentorno 3D (MIT)')}</div><div class="subcard rounded-xl p-3">${bioHtml}</div></div>` : ''}
 
         <div class="subcard rounded-xl p-3 space-y-1 text-xs">
-          <div class="font-semibold text-white">${escHtml(v.impact_type)} ${v.is_tyrosine_site ? '· TIROSINA (pY)' : ''}</div>
+          <div class="font-semibold text-white">${escHtml(v.impact_type)} ${v.is_tyrosine_site ? tr('· TYROSINE (pY)', '· TIROSINA (pY)') : ''}</div>
           <div class="text-slate-300">${escHtml(v.motif_detail || v.domain_context)}</div>
           <div class="font-mono text-slate-400 pt-1">
             pLDDT: <strong class="text-white">${escHtml(v.plddt ?? 'N/A')}</strong> ·
-            Superficie NV: <strong class="text-white">${escHtml(v.nv_exposure ?? 'N/A')}</strong> (CN=${escHtml(v.cn_10a ?? 'N/A')}) ·
-            AM: <strong class="text-white">${v.am_pathogenicity !== null ? `${escHtml(v.am_pathogenicity)} (${escHtml(v.am_class)})` : 'N/A (Comercial)'}</strong>
+            ${tr('Surface NV', 'Superficie NV')}: <strong class="text-white">${escHtml(v.nv_exposure ?? 'N/A')}</strong> (CN=${escHtml(v.cn_10a ?? 'N/A')}) ·
+            AM: <strong class="text-white">${v.am_pathogenicity !== null ? `${escHtml(v.am_pathogenicity)} (${escHtml(v.am_class)})` : tr('N/A (Commercial)', 'N/A (Comercial)')}</strong>
           </div>
         </div>
 
         <div class="space-y-1">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Interfaces 3D Proteína–Proteína y Bolsillos de Fármacos (PDBe-KB CC0)</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">${tr('3D Protein–Protein Interfaces & Drug Pockets (PDBe-KB CC0)', 'Interfaces 3D Proteína–Proteína y Bolsillos de Fármacos (PDBe-KB CC0)')}</div>
           <div class="subcard rounded-xl p-3">${pdbeHtml}</div>
         </div>
 
         <div class="space-y-1">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Validación Laboratorio Húmedo (MaveDB)</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">${tr('Wet-Lab Functional Validation (MaveDB)', 'Validación Laboratorio Húmedo (MaveDB)')}</div>
           <div class="subcard rounded-xl p-3">${maveHtml}</div>
         </div>
 
         <div class="space-y-1">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tumores Somáticos (cBioPortal) &amp; Δ-Motif Comercial (MIT)</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">${tr('Somatic Tumors (cBioPortal) & Commercial Δ-Motif (MIT)', 'Tumores Somáticos (cBioPortal) & Δ-Motif Comercial (MIT)')}</div>
           <div class="subcard rounded-xl p-3 space-y-1.5">${somHtml}${dmHtml}</div>
         </div>
 
         <div class="space-y-1">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Etiquetas de Apoyo ACMG/AMP (Solo Investigación)</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">${tr('ACMG/AMP Supporting Tags (Research Only)', 'Etiquetas de Apoyo ACMG/AMP (Solo Investigación)')}</div>
           <div class="space-y-1.5">${acmgHtml}</div>
         </div>
 
         <div class="space-y-1">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Clínica (ClinVar + CIViC v2) &amp; Fármacos (Open Targets v4)</div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">${tr('Clinical (ClinVar + CIViC v2) & Drugs (Open Targets v4)', 'Clínica (ClinVar + CIViC v2) & Fármacos (Open Targets v4)')}</div>
           <div class="subcard rounded-xl p-3 space-y-1.5">
-            <div class="text-xs text-slate-200"><strong>ClinVar:</strong> ${escHtml(v.clinvar_significance)} · <strong>gnomAD AF:</strong> ${v.max_gnomad_af !== null ? v.max_gnomad_af.toExponential(2) : 'Ausente (PM2)'}</div>
+            <div class="text-xs text-slate-200"><strong>ClinVar:</strong> ${escHtml(v.clinvar_significance)} · <strong>gnomAD AF:</strong> ${v.max_gnomad_af !== null ? v.max_gnomad_af.toExponential(2) : tr('Absent (PM2)', 'Ausente (PM2)')}</div>
             ${civicHtml}
             ${drugsHtml}
           </div>
         </div>
       `;
+    }
 
-      if (v.has_3d_pdb) load3DStructure(v);
-      else document.getElementById('mol-viewer').innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Sin modelo 3D disponible para ${escHtml(v.gene)} (${escHtml(v.uniprot)}).</div>`;
+    function inspectVariant(idx) {
+      if (!LIVE_DATA || !LIVE_DATA.results || !LIVE_DATA.results[idx]) return;
+      SELECTED_VARIANT = idx;
+      document.querySelectorAll('#live-tbody tr[data-row-idx]').forEach(trEl => {
+        trEl.classList.toggle('bg-sky-950/40', Number(trEl.getAttribute('data-row-idx')) === idx);
+      });
+      const v = LIVE_DATA.results[idx];
+      renderVariantDrawer(v);
+
+      if (v.has_3d_pdb) {
+        load3DStructure(v);
+      } else {
+        LOAD_3D_SEQ++;
+        if (GL_VIEWER) { try { GL_VIEWER.spin(false); } catch (_) {} }
+        GL_VIEWER = null;
+        LAST_3D_DATA = null;
+        LAST_3D_VAR = null;
+        LAST_3D_FOCUS = [];
+        document.getElementById('mol-toolbar').classList.add('hidden');
+        document.getElementById('mol-viewer').innerHTML = `<div class="p-6 text-center text-xs text-slate-400">${tr(`No 3D structure available for ${escHtml(v.gene)} (${escHtml(v.uniprot)}).`, `Sin modelo 3D disponible para ${escHtml(v.gene)} (${escHtml(v.uniprot)}).`)}</div>`;
+      }
+    }
+
+    function update3DHeaderText(v) {
+      document.getElementById('mol-title').textContent = `${tr('3D Structure', 'Estructura 3D')} (${v.structure_source}): ${v.gene} · ${v.variant}`;
+      document.getElementById('mol-subtitle').textContent = v.phosphosite_pos
+        ? tr(
+            `Mutation ${v.ref}${v.pos} (red) vs. Phosphosite ${v.phosphosite_aa}${v.phosphosite_pos} (gold) · 3D Dist: ${v.distance_3d_angstroms ?? '—'} Å · Zone: ${v.surface_zone}`,
+            `Mutación ${v.ref}${v.pos} (rojo) vs. Fosfositio ${v.phosphosite_aa}${v.phosphosite_pos} (dorado) · Dist. 3D: ${v.distance_3d_angstroms ?? '—'} Å · Zona: ${v.surface_zone}`
+          )
+        : tr(
+            `Mutation ${v.ref}${v.pos} (red) · pLDDT=${v.plddt ?? '—'} · Zone: ${v.surface_zone}`,
+            `Mutación ${v.ref}${v.pos} (rojo) · pLDDT=${v.plddt ?? '—'} · Zona: ${v.surface_zone}`
+          );
     }
 
     async function load3DStructure(v) {
+      const reqId = ++LOAD_3D_SEQ;
       const box = document.getElementById('mol-viewer');
-      document.getElementById('mol-title').textContent = `Estructura 3D (${v.structure_source}): ${v.gene} · ${v.variant}`;
-      document.getElementById('mol-subtitle').textContent = v.phosphosite_pos
-        ? `Mutación ${v.ref}${v.pos} (rojo) vs. Fosfositio ${v.phosphosite_aa}${v.phosphosite_pos} (dorado) · Dist. 3D: ${v.distance_3d_angstroms ?? '—'} Å · Zona: ${v.surface_zone}`
-        : `Mutación ${v.ref}${v.pos} (rojo) · pLDDT=${v.plddt ?? '—'} · Zona: ${v.surface_zone}`;
-      box.innerHTML = '<div class="flex items-center justify-center h-full text-xs text-sky-400">Cargando modelo molecular 3D...</div>';
+      update3DHeaderText(v);
+      box.innerHTML = `<div class="flex items-center justify-center h-full text-xs text-sky-400">${tr('Loading 3D molecular structure...', 'Cargando modelo molecular 3D...')}</div>`;
 
       try {
-        const r = await fetch(`/api/structure/${v.uniprot}?mode=${APP_MODE}&pos=${v.pos}`);
-        if (!r.ok) throw new Error('Estructura 3D no disponible');
+        const r = await fetch(`/api/structure/${encodeURIComponent(v.uniprot)}?mode=${encodeURIComponent(APP_MODE)}&pos=${encodeURIComponent(v.pos)}`);
+        if (reqId !== LOAD_3D_SEQ) return;
+        if (!r.ok) throw new Error(tr('3D structure unavailable', 'Estructura 3D no disponible'));
         const data = await r.json();
+        if (reqId !== LOAD_3D_SEQ) return;
         LAST_3D_DATA = data;
         LAST_3D_VAR = v;
         document.getElementById('mol-source-note').textContent = `${data.structure_source} (${data.structure_pdb_id}) · ${data.structure_license}`;
+        if (typeof window.$3Dmol === 'undefined') {
+          document.getElementById('mol-toolbar').classList.add('hidden');
+          box.innerHTML = `<div class="flex items-center justify-center h-full text-xs text-amber-300 p-4 text-center">${tr('3Dmol.js library could not be loaded (check internet/CDN access).', 'No se pudo cargar la librería 3Dmol.js (verifica acceso a internet/CDN).')}</div>`;
+          return;
+        }
         box.innerHTML = '';
         GL_VIEWER = $3Dmol.createViewer(box, { backgroundColor: '#020617' });
         GL_VIEWER.addModel(data.pdb, 'pdb');
         document.getElementById('mol-toolbar').classList.remove('hidden');
         apply3DStyles(true);
       } catch (e) {
+        if (reqId !== LOAD_3D_SEQ) return;
+        document.getElementById('mol-toolbar').classList.add('hidden');
         box.innerHTML = `<div class="flex items-center justify-center h-full text-xs text-rose-400 p-4">${escHtml(e.message)}</div>`;
       }
     }
@@ -1343,18 +1575,21 @@
         v.biophysics.shell_neighbors_3d.slice(0, 6).forEach(n => focusResidues.push(n.pos));
       }
 
-      LAST_3D_FOCUS = hasMutAtom ? v.pos : null;
-      document.getElementById('btn-zoom-site').classList.toggle('hidden', !hasMutAtom);
+      LAST_3D_FOCUS = focusResidues;
+      document.getElementById('btn-zoom-site').classList.toggle('hidden', focusResidues.length === 0);
       if (shouldZoom) {
         if (focusResidues.length) GL_VIEWER.zoomTo({ resi: focusResidues }, 400);
         else GL_VIEWER.zoomTo({}, 400);
       }
-      if (VIEW3D_STATE.spin) GL_VIEWER.spin('y', 0.55);
+      GL_VIEWER.spin(VIEW3D_STATE.spin ? 'y' : false, 0.55);
       GL_VIEWER.render();
     }
 
     function recenter3D() {
-      if (GL_VIEWER && LAST_3D_FOCUS) { GL_VIEWER.zoomTo({ resi: [LAST_3D_FOCUS] }, 350); GL_VIEWER.render(); }
+      if (GL_VIEWER && LAST_3D_FOCUS.length) {
+        GL_VIEWER.zoomTo({ resi: LAST_3D_FOCUS }, 350);
+        GL_VIEWER.render();
+      }
     }
 
     function download3DPng() {
@@ -1368,11 +1603,12 @@
     }
 
     function copyShareLink(gene, variant) {
-      const url = `${window.location.origin}/?gene=${encodeURIComponent(gene)}&var=${encodeURIComponent(variant)}&mode=${encodeURIComponent(APP_MODE)}`;
+      const langParam = APP_LANG === 'es' ? '&lang=es' : '';
+      const url = `${window.location.origin}/?gene=${encodeURIComponent(gene)}&var=${encodeURIComponent(variant)}&mode=${encodeURIComponent(APP_MODE)}${langParam}`;
       window.history.replaceState({}, '', url);
       if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
       const st = document.getElementById('live-status');
-      if (st) st.textContent = `Enlace permanente copiado: ${url}`;
+      if (st) st.textContent = tr(`Permanent link copied: ${url}`, `Enlace permanente copiado: ${url}`);
     }
 
     async function exportCurrentPdf() {
@@ -1380,18 +1616,18 @@
       const btn = document.getElementById('btn-export-pdf');
       const prevTxt = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Generando PDF...';
+      btn.textContent = tr('Generating PDF...', 'Generando PDF...');
       try {
         const res = await fetch('/api/report/pdf', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             mode: APP_MODE,
-            sample_label: `Lote ${LIVE_DATA.results.length} variantes (${APP_MODE.toUpperCase()})`,
+            sample_label: `Batch ${LIVE_DATA.results.length} variants (${APP_MODE.toUpperCase()})`,
             results: LIVE_DATA.results
           })
         });
-        if (!res.ok) throw new Error('Error generando PDF');
+        if (!res.ok) throw new Error(tr('Error generating PDF', 'Error generando PDF'));
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1410,7 +1646,12 @@
     function exportCurrentJson() {
       if (!LIVE_DATA) return;
       const blob = new Blob([JSON.stringify(LIVE_DATA, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `kinome_vus_v1_3_${APP_MODE}.json`; a.click();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kinome_vus_v2_2_${APP_MODE}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
     }
 
     function exportCurrentCsv() {
@@ -1419,34 +1660,43 @@
       const esc = s => `"${String(s ?? '').replace(/"/g, '""')}"`;
       const lines = [cols.join(',')].concat(LIVE_DATA.results.map(r => cols.map(c => esc(r[c])).join(',')));
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `kinome_vus_batch_${APP_MODE}.csv`; a.click();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kinome_vus_batch_${APP_MODE}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
     }
 
-    function populateCatalogFilter() {
+    function populateCatalogFilter(preserveSelection = false) {
       if (!OVERVIEW_DATA) return;
-      const genes = ['Todos los genes', ...Array.from(new Set(OVERVIEW_DATA.top_vus_findings.map(v => v.gene))).sort()];
-      document.getElementById('cat-gene-filter').innerHTML = genes.map(g => `<option value="${g}">${g}</option>`).join('');
+      const sel = document.getElementById('cat-gene-filter');
+      const prev = preserveSelection ? (sel.value || '__ALL__') : '__ALL__';
+      const genes = Array.from(new Set(OVERVIEW_DATA.top_vus_findings.map(v => v.gene))).sort();
+      sel.innerHTML = `<option value="__ALL__">${escHtml(tr('All genes', 'Todos los genes'))}</option>`
+        + genes.map(g => `<option value="${escHtml(g)}">${escHtml(g)}</option>`).join('');
+      sel.value = genes.includes(prev) ? prev : '__ALL__';
     }
 
     function renderCatalog() {
       if (!OVERVIEW_DATA) return;
-      const g = document.getElementById('cat-gene-filter').value || 'Todos los genes';
+      const g = document.getElementById('cat-gene-filter').value || '__ALL__';
       const structOnly = document.getElementById('cat-struct-only').checked;
       const rows = OVERVIEW_DATA.top_vus_findings.filter(v =>
-        (g === 'Todos los genes' || v.gene === g) && (!structOnly || (v.plddt !== null && v.plddt >= 70))
+        (g === '__ALL__' || v.gene === g) && (!structOnly || (v.plddt !== null && v.plddt >= 70))
       ).slice(0, 100);
 
       document.getElementById('cat-tbody').innerHTML = rows.map(v => `
         <tr class="hover:bg-slate-800/60">
-          <td class="py-2 pr-2 font-bold text-white">${v.gene} <span class="font-mono text-sky-400">${v.variant}</span></td>
-          <td class="py-2 px-2 font-mono font-bold text-amber-400">${v.priority_score}</td>
-          <td class="py-2 px-2">${v.impact_type}</td>
-          <td class="py-2 px-2 font-mono">${v.phosphosite_aa}${v.phosphosite_pos} · ${v.top_kinase || 'UniProt'} ${v.is_novel_kinome_site ? '<span class="text-emerald-400">[NUEVO]</span>' : ''}</td>
-          <td class="py-2 px-2 font-mono text-sky-300">${v.distance_3d_angstroms !== null && v.distance_3d_angstroms !== undefined ? v.distance_3d_angstroms + ' Å' : '—'}</td>
-          <td class="py-2 px-2 font-mono">${v.plddt ?? '—'} / ${v.am_pathogenicity !== null ? v.am_pathogenicity : '—'}</td>
+          <td class="py-2 pr-2 font-bold text-white">${escHtml(v.gene)} <span class="font-mono text-sky-400">${escHtml(v.variant)}</span></td>
+          <td class="py-2 px-2 font-mono font-bold text-amber-400">${escHtml(v.priority_score)}</td>
+          <td class="py-2 px-2">${escHtml(v.impact_type)}</td>
+          <td class="py-2 px-2 font-mono">${escHtml(v.phosphosite_aa)}${escHtml(v.phosphosite_pos)} · ${escHtml(v.top_kinase || 'UniProt')} ${v.is_novel_kinome_site ? `<span class="text-emerald-400">[${tr('NOVEL', 'NUEVO')}]</span>` : ''}</td>
+          <td class="py-2 px-2 font-mono text-sky-300">${v.distance_3d_angstroms !== null && v.distance_3d_angstroms !== undefined ? escHtml(v.distance_3d_angstroms) + ' Å' : '—'}</td>
+          <td class="py-2 px-2 font-mono">${escHtml(v.plddt ?? '—')} / ${v.am_pathogenicity !== null ? escHtml(v.am_pathogenicity) : '—'}</td>
           <td class="py-2 pl-2">
-            <button onclick="sendToLive3D('${v.gene}', '${v.variant}')" class="px-2.5 py-1 rounded bg-sky-500/20 border border-sky-600 text-sky-300 hover:bg-sky-500 hover:text-slate-950 font-semibold">
-              Abrir 3D + MaveDB
+            <button onclick="sendToLive3D('${escHtml(v.gene)}', '${escHtml(v.variant)}')" class="px-2.5 py-1 rounded bg-sky-500/20 border border-sky-600 text-sky-300 hover:bg-sky-500 hover:text-slate-950 font-semibold">
+              ${tr('Open 3D + MaveDB', 'Abrir 3D + MaveDB')}
             </button>
           </td>
         </tr>
@@ -1464,23 +1714,30 @@
       const val = OVERVIEW_DATA.validation;
       const ct = val.cohort_totals;
       const ds = val.vus_discovery_summary;
-      document.getElementById('cat-heading').textContent = `Catálogo Precomputado de ${OVERVIEW_DATA.panel_size} Genes de Oncología`;
-      document.getElementById('stats-heading').textContent = `Validación Estadística Empírica (${OVERVIEW_DATA.panel_size} Genes · ${ct.total_missense_variants.toLocaleString('es-ES')} Variantes ClinVar)`;
+      const loc = isEn() ? 'en-US' : 'es-ES';
+      document.getElementById('cat-heading').textContent = tr(
+        `Precomputed ${OVERVIEW_DATA.panel_size}-Gene Oncology Catalog`,
+        `Catálogo Precomputado de ${OVERVIEW_DATA.panel_size} Genes de Oncología`
+      );
+      document.getElementById('stats-heading').textContent = tr(
+        `Empirical Statistical Validation (${OVERVIEW_DATA.panel_size} Genes · ${ct.total_missense_variants.toLocaleString(loc)} ClinVar Variants)`,
+        `Validación Estadística Empírica (${OVERVIEW_DATA.panel_size} Genes · ${ct.total_missense_variants.toLocaleString(loc)} Variantes ClinVar)`
+      );
       document.getElementById('stats-license-note').textContent = OVERVIEW_DATA.license_notice;
       document.getElementById('stats-kpis').innerHTML = [
-        ['Variantes ClinVar', ct.total_missense_variants.toLocaleString('es-ES'), `P=${ct.pathogenic} · B=${ct.benign}`],
-        ['VUS Evaluadas', ct.vus.toLocaleString('es-ES'), `${OVERVIEW_DATA.panel_size} genes oncológicos`],
-        ['VUS en Sitios/Motivos', ds.vus_direct_or_key_motif_total, `Directas=${ds.vus_direct_phosphosite}`],
-        ['Sitios Nuevos Kinome', ds.vus_hitting_novel_unannotated_kinome_sites, `Blindspots AM=${ds.vus_alphamissense_blindspots}`]
-      ].map(([k, v, s]) => `<div class="subcard rounded-xl p-3"><div class="text-xs text-slate-400">${k}</div><div class="text-xl font-bold text-white font-mono mt-0.5">${v}</div><div class="text-[11px] text-slate-400">${s}</div></div>`).join('');
+        [tr('ClinVar Variants', 'Variantes ClinVar'), ct.total_missense_variants.toLocaleString(loc), `P=${ct.pathogenic} · B=${ct.benign}`],
+        [tr('VUS Evaluated', 'VUS Evaluadas'), ct.vus.toLocaleString(loc), `${OVERVIEW_DATA.panel_size} ${tr('oncology genes', 'genes oncológicos')}`],
+        [tr('VUS at Sites/Motifs', 'VUS en Sitios/Motivos'), ds.vus_direct_or_key_motif_total, `${tr('Direct', 'Directas')}=${ds.vus_direct_phosphosite}`],
+        [tr('Novel Kinome Sites', 'Sitios Nuevos Kinome'), ds.vus_hitting_novel_unannotated_kinome_sites, `AM Blindspots=${ds.vus_alphamissense_blindspots}`]
+      ].map(([k, v, s]) => `<div class="subcard rounded-xl p-3"><div class="text-xs text-slate-400">${escHtml(k)}</div><div class="text-xl font-bold text-white font-mono mt-0.5">${escHtml(v)}</div><div class="text-[11px] text-slate-400">${escHtml(s)}</div></div>`).join('');
 
-      document.getElementById('stats-tbody').innerHTML = val.fisher_enrichment_tests.map(t => `
+      document.getElementById('stats-tbody').innerHTML = val.fisher_enrichment_tests.map(row => `
         <tr class="hover:bg-slate-800/50">
-          <td class="py-2.5 pr-2 font-semibold text-white">${t.test}</td>
-          <td class="py-2.5 px-2 font-mono">${t.pathogenic_hit}/${t.pathogenic_total} (${t.pathogenic_rate_pct}%)</td>
-          <td class="py-2.5 px-2 font-mono">${t.benign_hit}/${t.benign_total} (${t.benign_rate_pct}%)</td>
-          <td class="py-2.5 px-2 font-mono font-bold ${t.odds_ratio >= 2 ? 'text-emerald-400' : (t.odds_ratio < 0.5 ? 'text-rose-400' : 'text-slate-200')}">${t.odds_ratio}× [${t.ci_95[0]}–${t.ci_95[1]}]</td>
-          <td class="py-2.5 pl-2 font-mono ${t.significant_p05 ? 'text-sky-400 font-bold' : 'text-slate-500'}">${t.p_value}</td>
+          <td class="py-2.5 pr-2 font-semibold text-white">${escHtml(row.test)}</td>
+          <td class="py-2.5 px-2 font-mono">${escHtml(row.pathogenic_hit)}/${escHtml(row.pathogenic_total)} (${escHtml(row.pathogenic_rate_pct)}%)</td>
+          <td class="py-2.5 px-2 font-mono">${escHtml(row.benign_hit)}/${escHtml(row.benign_total)} (${escHtml(row.benign_rate_pct)}%)</td>
+          <td class="py-2.5 px-2 font-mono font-bold ${row.odds_ratio >= 2 ? 'text-emerald-400' : (row.odds_ratio < 0.5 ? 'text-rose-400' : 'text-slate-200')}">${escHtml(row.odds_ratio)}× [${escHtml(row.ci_95[0])}–${escHtml(row.ci_95[1])}]</td>
+          <td class="py-2.5 pl-2 font-mono ${row.significant_p05 ? 'text-sky-400 font-bold' : 'text-slate-500'}">${escHtml(row.p_value)}</td>
         </tr>
       `).join('');
     }
@@ -1502,7 +1759,7 @@
         expA.logistic_surface_adjusted.forEach(r => auditRows.push({ label: r.label, val: `Adj. ${r.adj_or}× [${r.ci_95[0]}–${r.ci_95[1]}]`, p: r.p_value, sig: r.sig }));
       }
       if (expD && expD.replication_tests) {
-        expD.replication_tests.forEach(r => auditRows.push({ label: `[Exp. D · 50 Genes Nuevos] ${r.label}`, val: `${r.or}× (${r.p_pct}% vs ${r.b_pct}%)`, p: r.p_value, sig: r.sig }));
+        expD.replication_tests.forEach(r => auditRows.push({ label: `[Exp. D · 50 ${tr('New Genes', 'Genes Nuevos')}] ${r.label}`, val: `${r.or}× (${r.p_pct}% vs ${r.b_pct}%)`, p: r.p_value, sig: r.sig }));
       }
       const expG = EXPERIMENTS_DATA.experiment_g_pdbe_ppi_drug?.pooled_150_genes;
       if (expG && expG.fisher_tests) {
@@ -1514,31 +1771,31 @@
       const expH = EXPERIMENTS_DATA.experiment_h_bayesian_v2?.model_comparison;
       if (expH) {
         const mc = expH.commercial_nonlinear_v2;
-        if (mc) auditRows.push({ label: `[Exp. H · Calibrado Comercial v2.0] AUROC CV-100 / EXT-50 (max LR+ 55.6× PP3_Strong)`, val: `CV ${mc.cv_metrics.auroc} · EXT ${expH.commercial_linear_v2.external_50_metrics.auroc} (ECE ${mc.cv_metrics.ece})`, p: 'p=0.001 vs 1D', sig: true });
+        if (mc) auditRows.push({ label: `[Exp. H · ${tr('Commercial Calibrated v2.0', 'Calibrado Comercial v2.0')}] AUROC CV-100 / EXT-50 (max LR+ 55.6× PP3_Strong)`, val: `CV ${mc.cv_metrics.auroc} · EXT ${expH.commercial_linear_v2.external_50_metrics.auroc} (ECE ${mc.cv_metrics.ece})`, p: 'p=0.001 vs 1D', sig: true });
         if (APP_MODE === 'academic' && expH.academic_fusion_v2) {
           const ma = expH.academic_fusion_v2;
-          auditRows.push({ label: `[Exp. H · Fusión Ortogonal Académica v2.0] AUROC / PR-AUC CV-100 & EXT-50 (ECE 0.0078)`, val: `CV ${ma.cv_metrics.auroc} / PR ${ma.cv_metrics.pr_auc} · EXT PR ${ma.external_50_metrics.pr_auc}`, p: 'p=0.001 PR vs AM', sig: true });
+          auditRows.push({ label: `[Exp. H · ${tr('Academic Orthogonal Fusion v2.0', 'Fusión Ortogonal Académica v2.0')}] AUROC / PR-AUC CV-100 & EXT-50 (ECE 0.0078)`, val: `CV ${ma.cv_metrics.auroc} / PR ${ma.cv_metrics.pr_auc} · EXT PR ${ma.external_50_metrics.pr_auc}`, p: 'p=0.001 PR vs AM', sig: true });
         }
       }
       const expI1 = EXPERIMENTS_DATA.experiment_i1_clinical_survival?.pooled_msk_tcga;
       if (expI1) {
-        const sHot = (expI1.somatic_selection_tests || []).find(t => t.label.includes('Hotspot >=5 Tumors: Synergy'));
+        const sHot = (expI1.somatic_selection_tests || []).find(x => x.label.includes('Hotspot >=5 Tumors: Synergy'));
         if (sHot && APP_MODE === 'academic') {
-          auditRows.push({ label: `[Exp. I-1 · 33 Cohortes MSK+TCGA] ${sHot.label}`, val: `${sHot.or}× [${sHot.ci_95[0]}–${sHot.ci_95[1]}]`, p: sHot.p_value, sig: sHot.sig });
+          auditRows.push({ label: `[Exp. I-1 · 33 MSK+TCGA ${tr('Cohorts', 'Cohortes')}] ${sHot.label}`, val: `${sHot.or}× [${sHot.ci_95[0]}–${sHot.ci_95[1]}]`, p: sHot.p_value, sig: sHot.sig });
         }
-        const sCom = (expI1.somatic_selection_tests || []).find(t => t.label.includes('Commercial CC BY 4.0'));
+        const sCom = (expI1.somatic_selection_tests || []).find(x => x.label.includes('Commercial CC BY 4.0'));
         if (sCom) {
-          auditRows.push({ label: `[Exp. I-1 · 33 Cohortes MSK+TCGA] ${sCom.label}`, val: `${sCom.or}× [${sCom.ci_95[0]}–${sCom.ci_95[1]}]`, p: sCom.p_value, sig: sCom.sig });
+          auditRows.push({ label: `[Exp. I-1 · 33 MSK+TCGA ${tr('Cohorts', 'Cohortes')}] ${sCom.label}`, val: `${sCom.or}× [${sCom.ci_95[0]}–${sCom.ci_95[1]}]`, p: sCom.p_value, sig: sCom.sig });
         }
         const surv1 = (expI1.survival_tests || [])[0];
         if (surv1 && surv1.stratified_cox_adj_cancer_tmb && APP_MODE === 'academic') {
           const cx = surv1.stratified_cox_adj_cancer_tmb;
-          auditRows.push({ label: `[Exp. I-1 · Supervivencia Cox Estratificada 16.461 Pacientes] Fosfositio 3D vs Desordenado (adj. Cáncer+TMB)`, val: `HR ${cx.hr}× [${cx.ci_95[0]}–${cx.ci_95[1]}] (medOS ${surv1.km_and_logrank.median_os_case_mo} vs ${surv1.km_and_logrank.median_os_ctrl_mo}m)`, p: cx.cox_p, sig: cx.sig });
+          auditRows.push({ label: `[Exp. I-1 · ${tr('Stratified Cox OS 16,461 Patients', 'Supervivencia Cox Estratificada 16.461 Pacientes')}] ${tr('3D Phosphosite vs Disordered (adj. Cancer+TMB)', 'Fosfositio 3D vs Desordenado (adj. Cáncer+TMB)')}`, val: `HR ${cx.hr}× [${cx.ci_95[0]}–${cx.ci_95[1]}] (medOS ${surv1.km_and_logrank.median_os_case_mo} vs ${surv1.km_and_logrank.median_os_ctrl_mo}m)`, p: cx.cox_p, sig: cx.sig });
         }
         const surv4 = (expI1.survival_tests || [])[3];
         if (surv4 && surv4.stratified_cox_adj_cancer_tmb) {
           const cx4 = surv4.stratified_cox_adj_cancer_tmb;
-          auditRows.push({ label: `[Exp. I-1 · Supervivencia Comercial CC0] Interfaces 3D PDBe-KB vs Desordenado (adj. Cáncer+TMB)`, val: `HR ${cx4.hr}× [${cx4.ci_95[0]}–${cx4.ci_95[1]}]`, p: cx4.cox_p, sig: cx4.sig });
+          auditRows.push({ label: `[Exp. I-1 · ${tr('Commercial CC0 Survival', 'Supervivencia Comercial CC0')}] ${tr('3D PDBe-KB Interfaces vs Disordered (adj. Cancer+TMB)', 'Interfaces 3D PDBe-KB vs Desordenado (adj. Cáncer+TMB)')}`, val: `HR ${cx4.hr}× [${cx4.ci_95[0]}–${cx4.ci_95[1]}]`, p: cx4.cox_p, sig: cx4.sig });
         }
       }
       const expI2 = EXPERIMENTS_DATA.experiment_i2_ptm_crosstalk;
@@ -1558,34 +1815,39 @@
 
       if (expB && expB.wetlab_confirmed_am_blindspot_vus) {
         if (APP_MODE === 'commercial') {
-          document.getElementById('mave-heading').textContent = 'Experimento B: Validación Wet-Lab MaveDB (Modo Comercial CC0)';
+          document.getElementById('mave-heading').textContent = tr(
+            'Experiment B: MaveDB Wet-Lab Validation (Commercial CC0 Mode)',
+            'Experimento B: Validación Wet-Lab MaveDB (Modo Comercial CC0)'
+          );
           document.getElementById('mave-tbody').innerHTML = `
             <tr><td colspan="5" class="py-4 text-xs text-slate-300">
-              En <strong>Modo Comercial</strong> se ocultan los puntajes de comparación con AlphaMissense (<code>CC BY-NC 4.0</code>).
-              Las mediciones experimentales de laboratorio húmedo de <strong>MaveDB (CC0 / PS3)</strong> siguen 100% activas para todas las variantes en el Analizador BYOD (Pestaña 1). Cambia a <em>Modo Académico</em> para inspeccionar los 31 rescates frente a AlphaMissense.
+              ${tr(
+                'In <strong>Commercial Mode</strong>, AlphaMissense comparison scores (<code>CC BY-NC 4.0</code>) are strictly hidden. Published wet-lab <strong>MaveDB (CC0 / PS3)</strong> assays remain 100% active for every variant in the Live BYOD Analyzer (Tab 1). Switch to <em>Academic Mode</em> to inspect the 31 AlphaMissense-blindspot rescues.',
+                'En <strong>Modo Comercial</strong> se ocultan los puntajes de comparación con AlphaMissense (<code>CC BY-NC 4.0</code>). Las mediciones experimentales de laboratorio húmedo de <strong>MaveDB (CC0 / PS3)</strong> siguen 100% activas para todas las variantes en el Analizador BYOD (Pestaña 1). Cambia a <em>Modo Académico</em> para inspeccionar los 31 rescates frente a AlphaMissense.'
+              )}
             </td></tr>`;
         } else {
           const list = expB.wetlab_confirmed_am_blindspot_vus;
-          document.getElementById('mave-heading').textContent = `Experimento B: ${list.length} VUS Rescatadas Frente a AlphaMissense y Confirmadas en MaveDB`;
+          document.getElementById('mave-heading').textContent = tr(
+            `Experiment B: ${list.length} AlphaMissense-Blindspot VUS Confirmed in MaveDB Wet-Lab Assays`,
+            `Experimento B: ${list.length} VUS Rescatadas Frente a AlphaMissense y Confirmadas en MaveDB`
+          );
           document.getElementById('mave-tbody').innerHTML = list.map(r => `
             <tr class="hover:bg-slate-800/50">
               <td class="py-2 pr-2 font-bold text-white">${escHtml(r.gene)} <span class="font-mono text-sky-400">${escHtml(r.variant)}</span></td>
               <td class="py-2 px-2">${escHtml(r.impact)} · <span class="font-mono">${escHtml(r.site)} (${escHtml(r.kinase || 'pY')})</span></td>
               <td class="py-2 px-2 font-mono text-amber-300">${escHtml(r.am)} (${escHtml(r.am_class)})</td>
               <td class="py-2 px-2 font-mono font-bold text-rose-400">${escHtml(r.mave_score)} <span class="text-[10px] text-slate-400">(P=${escHtml(r.path_median)}, B=${escHtml(r.ben_median)})</span></td>
-              <td class="py-2 pl-2"><button onclick="sendToLive3D('${escHtml(r.gene)}', '${escHtml(r.variant)}')" class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-600 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 font-semibold">Ver 3D</button></td>
+              <td class="py-2 pl-2"><button onclick="sendToLive3D('${escHtml(r.gene)}', '${escHtml(r.variant)}')" class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-600 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 font-semibold">${tr('View 3D', 'Ver 3D')}</button></td>
             </tr>
           `).join('');
         }
       }
     }
 
-    // Boot with URL Deep-Linking (?gene=ERBB2&var=R816H&mode=academic&lang=en or ?tab=explorer&gene=STK11)
+    // Boot in English by default (unless ?lang=es is explicitly requested); users can toggle ES/EN anytime with 1 click
     const _qp = new URLSearchParams(window.location.search);
-    const _savedLang = (() => { try { return localStorage.getItem('kinome_lang'); } catch (_) { return null; } })();
-    const _initLang = (_qp.get('lang') === 'en' || _qp.get('lang') === 'es')
-      ? _qp.get('lang')
-      : (_savedLang || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en'));
+    const _initLang = (_qp.get('lang') === 'es') ? 'es' : 'en';
     const _initMode = (_qp.get('mode') === 'commercial' || _qp.get('mode') === 'academic') ? _qp.get('mode') : 'academic';
     const _initTab = _qp.get('tab') || 'byod';
     setLang(_initLang);

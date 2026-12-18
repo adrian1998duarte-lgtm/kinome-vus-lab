@@ -59,8 +59,11 @@ def _fetch_gene_somatic_counts_uncached(g: str, db_path: Path) -> dict[str, Any]
 
     try:
         r_gene = requests.get(f"https://www.cbioportal.org/api/genes/{g}", headers=HEADERS, timeout=12)
-        if r_gene.status_code != 200:
+        if r_gene.status_code == 404:
             cache_set(db_path, "cbioportal_msk_gene", g, out)
+            return out
+        if r_gene.status_code != 200:
+            # Transient 429/5xx error: return empty without poisoning cache
             return out
         eid = r_gene.json().get("entrezGeneId")
         if not eid:
@@ -75,20 +78,22 @@ def _fetch_gene_somatic_counts_uncached(g: str, db_path: Path) -> dict[str, Any]
             headers={**HEADERS, "Content-Type": "application/json"},
             timeout=20,
         )
-        if r_mut.status_code == 200:
-            rows = r_mut.json()
-            out["gene_total_mutations"] = len(rows)
-            var_c = Counter()
-            pos_c = Counter()
-            for row in rows:
-                pc = str(row.get("proteinChange") or "").strip().upper()
-                if pc:
-                    var_c[pc] += 1
-                ps = row.get("proteinPosStart")
-                if isinstance(ps, int) and ps > 0:
-                    pos_c[str(ps)] += 1
-            out["variant_counts"] = dict(var_c)
-            out["position_counts"] = dict(pos_c)
+        if r_mut.status_code != 200:
+            # Transient error on mutations fetch: never poison cache with 0 mutations
+            return out
+        rows = r_mut.json()
+        out["gene_total_mutations"] = len(rows)
+        var_c = Counter()
+        pos_c = Counter()
+        for row in rows:
+            pc = str(row.get("proteinChange") or "").strip().upper()
+            if pc:
+                var_c[pc] += 1
+            ps = row.get("proteinPosStart")
+            if isinstance(ps, int) and ps > 0:
+                pos_c[str(ps)] += 1
+        out["variant_counts"] = dict(var_c)
+        out["position_counts"] = dict(pos_c)
     except Exception:
         # Don't poison cache on transient network timeout
         return out

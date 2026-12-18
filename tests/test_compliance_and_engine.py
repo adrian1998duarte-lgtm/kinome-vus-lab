@@ -174,6 +174,11 @@ def test_sqlite_wal_cache_concurrency_and_ttl():
 
             with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
                 assert all(pool.map(worker, range(40)))
+
+            # Verify generation-safe reconnect across threads after close_cache_connections
+            close_cache_connections(db)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                assert all(pool.map(worker, range(12)))
         finally:
             close_cache_connections(db)
 
@@ -262,6 +267,8 @@ def test_fastapi_endpoints_and_commercial_isolation():
     # Health, Home, Preprint PDF, Overview, Audit, Experiments, SVG Figures
     r_home = CLIENT.get("/")
     assert r_home.status_code == 200 and "Kinome-VUS Web Platform v2.2" in r_home.text
+    assert '<html lang="en">' in r_home.text and "let APP_LANG = 'en';" in r_home.text
+    assert "const _initLang = (_qp.get('lang') === 'es') ? 'es' : 'en';" in r_home.text
     assert "data-i18n=" in r_home.text and "setLang(" in r_home.text
     assert "renderLollipopSvg" in r_home.text and "toggle3DLayer" in r_home.text
 
@@ -357,6 +364,7 @@ def test_fastapi_endpoints_and_commercial_isolation():
     r_bz = CLIENT.get("/api/export/boltz?gene=CDKN1B&variant=Y89D&mode=commercial&phosphosite_pos=89&state=wt")
     assert r_bz.status_code == 200 and "ccd: PTR" in r_bz.text and "version: 1" in r_bz.text
     assert CLIENT.get("/api/export/af3?gene=TP53&variant=INVALID").status_code == 400
+    assert CLIENT.get("/api/export/af3?gene=STK11&variant=S307S").status_code == 400
 
     # Path traversal / non-SVG rejection
     assert CLIENT.get("/figures/app.py").status_code == 400

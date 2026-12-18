@@ -18,14 +18,17 @@ from typing import Any
 _LOCAL = threading.local()
 _INIT_LOCK = threading.Lock()
 _INITIALIZED_PATHS: set[str] = set()
+_PATH_GEN: dict[str, int] = {}
 _ALL_CONNS: list[tuple[str, sqlite3.Connection]] = []
 
 
 def _get_conn(db_path: Path) -> sqlite3.Connection:
     key = str(db_path.resolve())
-    conns: dict[str, sqlite3.Connection] = getattr(_LOCAL, "conns", {})
-    if key in conns and key in _INITIALIZED_PATHS:
-        return conns[key]
+    cur_gen = _PATH_GEN.get(key, 0)
+    conns: dict[str, tuple[int, sqlite3.Connection]] = getattr(_LOCAL, "conns", {})
+    cached_entry = conns.get(key)
+    if cached_entry is not None and cached_entry[0] == cur_gen and key in _INITIALIZED_PATHS:
+        return cached_entry[1]
 
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(key, timeout=30.0, check_same_thread=False)
@@ -47,9 +50,10 @@ def _get_conn(db_path: Path) -> sqlite3.Connection:
             )
             conn.commit()
             _INITIALIZED_PATHS.add(key)
+        cur_gen = _PATH_GEN.get(key, 0)
         _ALL_CONNS.append((key, conn))
 
-    conns[key] = conn
+    conns[key] = (cur_gen, conn)
     _LOCAL.conns = conns
     return conn
 
@@ -59,6 +63,7 @@ def close_cache_connections(db_path: Path | None = None) -> None:
     target_key = str(db_path.resolve()) if db_path is not None else None
     with _INIT_LOCK:
         remaining: list[tuple[str, sqlite3.Connection]] = []
+        closed_keys: set[str] = set()
         for k, conn in _ALL_CONNS:
             if target_key is None or k == target_key:
                 try:
@@ -66,10 +71,15 @@ def close_cache_connections(db_path: Path | None = None) -> None:
                 except Exception:
                     pass
                 _INITIALIZED_PATHS.discard(k)
+                closed_keys.add(k)
             else:
                 remaining.append((k, conn))
+        if target_key is not None:
+            closed_keys.add(target_key)
+        for k in closed_keys:
+            _PATH_GEN[k] = _PATH_GEN.get(k, 0) + 1
         _ALL_CONNS[:] = remaining
-    conns: dict[str, sqlite3.Connection] = getattr(_LOCAL, "conns", {})
+    conns: dict[str, tuple[int, sqlite3.Connection]] = getattr(_LOCAL, "conns", {})
     if target_key is None:
         conns.clear()
     else:

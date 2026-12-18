@@ -71,6 +71,8 @@ def fetch_pdbe_kb_3d_sites(uniprot_acc: str, db_path: Path | None = None) -> dic
     cofactor_pockets: dict[int, list[dict[str, str]]] = {}
     pdb_entries_seen: set[str] = set()
     has_data = False
+    if_ok = False
+    lig_ok = False
 
     # 1. Experimental 3D Protein-Protein Interfaces
     try:
@@ -79,6 +81,8 @@ def fetch_pdbe_kb_3d_sites(uniprot_acc: str, db_path: Path | None = None) -> dic
             headers=HEADERS,
             timeout=15,
         )
+        if r_if.status_code in (200, 404):
+            if_ok = True
         if r_if.status_code == 200:
             payload = r_if.json().get(acc, {})
             for partner in payload.get("data", []):
@@ -122,6 +126,8 @@ def fetch_pdbe_kb_3d_sites(uniprot_acc: str, db_path: Path | None = None) -> dic
             headers=HEADERS,
             timeout=15,
         )
+        if r_lig.status_code in (200, 404):
+            lig_ok = True
         if r_lig.status_code == 200:
             payload = r_lig.json().get(acc, {})
             for lig in payload.get("data", []):
@@ -169,7 +175,7 @@ def fetch_pdbe_kb_3d_sites(uniprot_acc: str, db_path: Path | None = None) -> dic
         "drug_pocket_positions": {str(k): v[:6] for k, v in drug_pockets.items()},
         "cofactor_pocket_positions": {str(k): v[:6] for k, v in cofactor_pockets.items()},
     }
-    if db_path is not None:
+    if db_path is not None and if_ok and lig_ok:
         cache_set(db_path, "pdbe_kb_v1", acc, result)
     return result
 

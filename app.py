@@ -1,10 +1,11 @@
-"""Kinome-VUS Web Platform v1.1 — FastAPI Backend (Dual Commercial / Academic Architecture).
+"""Kinome-VUS Web Platform v2.2 — FastAPI Backend (Dual Commercial / Academic Architecture).
 
-Features in v1.1:
+Features in v2.2:
+- 20,000-Gene Proteome-Wide Interactive 2D Lollipop Explorer (`GET /api/gene/{symbol}`) + Direct Preprint PDF (`GET /preprint`)
 - Live 3D structure serving with automatic RCSB PDB / PDBe Cryo-EM & X-Ray fallback for giant >2,700 aa proteins (ATM, NF1, BRCA2, APC)
-- Durham 3D Surface Exposure (NV / CN_10A), MaveDB Wet-Lab Validation (PS3), cBioPortal Somatic Tumors & Commercial MIT Delta-Motif
-- Parallel batch analysis up to 500 variants (.vcf hg38/hg19, .csv, or pasted text) with SQLite WAL persistent cache
-- Publication-grade vector SVG figures & full Reviewer #2 / Experiment A / Experiment B endpoints
+- Durham 3D Surface Exposure (NV / CN_10A), WT vs. Mutant Biophysics (MIT), PDBe-KB 3D PPI/Drug Pockets (CC0), Calibrated Bayesian ACMG v2.0, MaveDB Wet-Lab Validation (PS3), cBioPortal Somatic Tumors & Commercial MIT Delta-Motif
+- 1-Click AlphaFold 3 Server JSON & Boltz-1 YAML complex exports + Parallel batch analysis up to 500 variants (.vcf hg38/hg19, .csv, or pasted text) with SQLite WAL persistent cache
+- Publication-grade vector SVG figures & full Reviewer #2 / Experiments A–I endpoints
 """
 
 from __future__ import annotations
@@ -255,8 +256,14 @@ def api_structure(
         raise HTTPException(status_code=400, detail=f"Invalid UniProt accession format: '{acc}'.")
     try:
         up = fetch_uniprot_protein(acc, RAW_DIR)
+    except requests.HTTPError as exc:
+        code = exc.response.status_code if exc.response is not None else 502
+        status = 404 if code == 404 else 502
+        raise HTTPException(status_code=status, detail=f"UniProt lookup failed for '{acc}' ({exc}).") from exc
+    except requests.RequestException as exc:
+        raise HTTPException(status_code=502, detail=f"Upstream UniProt API unreachable ({exc}).") from exc
     except Exception as exc:
-        raise HTTPException(status_code=404, detail=f"UniProt accession '{acc}' not found or unreachable ({exc}).") from exc
+        raise HTTPException(status_code=404, detail=f"UniProt accession '{acc}' not found ({exc}).") from exc
 
     struct = fetch_best_3d_structure(acc, RAW_DIR, target_pos=pos, canonical_seq=up["sequence"])
     if not struct["has_3d"] or not struct["pdb_text"]:
@@ -356,6 +363,8 @@ def api_export_af3(
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except requests.RequestException as exc:
+        raise HTTPException(status_code=502, detail=f"Upstream UniProt/PDBe API error: {exc}") from exc
     payload = json.dumps(bundle["alphafold3_server_json"], indent=2)
     fname = f"{bundle['filename_stem']}_AlphaFold3.json"
     return Response(
@@ -382,6 +391,8 @@ def api_export_boltz(
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except requests.RequestException as exc:
+        raise HTTPException(status_code=502, detail=f"Upstream UniProt/PDBe API error: {exc}") from exc
     yaml_txt = bundle["boltz1_wt_yaml"] if state == "wt" else bundle["boltz1_mut_yaml"]
     fname = f"{bundle['filename_stem']}_Boltz1_{state.upper()}.yaml"
     return Response(

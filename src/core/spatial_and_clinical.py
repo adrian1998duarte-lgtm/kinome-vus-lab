@@ -1,4 +1,4 @@
-"""3D Spatial Phosphosite Engine, Surface Exposure Physics & Commercial-Safe Clinical Clients (v1.1).
+"""3D Spatial Phosphosite Engine, Surface Exposure Physics & Commercial-Safe Clinical Clients (v2.2).
 
 100% Commercial-Safe data sources:
 - UniProtKB REST API (CC BY 4.0): canonical gene resolution & Ser/Thr/Tyr (pY) sites
@@ -122,8 +122,10 @@ def _fetch_pdbe_best_structures(uniprot: str, cache_dir: Path) -> list[dict[str,
         return cached
     try:
         r = requests.get(f"https://www.ebi.ac.uk/pdbe/api/mappings/best_structures/{uniprot}", headers=HEADERS, timeout=15)
-        if r.status_code != 200:
+        if r.status_code == 404:
             cache_set(db, "pdbe_best", uniprot, [])
+            return []
+        if r.status_code != 200:
             return []
         rows = r.json().get(uniprot, [])[:25]
         cache_set(db, "pdbe_best", uniprot, rows)

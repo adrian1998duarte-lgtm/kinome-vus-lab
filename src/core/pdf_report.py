@@ -1,4 +1,4 @@
-"""Fast, Render-safe PDF Variant Prioritization Report Generator (Kinome-VUS Lab v1.2).
+"""Fast, Render-safe PDF Variant Prioritization Report Generator (Kinome-VUS Lab v2.2).
 
 Generates clean, publication/research-grade multi-page PDF summaries from live batch
 or single-variant analysis outputs, enforcing strict dual-license isolation:
@@ -58,7 +58,7 @@ class _KinomeReportPDF(FPDF):
         self.set_xy(12, 4.5)
         self.set_font("Helvetica", "B", 13)
         self.set_text_color(255, 255, 255)
-        self.cell(125, 6, "Kinome-VUS Lab v1.3 - 3D Proteogenomics Report", ln=0)
+        self.cell(125, 6, "Kinome-VUS Lab v2.2 - 3D Proteogenomics Report", ln=0)
 
         self.set_font("Helvetica", "B", 8)
         badge = "COMMERCIAL-SAFE (CC BY 4.0 / CC0 / MIT)" if self.mode == "commercial" else "ACADEMIC MODE (INCLUDES CC BY-NC 4.0)"
@@ -285,15 +285,23 @@ def build_variant_report_pdf(payload: dict[str, Any], sample_label: str = "Live 
         # cBioPortal + Commercial Delta-Motif
         som = v.get("cbioportal_somatic") or {}
         dm = v.get("commercial_delta_motif") or {}
-        dm_txt = (
-            f"{dm.get('best_family')} WT={dm.get('wt_score')}->Mut={dm.get('mut_score')} (Delta={dm.get('delta'):+.2f}, {dm.get('effect')})"
-            if dm.get("best_family")
-            else "No strong Delta-Motif shift"
-        )
+        if dm.get("best_family") and dm.get("delta") is not None:
+            dm_txt = f"{dm.get('best_family')} WT={dm.get('wt_score')}->Mut={dm.get('mut_score')} (Delta={float(dm['delta']):+.2f}, {dm.get('effect')})"
+        else:
+            dm_txt = "No strong Delta-Motif shift"
         exact_n = int(som.get("exact_variant_tumors") or 0)
         lines.append(
             f"Somatic MSK-IMPACT: {exact_n} exact {'tumor' if exact_n == 1 else 'tumors'} ({som.get('same_codon_tumors', 0)} same codon)  |  MIT Delta-Motif: {dm_txt}"
         )
+
+        # WT vs. Mutant Biophysics (MIT Commercial-Safe)
+        bio = v.get("biophysics") or {}
+        if bio.get("delta_charge") is not None:
+            bio_alerts = "; ".join((bio.get("biophysical_alerts") or [])[:2]) or "Moderate physicochemical shift"
+            lines.append(
+                f"Biophysics (MIT): Charge {bio.get('charge_wt')}->{bio.get('charge_mut')} (dQ={float(bio['delta_charge']):+.1f}) | "
+                f"KD d={float(bio.get('delta_kd') or 0):+.1f} | Vol d={float(bio.get('delta_volume_a3') or 0):+.1f} A^3 | {bio_alerts}"
+            )
 
         # PDBe-KB Experimental 3D PPI / Drug Pocket + Kinome-VUS v2.0 Calibrated Bayesian OddsPath
         pk = v.get("pdbe_kb_3d") or {}
@@ -304,10 +312,14 @@ def build_variant_report_pdf(payload: dict[str, Any], sample_label: str = "Live 
                 f"PDBe-KB 3D Complex (CC0): PPI={', '.join(ppi_n) if ppi_n else 'None'}  |  Drug/ATP Pocket={', '.join(drg_n) if drg_n else 'None'}"
             )
         cv2 = v.get("calibrated_v2") or {}
-        if cv2.get("p_pathogenic") is not None:
+        cv2_allowed = (mode == "academic") or ("COMMERCIAL" in str(cv2.get("license_tier") or "").upper())
+        if cv2_allowed and cv2.get("p_pathogenic") is not None and cv2.get("lr_plus") is not None:
             ci = cv2.get("lr_ci95") or [1.0, 1.0]
+            ci_lo = float(ci[0]) if len(ci) >= 1 and ci[0] is not None else 1.0
+            ci_hi = float(ci[1]) if len(ci) >= 2 and ci[1] is not None else 1.0
+            b_pts = int(cv2.get("bayesian_points") or 0)
             lines.append(
-                f"Kinome-VUS v2.0 Calibrated Bayesian Score: P(Path)={cv2['p_pathogenic']:.3f} | LR+={cv2['lr_plus']:.2f} [95% CI {ci[0]:.2f}-{ci[1]:.2f}] -> {cv2['acmg_bayesian_tier']} ({cv2['bayesian_points']:+d} pts)"
+                f"Kinome-VUS v2.0 Calibrated Bayesian Score: P(Path)={float(cv2['p_pathogenic']):.3f} | LR+={float(cv2['lr_plus']):.2f} [95% CI {ci_lo:.2f}-{ci_hi:.2f}] -> {cv2.get('acmg_bayesian_tier', 'Indeterminate')} ({b_pts:+d} pts)"
             )
 
         # ClinVar / gnomAD / CIViC / Drugs

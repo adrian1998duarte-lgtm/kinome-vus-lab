@@ -1,4 +1,4 @@
-"""Live BYOD Variant Analyzer v1.1 supporting ANY human gene (including >2,700 aa giant proteins via PDBe/RCSB 3D fallback).
+"""Live BYOD Variant Analyzer v2.2 supporting ANY human gene (including >2,700 aa giant proteins via PDBe/RCSB 3D fallback).
 
 Combines:
 - Canonical UniProtKB sequence verification + Ser/Thr/Tyr (pY) phosphosites (CC BY 4.0)
@@ -24,6 +24,7 @@ from src.core.cbioportal_client import lookup_somatic_tumor_recurrence
 from src.core.clients_commercial import fetch_alphafold_plddt, fetch_uniprot_protein
 from src.core.commercial_motif_predictor import compute_commercial_delta_motif
 from src.core.gene_panel import ONCOLOGY_PANEL
+from src.core.gene_panel_replication_50 import REPLICATION_PANEL_50
 from src.core.mavedb_client import lookup_mavedb_wetlab
 from src.core.pdbe_kb_client import fetch_pdbe_kb_3d_sites, lookup_pdbe_kb_residue_context
 from src.core.spatial_and_clinical import (
@@ -40,7 +41,7 @@ from src.core.spatial_and_clinical import (
     resolve_gene_to_uniprot,
 )
 
-KNOWN_PANEL_MAP = {item["gene"].upper(): item for item in ONCOLOGY_PANEL}
+KNOWN_PANEL_MAP = {item["gene"].upper(): item for item in (ONCOLOGY_PANEL + REPLICATION_PANEL_50)}
 VAR_1LETTER_RE = re.compile(r"^(?:p\.)?([ACDEFGHIKLMNPQRSTVWY])(\d+)([ACDEFGHIKLMNPQRSTVWY])$", re.IGNORECASE)
 VAR_3LETTER_RE = re.compile(r"^(?:p\.)?([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})$")
 
