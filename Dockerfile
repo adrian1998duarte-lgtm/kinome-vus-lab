@@ -13,6 +13,7 @@ COPY app.py run_pipeline.py LICENSE CITATION.cff README.md PAPER_DRAFT_PREPRINT.
 COPY src ./src
 COPY web ./web
 COPY figures ./figures
+COPY manuscript ./manuscript
 COPY scripts ./scripts
 COPY data/processed ./data/processed
 COPY tests ./tests
