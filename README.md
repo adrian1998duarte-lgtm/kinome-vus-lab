@@ -1,4 +1,4 @@
-# Kinome-VUS Lab v2.1: 3D Structural Proteogenomics, Clinical Survival (>16k Patients), Multi-PTM Crosstalk, Bayesian ACMG & 1-Click AF3/Boltz Platform
+# Kinome-VUS Lab v2.2: 20k-Gene Proteome Explorer, Interactive 2D/3D Structural Proteogenomics, Clinical Survival (>16k Patients), Multi-PTM Crosstalk, Bayesian ACMG & Bilingual Web Platform
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25112187.svg)](https://doi.org/10.5281/zenodo.25112187)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -15,6 +15,9 @@ An open-science computational platform and interactive 3D web server built to pr
 - **Zero-Leakage Calibrated Bayesian ACMG/AMP Engine (`Kinome-VUS Score v2.0`):** Pure-NumPy `< 0.2 ms` calibrated probability & ClinGen/Pejaver (*AJHG* 2022) Bayesian `OddsPath / LR+` scorer (`PP3_Strong` to `BP4_Moderate`) with strict dual-license isolation (**Commercial-Safe AUROC `0.835` CV / `0.810` External-50, `PP3_Strong LR+ = 55.6×`**; **Academic Orthogonal Fusion AUROC `0.939`, ECE `0.0078`, `+0.032 PR-AUC` on AlphaMissense blindspots**).
 - **1-Click AlphaFold 3 Server JSON & Boltz-1 YAML Complex Export (`GET /api/export/af3` & `/api/export/boltz`):** Generates drag-and-drop 3-state complexes (`WT Unphosphorylated`, `WT Phosphorylated CCD_SEP/TPO/PTR`, and `Patient Mutant`) paired with biological PDBe-KB PPI partners or cognate kinases, plus **shareable permanent variant URLs** and **3D PNG capture**.
 - **Open Falsifiable Conjectures Catalog (`GET /api/conjectures` & Tab 5):** **32 structured hypothesis cards (`KVC-001`–`KVC-032`)** pairing 3D surface evidence, PDBe-KB PPI/drug pockets, Multi-PTM Ac-K crosstalk, calibrated Bayesian `LR+`, MSK-IMPACT somatic tumor counts, **NCI CPTAC / EMBL-EBI PRIDE real tumor LC-MS/MS**, MaveDB `PS3` status, explicit wet-lab protocols, and 1-click AF3/Boltz downloads.
+- **20,000-Gene Proteome-Wide Explorer & Interactive 2D SVG Lollipop Plot (`GET /api/gene/{symbol}` & Tab 2):** Enter ANY reviewed human Swiss-Prot gene (`ERBB2`, `STK11`, `TP53`, `CDKN1B`, `IDH1`, `SCN1A`, etc.) to visualize UniProt domains, AlphaFold `pLDDT` curve, high-confidence phosphosites, CPTAC `Ac-K` sites, PDBe-KB PPI/Drug spans, and clickable ClinVar missense lollipops that jump directly into 3D inspection.
+- **PyMOL-Grade Interactive 3D Layer Toolbar (`3Dmol.js`) & WT vs. Mutant Biophysics Comparator (`src/core/biophysics.py`):** Toggle `3D Surface`, `3D PPI`, `Drug/ATP`, `8 Å Atomic Pocket`, `Spin 360°`, `PNG 3D`, and `Recenter` live without reloading PDB files, paired with physiological `pH 7.4` charge (`Δq`), Kyte–Doolittle hydropathy (`ΔKD`), Zamyatnin volume (`ΔÅ³`), mechanistic alerts, and `< 5.5 Å` 3D neighbor shell.
+- **Instant Bilingual `EN / ES` Interface & Direct Preprint Route (`GET /preprint`):** Full English / Spanish UI switcher (`?lang=en` / `?lang=es`, `localStorage`, browser auto-detection) with one-click header access to the embedded Preprint PDF v2.1, Zenodo DOI, and OpenAPI docs.
 - **One-Click Dual-License PDF Reports** (`POST /api/report/pdf`) + **Submission-Ready Academic Preprint PDF v2.1** ([`manuscript/Kinome_VUS_Lab_Preprint_v2_1.pdf`](manuscript/Kinome_VUS_Lab_Preprint_v2_1.pdf), 7 SVG Figures, 6 Tables, Author ORCID `0009-0007-2231-996X`) & Community Launch Kit ([`outreach/LAUNCH_AND_COLLABORATION_KIT.md`](outreach/LAUNCH_AND_COLLABORATION_KIT.md))
 - **Real Patient Somatic Tumor Recurrence (`cBioPortal MSK-IMPACT`, 10,945 tumors)** + **Commercial-Safe (`MIT`) Quantitative `Δ-Motif` Predictor** across 8 Ser/Thr & Tyrosine kinase families
 - **Live Clinical & Therapeutic Enrichment** (`ClinVar`, `gnomAD AF`, `CIViC v2`, `Open Targets v4`) + parallel batch `.vcf` (`hg38`/`hg19`) / `.csv` analysis up to **500 variants** backed by a thread-safe SQLite WAL cache.
@@ -43,7 +46,7 @@ Seven publication-grade vector SVG figures (`fig1`–`fig7`) are included in [`f
 
 ## Quickstart
 ```powershell
-# 1. Run full v1.1 automated unit, compliance, 3D & FastAPI test suite
+# 1. Run full v2.2 automated unit, compliance, 20k-gene explorer, biophysics, 3D & FastAPI test suite
 .\.venv\Scripts\python.exe tests\test_compliance_and_engine.py
 
 # 2. Launch interactive 3D web platform (http://127.0.0.1:8780)

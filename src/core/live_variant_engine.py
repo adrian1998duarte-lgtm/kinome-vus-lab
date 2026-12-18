@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from src.core.analyzer import _classify_motif_disruption, _compute_priority_score, _get_domain_context, build_unified_phosphosites
+from src.core.biophysics import compute_wt_vs_mut_biophysics
 from src.core.calibrated_scorer_v2 import predict_calibrated_v2
 from src.core.cbioportal_client import lookup_somatic_tumor_recurrence
 from src.core.clients_commercial import fetch_alphafold_plddt, fetch_uniprot_protein
@@ -239,6 +240,7 @@ def analyze_user_variants(
             best_delta = pos - nearest_lr["site_pos"]
 
         denovo = detect_denovo_phosphosite(pos, ref, alt, seq)
+        biophysics = compute_wt_vs_mut_biophysics(ref, alt, pos, seq, coords=coords, neighbor_radius=5.5)
 
         # Commercial-Safe MIT Quantitative Delta-Motif Score (Ser/Thr + Tyrosine!)
         delta_motif = compute_commercial_delta_motif(
@@ -414,6 +416,7 @@ def analyze_user_variants(
             "mavedb_wetlab": mavedb,
             "cbioportal_somatic": somatic,
             "pdbe_kb_3d": pdbe_ctx,
+            "biophysics": biophysics,
             "calibrated_v2": calibrated_v2,
             "drug_context": drugs_target,
             "acmg_research_tags": acmg_tags,
@@ -435,7 +438,7 @@ def analyze_user_variants(
     results.sort(key=lambda x: x["priority_score"], reverse=True)
     return {
         "mode": mode,
-        "version": "2.1.0",
+        "version": "2.2.0",
         "license_notice": (
             "ACADEMIC RESEARCH MODE — Includes AlphaFold Kinome & AlphaMissense (CC BY-NC 4.0, Non-Commercial Only) + Calibrated Bayesian OddsPath v2.0 + PDBe-KB 3D PPI/Drug."
             if mode == "academic"

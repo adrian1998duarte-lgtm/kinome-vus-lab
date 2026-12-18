@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kinome-VUS Web Platform v2.1 — Proteogenómica 3D, Supervivencia Clínica, Multi-PTM y Exportador AF3/Boltz</title>
+  <title>Kinome-VUS Web Platform v2.2 — 3D Structural Proteogenomics, 20k-Gene Lollipop &amp; Bayesian ACMG</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
   <style>
@@ -23,25 +23,31 @@
         <div>
           <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Kinome-VUS Web Platform v2.1 · 150 Genes · Supervivencia 16k+ Pacientes · Multi-PTM · AF3/Boltz · DOI 10.5281/zenodo.25112187</span>
+            <span data-i18n="kicker">Kinome-VUS Web Platform v2.2 · 20.000 Genes · Supervivencia 16k+ Pacientes · AF3/Boltz · DOI 10.5281/zenodo.25112187</span>
           </div>
-          <h1 class="text-2xl font-bold tracking-tight mt-1 text-white">
-            Proteogenómica Estructural 3D, Supervivencia Clínica y Modelado de Complejos VUS
+          <h1 data-i18n="hero_title" class="text-2xl font-bold tracking-tight mt-1 text-white">
+            Proteogenómica Estructural 3D, Explorador 20k Genes y Modelado de Complejos VUS
           </h1>
-          <p class="text-sm text-slate-400 mt-0.5">
-            3D AlphaFold v6 + Cryo-EM PDBe · PDBe-KB PPI/Fármacos · Score Bayesiano v2.0 (LR+) · Supervivencia MSK+TCGA · Crosstalk Ac-K · Exportador AlphaFold 3 / Boltz-1
+          <p data-i18n="hero_sub" class="text-sm text-slate-400 mt-0.5">
+            Visor 3D Pro (AlphaFold v6 + Cryo-EM PDBe) · Lollipop 2D · PDBe-KB PPI/Fármacos · Score Bayesiano v2.0 (LR+) · Supervivencia MSK+TCGA · Exportador AF3 / Boltz-1
           </p>
         </div>
 
-        <!-- Dual License Mode Switcher -->
+        <!-- Language + Dual License Mode Switchers -->
         <div class="flex flex-col items-end gap-1.5 no-print">
-          <div class="inline-flex rounded-xl bg-slate-950 border border-slate-800 p-1 text-xs font-semibold">
-            <button id="mode-btn-commercial" onclick="setAppMode('commercial')" class="px-3 py-1.5 rounded-lg transition-colors">
-              Modo Comercial (CC BY 4.0 / CC0 / MIT)
-            </button>
-            <button id="mode-btn-academic" onclick="setAppMode('academic')" class="px-3 py-1.5 rounded-lg transition-colors">
-              Modo Académico (Full Kinome NC)
-            </button>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <div class="inline-flex rounded-xl bg-slate-950 border border-slate-800 p-1 text-xs font-semibold">
+              <button id="lang-btn-es" onclick="setLang('es')" class="px-2.5 py-1.5 rounded-lg transition-colors">ES</button>
+              <button id="lang-btn-en" onclick="setLang('en')" class="px-2.5 py-1.5 rounded-lg transition-colors">EN</button>
+            </div>
+            <div class="inline-flex rounded-xl bg-slate-950 border border-slate-800 p-1 text-xs font-semibold">
+              <button id="mode-btn-commercial" onclick="setAppMode('commercial')" data-i18n="mode_com" class="px-3 py-1.5 rounded-lg transition-colors">
+                Modo Comercial (CC BY 4.0 / CC0 / MIT)
+              </button>
+              <button id="mode-btn-academic" onclick="setAppMode('academic')" data-i18n="mode_aca" class="px-3 py-1.5 rounded-lg transition-colors">
+                Modo Académico (Full Kinome NC)
+              </button>
+            </div>
           </div>
           <span id="license-pill" class="text-[11px] font-mono text-slate-400"></span>
         </div>
@@ -50,29 +56,38 @@
       <!-- Navigation Tabs -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800 no-print">
         <div class="flex flex-wrap gap-2 text-xs font-semibold">
-          <button id="tab-byod" onclick="switchTab('byod')" class="px-3.5 py-2 rounded-xl transition-colors">
+          <button id="tab-byod" onclick="switchTab('byod')" data-i18n="tab_byod" class="px-3.5 py-2 rounded-xl transition-colors">
             1. Analizador BYOD + Visor 3D
           </button>
-          <button id="tab-catalog" onclick="switchTab('catalog')" class="px-3.5 py-2 rounded-xl transition-colors">
-            2. Catálogo 100 Genes
+          <button id="tab-explorer" onclick="switchTab('explorer')" data-i18n="tab_explorer" class="px-3.5 py-2 rounded-xl transition-colors">
+            2. Explorador 20k Genes (Lollipop 2D)
           </button>
-          <button id="tab-stats" onclick="switchTab('stats')" class="px-3.5 py-2 rounded-xl transition-colors">
-            3. Validación, Superficie y MaveDB
+          <button id="tab-catalog" onclick="switchTab('catalog')" data-i18n="tab_catalog" class="px-3.5 py-2 rounded-xl transition-colors">
+            3. Catálogo 100 Genes
           </button>
-          <button id="tab-figures" onclick="switchTab('figures')" class="px-3.5 py-2 rounded-xl transition-colors">
-            4. Figuras de Publicación (SVG)
+          <button id="tab-stats" onclick="switchTab('stats')" data-i18n="tab_stats" class="px-3.5 py-2 rounded-xl transition-colors">
+            4. Validación, Superficie y Supervivencia
           </button>
-          <button id="tab-conjectures" onclick="switchTab('conjectures')" class="px-3.5 py-2 rounded-xl transition-colors">
-            5. Conjeturas Abiertas (KVC)
+          <button id="tab-figures" onclick="switchTab('figures')" data-i18n="tab_figures" class="px-3.5 py-2 rounded-xl transition-colors">
+            5. Figuras SVG (7)
+          </button>
+          <button id="tab-conjectures" onclick="switchTab('conjectures')" data-i18n="tab_conjectures" class="px-3.5 py-2 rounded-xl transition-colors">
+            6. Conjeturas Abiertas (32)
           </button>
         </div>
-        <div class="flex items-center gap-2 text-xs">
-          <a id="btn-export-csv" href="/api/export/academic" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <a href="/preprint" target="_blank" rel="noopener noreferrer" data-i18n="btn_preprint" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-semibold border border-sky-700">
+            Preprint PDF v2.1
+          </a>
+          <a href="https://doi.org/10.5281/zenodo.25112187" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-mono font-semibold border border-slate-700">
+            Zenodo DOI
+          </a>
+          <a href="/docs" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700">
+            API Docs
+          </a>
+          <a id="btn-export-csv" href="/api/export/academic" data-i18n="btn_csv100" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700">
             CSV 100 Genes
           </a>
-          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700">
-            Imprimir / PDF
-          </button>
         </div>
       </div>
     </header>
@@ -150,16 +165,23 @@
             Ejecuta un análisis o elige un preset para cargar el modelo molecular 3D.
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-            <span id="mol-source-note">Arrastra para rotar · Rueda para zoom · AlphaFold DB v6 (CC BY 4.0) / RCSB PDB (CC0)</span>
-            <div class="flex items-center gap-2">
-              <button id="btn-png-3d" onclick="download3DPng()" class="hidden px-2.5 py-1 rounded-lg bg-emerald-900/70 border border-emerald-700 hover:bg-emerald-800 text-emerald-200 font-semibold">
-                Capturar PNG 3D
-              </button>
-              <button id="btn-zoom-site" onclick="recenter3D()" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">
-                Centrar en mutación
-              </button>
+          <!-- PyMOL-Grade Interactive 3D Layer Toolbar -->
+          <div id="mol-toolbar" class="hidden flex flex-wrap items-center justify-between gap-2 text-[11px] no-print">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="tog-surface" onclick="toggle3DLayer('surface')" data-i18n="t3d_surface" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 font-semibold">Superficie 3D</button>
+              <button id="tog-ppi" onclick="toggle3DLayer('ppi')" data-i18n="t3d_ppi" class="px-2.5 py-1 rounded-lg bg-violet-600/30 border border-violet-500 text-violet-200 font-semibold">PPI 3D</button>
+              <button id="tog-drug" onclick="toggle3DLayer('drug')" data-i18n="t3d_drug" class="px-2.5 py-1 rounded-lg bg-emerald-600/30 border border-emerald-500 text-emerald-200 font-semibold">Fármaco/ATP</button>
+              <button id="tog-pocket" onclick="toggle3DLayer('pocket')" data-i18n="t3d_pocket" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 font-semibold">Bolsillo 8 Å</button>
+              <button id="tog-spin" onclick="toggle3DLayer('spin')" data-i18n="t3d_spin" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 font-semibold">Girar 360°</button>
             </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-png-3d" onclick="download3DPng()" data-i18n="t3d_png" class="px-2.5 py-1 rounded-lg bg-emerald-900/70 border border-emerald-700 hover:bg-emerald-800 text-emerald-200 font-semibold">PNG 3D</button>
+              <button id="btn-zoom-site" onclick="recenter3D()" data-i18n="t3d_recenter" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Centrar</button>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-400">
+            <span id="mol-source-note">Arrastra para rotar · Rueda para zoom · AlphaFold DB v6 (CC BY 4.0) / RCSB PDB (CC0)</span>
           </div>
         </section>
       </div>
@@ -205,7 +227,70 @@
       </section>
     </main>
 
-    <!-- TAB 2: 100-GENE PRECOMPUTED CATALOG -->
+    <!-- TAB 2: PROTEOME-WIDE 20,000-GENE INTERACTIVE 2D LOLLIPOP EXPLORER -->
+    <section id="panel-explorer" class="hidden space-y-5">
+      <div class="card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div data-i18n="exp_kicker" class="text-xs font-semibold uppercase tracking-wider text-sky-400">Explorador de Proteoma Humano Completo · 20.000+ Genes Swiss-Prot</div>
+            <h2 data-i18n="exp_title" class="text-lg font-bold text-white mt-0.5">Mapa Lollipop 2D Interactivo: Dominios, pLDDT, Fosfositios, PPI/Fármacos y ClinVar</h2>
+            <p data-i18n="exp_sub" class="text-xs text-slate-400 mt-0.5">Escribe cualquier gen humano (ej. ERBB2, STK11, TP53, CDKN1B, IDH1, SCN1A) y haz clic en cualquier mutación del mapa 2D para abrir su estructura 3D.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="gene-search-input" type="text" value="ERBB2" placeholder="ERBB2, STK11, SCN1A..." onkeydown="if(event.key==='Enter') runGeneExplorer()" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-xs text-white uppercase w-44 focus:outline-none focus:border-sky-500" />
+            <button id="btn-gene-search" onclick="runGeneExplorer()" data-i18n="exp_btn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold">
+              Explorar Gen 2D
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span data-i18n="exp_quick" class="text-slate-400 mr-1">Ejemplos rápidos:</span>
+            <button onclick="quickExploreGene('ERBB2')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500 text-sky-300 font-mono">ERBB2</button>
+            <button onclick="quickExploreGene('STK11')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500 text-sky-300 font-mono">STK11</button>
+            <button onclick="quickExploreGene('TP53')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500 text-sky-300 font-mono">TP53</button>
+            <button onclick="quickExploreGene('CDKN1B')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500 text-sky-300 font-mono">CDKN1B</button>
+            <button onclick="quickExploreGene('IDH1')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500 text-sky-300 font-mono">IDH1</button>
+            <button onclick="quickExploreGene('EGFR')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500 text-sky-300 font-mono">EGFR</button>
+            <button onclick="quickExploreGene('VHL')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500 text-sky-300 font-mono">VHL</button>
+            <button onclick="quickExploreGene('BRAF')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500 text-sky-300 font-mono">BRAF</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+            <label class="flex items-center gap-1 cursor-pointer"><input id="lf-path" type="checkbox" checked onchange="renderLollipopSvg()" class="accent-rose-500" /><span class="text-rose-300">Pathogenic</span></label>
+            <label class="flex items-center gap-1 cursor-pointer"><input id="lf-vus" type="checkbox" checked onchange="renderLollipopSvg()" class="accent-amber-400" /><span class="text-amber-300">VUS</span></label>
+            <label class="flex items-center gap-1 cursor-pointer"><input id="lf-ben" type="checkbox" checked onchange="renderLollipopSvg()" class="accent-emerald-400" /><span class="text-emerald-300">Benign</span></label>
+            <label class="flex items-center gap-1 cursor-pointer"><input id="lf-func" type="checkbox" onchange="renderLollipopSvg()" class="accent-sky-400" /><span data-i18n="exp_func_only" class="text-sky-300">Solo Fosfo/PPI/Fármaco</span></label>
+          </div>
+        </div>
+
+        <div id="explorer-status" class="text-xs font-mono text-slate-400"></div>
+        <div id="explorer-kpis" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
+        <div id="lollipop-svg-wrap" class="rounded-xl bg-slate-950 border border-slate-800 p-3 overflow-x-auto">
+          <div class="text-xs text-slate-500 py-8 text-center">Selecciona o busca cualquier gen humano para generar el mapa Lollipop 2D interactivo.</div>
+        </div>
+
+        <div id="explorer-vus-wrap" class="hidden space-y-2">
+          <h3 data-i18n="exp_vus_tbl" class="text-sm font-bold text-white">VUS Priorizadas en Sitios 3D Funcionales (Fosfositios / Interfaces PPI / Bolsillos de Fármacos)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs min-w-[660px]">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400 uppercase">
+                  <th class="py-2 pr-2">Variante VUS</th>
+                  <th class="py-2 px-2">pLDDT</th>
+                  <th class="py-2 px-2">Señal Funcional 3D</th>
+                  <th class="py-2 px-2">AlphaMissense</th>
+                  <th class="py-2 pl-2">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="explorer-vus-tbody" class="divide-y divide-slate-800/80"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 100-GENE PRECOMPUTED CATALOG -->
     <section id="panel-catalog" class="hidden card rounded-2xl p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -380,14 +465,109 @@
 
   <script>
     let APP_MODE = 'academic';
+    let APP_LANG = 'es';
     let OVERVIEW_DATA = null;
     let EXPERIMENTS_DATA = null;
     let CONJECTURES_DATA = null;
     let CONJ_FILTER = 'ALL';
+    let EXPLORER_DATA = null;
     let LIVE_DATA = null;
     let SELECTED_VARIANT = null;
     let GL_VIEWER = null;
+    let LAST_3D_DATA = null;
+    let LAST_3D_VAR = null;
     let LAST_3D_FOCUS = null;
+    const VIEW3D_STATE = { surface: false, ppi: true, drug: true, pocket: false, spin: false };
+
+    const I18N = {
+      es: {
+        kicker: 'Kinome-VUS Web Platform v2.2 · 20.000 Genes · Supervivencia 16k+ Pacientes · AF3/Boltz · DOI 10.5281/zenodo.25112187',
+        hero_title: 'Proteogenómica Estructural 3D, Explorador 20k Genes y Modelado de Complejos VUS',
+        hero_sub: 'Visor 3D Pro (AlphaFold v6 + Cryo-EM PDBe) · Lollipop 2D · PDBe-KB PPI/Fármacos · Score Bayesiano v2.0 (LR+) · Supervivencia MSK+TCGA · Exportador AF3 / Boltz-1',
+        mode_com: 'Modo Comercial (CC BY 4.0 / CC0 / MIT)',
+        mode_aca: 'Modo Académico (Full Kinome NC)',
+        tab_byod: '1. Analizador BYOD + Visor 3D',
+        tab_explorer: '2. Explorador 20k Genes (Lollipop 2D)',
+        tab_catalog: '3. Catálogo 100 Genes',
+        tab_stats: '4. Validación, Superficie y Supervivencia',
+        tab_figures: '5. Figuras SVG (7)',
+        tab_conjectures: '6. Conjeturas Abiertas (32)',
+        btn_preprint: 'Preprint PDF v2.1',
+        btn_csv100: 'CSV 100 Genes',
+        t3d_surface: 'Superficie 3D',
+        t3d_ppi: 'PPI 3D',
+        t3d_drug: 'Fármaco/ATP',
+        t3d_pocket: 'Bolsillo 8 Å',
+        t3d_spin: 'Girar 360°',
+        t3d_png: 'PNG 3D',
+        t3d_recenter: 'Centrar',
+        exp_kicker: 'Explorador de Proteoma Humano Completo · 20.000+ Genes Swiss-Prot',
+        exp_title: 'Mapa Lollipop 2D Interactivo: Dominios, pLDDT, Fosfositios, PPI/Fármacos y ClinVar',
+        exp_sub: 'Escribe cualquier gen humano (ej. ERBB2, STK11, TP53, CDKN1B, IDH1, SCN1A) y haz clic en cualquier mutación del mapa 2D para abrir su estructura 3D.',
+        exp_btn: 'Explorar Gen 2D',
+        exp_quick: 'Ejemplos rápidos:',
+        exp_func_only: 'Solo Fosfo/PPI/Fármaco',
+        exp_vus_tbl: 'VUS Priorizadas en Sitios 3D Funcionales (Fosfositios / Interfaces PPI / Bolsillos de Fármacos)',
+      },
+      en: {
+        kicker: 'Kinome-VUS Web Platform v2.2 · 20,000 Human Genes · 16k+ Patient Survival · AF3/Boltz · DOI 10.5281/zenodo.25112187',
+        hero_title: '3D Structural Proteogenomics, 20k-Gene Explorer & Kinase-VUS Complex Modeling',
+        hero_sub: 'Pro 3D Viewer (AlphaFold v6 + Cryo-EM PDBe) · 2D Lollipop · PDBe-KB PPI/Drug Pockets · Calibrated Bayesian Score v2.0 (LR+) · MSK+TCGA Survival · AF3 / Boltz-1 Export',
+        mode_com: 'Commercial Mode (CC BY 4.0 / CC0 / MIT)',
+        mode_aca: 'Academic Mode (Full Kinome NC)',
+        tab_byod: '1. Live BYOD + 3D Viewer',
+        tab_explorer: '2. 20k-Gene Explorer (2D Lollipop)',
+        tab_catalog: '3. 100-Gene Catalog',
+        tab_stats: '4. Validation, Surface & Survival',
+        tab_figures: '5. SVG Figures (7)',
+        tab_conjectures: '6. Open Conjectures (32)',
+        btn_preprint: 'Preprint PDF v2.1',
+        btn_csv100: '100-Gene CSV',
+        t3d_surface: '3D Surface',
+        t3d_ppi: '3D PPI',
+        t3d_drug: 'Drug/ATP',
+        t3d_pocket: '8 Å Pocket',
+        t3d_spin: 'Spin 360°',
+        t3d_png: '3D PNG',
+        t3d_recenter: 'Recenter',
+        exp_kicker: 'Full Human Proteome Explorer · 20,000+ Reviewed Swiss-Prot Genes',
+        exp_title: 'Interactive 2D Protein Lollipop Map: Domains, pLDDT, Phosphosites, PPI/Drug Pockets & ClinVar',
+        exp_sub: 'Enter ANY human gene (e.g. ERBB2, STK11, TP53, CDKN1B, IDH1, SCN1A) and click any ClinVar lollipop on the 2D track to launch live 3D inspection.',
+        exp_btn: 'Explore 2D Gene',
+        exp_quick: 'Quick examples:',
+        exp_func_only: 'Phospho/PPI/Drug Only',
+        exp_vus_tbl: 'Prioritized Functional 3D VUS (Phosphosites / PPI Interfaces / Drug Pockets)',
+      }
+    };
+
+    function t(key) {
+      return (I18N[APP_LANG] && I18N[APP_LANG][key]) || I18N.es[key] || key;
+    }
+
+    function setLang(lang) {
+      APP_LANG = (lang === 'en') ? 'en' : 'es';
+      try { localStorage.setItem('kinome_lang', APP_LANG); } catch (_) {}
+      document.documentElement.lang = APP_LANG;
+      document.getElementById('lang-btn-es').className = APP_LANG === 'es'
+        ? 'px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white';
+      document.getElementById('lang-btn-en').className = APP_LANG === 'en'
+        ? 'px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (k) el.textContent = t(k);
+      });
+      // Update license pill in active language
+      document.getElementById('license-pill').textContent = APP_MODE === 'commercial'
+        ? (APP_LANG === 'en'
+            ? 'Compliance: 100% Commercial-Safe (UniProt CC BY 4.0 · AFDB/PDBe-KB CC0 · MIT Δ-Motif · MaveDB · cBioPortal · CIViC · Open Targets)'
+            : 'Cumplimiento: 100% Comercial (UniProt CC BY 4.0 · AFDB/PDBe-KB CC0 · MIT Δ-Motif · MaveDB · cBioPortal · CIViC · Open Targets)')
+        : (APP_LANG === 'en'
+            ? 'Compliance: Academic / Non-Commercial Research (adds AlphaFold Kinome & AlphaMissense CC BY-NC 4.0)'
+            : 'Cumplimiento: Uso Académico / No Comercial (añade AlphaFold Kinome & AlphaMissense CC BY-NC 4.0)');
+      if (EXPLORER_DATA) renderLollipopSvg();
+    }
 
     const PRESETS = {
       wetlab: "CHEK2 S435L\nPTEN Y336C\nPTEN S113R\nTP53 T140A\nMSH2 S168Y\nVHL S111I\nBRCA1 I68K",
@@ -424,15 +604,196 @@
       if (LIVE_DATA && LIVE_DATA.mode !== mode) {
         runLiveAnalysis();
       }
+      if (EXPLORER_DATA && EXPLORER_DATA.mode !== mode) {
+        runGeneExplorer();
+      }
+      setLang(APP_LANG);
     }
 
     function switchTab(tab) {
-      ['byod', 'catalog', 'stats', 'figures', 'conjectures'].forEach(t => {
+      ['byod', 'explorer', 'catalog', 'stats', 'figures', 'conjectures'].forEach(t => {
         document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('tab-' + t).className = t === tab
           ? 'px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 font-bold'
           : 'px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800';
       });
+      if (tab === 'explorer' && !EXPLORER_DATA) {
+        runGeneExplorer();
+      }
+    }
+
+    function quickExploreGene(sym) {
+      document.getElementById('gene-search-input').value = sym;
+      runGeneExplorer();
+    }
+
+    async function runGeneExplorer() {
+      const sym = (document.getElementById('gene-search-input').value || '').trim().toUpperCase();
+      if (!sym) return;
+      const st = document.getElementById('explorer-status');
+      const btn = document.getElementById('btn-gene-search');
+      st.textContent = APP_LANG === 'en'
+        ? `Querying Swiss-Prot, AlphaFold DB v6, PDBe-KB & ClinVar for ${sym} (${APP_MODE.toUpperCase()})...`
+        : `Consultando Swiss-Prot, AlphaFold DB v6, PDBe-KB y ClinVar para ${sym} (${APP_MODE.toUpperCase()})...`;
+      btn.disabled = true;
+      try {
+        const res = await fetch(`/api/gene/${encodeURIComponent(sym)}?mode=${encodeURIComponent(APP_MODE)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Gene not found');
+        EXPLORER_DATA = data;
+        st.textContent = `${data.gene} (${data.uniprot}) · ${data.protein_name} · ${data.length} aa · ${data.total_verified_variants.toLocaleString()} ClinVar missense · ${data.phosphosites.length} phosphosites`;
+        renderGeneExplorer();
+      } catch (err) {
+        st.textContent = `Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderGeneExplorer() {
+      const d = EXPLORER_DATA;
+      if (!d) return;
+      const cc = d.clinvar_counts || {};
+      document.getElementById('explorer-kpis').innerHTML = [
+        ['UniProt / Len', `${d.uniprot}`, `${d.length} aa · ${d.domains.length} domains`],
+        ['ClinVar Missense', `${d.total_verified_variants.toLocaleString()}`, `P=${cc.Pathogenic||0} · VUS=${cc.VUS||0} · B=${cc.Benign||0}`],
+        [APP_LANG === 'en' ? 'Phosphosites' : 'Fosfositios', `${d.phosphosites.length}`, `${d.phosphosites.filter(s => s.is_tyrosine).length} pY · ${d.phosphosites.filter(s => s.is_novel).length} novel`],
+        ['PDBe-KB 3D (CC0)', `${d.ppi_ranges.length} PPI / ${d.drug_ranges.length} Drug`, `${d.acetyl_sites.length} CPTAC Ac-K`],
+        [APP_LANG === 'en' ? 'Functional 3D VUS' : 'VUS 3D Funcionales', `${d.top_functional_vus.length}`, APP_LANG === 'en' ? 'Click lollipop -> 3D' : 'Clic en punto -> 3D'],
+      ].map(([k, v, s]) => `<div class="subcard rounded-xl p-2.5"><div class="text-[11px] text-slate-400">${escHtml(k)}</div><div class="text-base font-bold text-white font-mono mt-0.5">${escHtml(v)}</div><div class="text-[10px] text-slate-400 truncate">${escHtml(s)}</div></div>`).join('');
+
+      renderLollipopSvg();
+
+      const vWrap = document.getElementById('explorer-vus-wrap');
+      if (d.top_functional_vus && d.top_functional_vus.length) {
+        vWrap.classList.remove('hidden');
+        document.getElementById('explorer-vus-tbody').innerHTML = d.top_functional_vus.slice(0, 25).map(v => {
+          const sigs = [];
+          if (v.direct_phos) sigs.push('<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-700 font-mono text-[10px]">DIRECT PHOSPHO</span>');
+          else if (v.near_phos) sigs.push('<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-700 font-mono text-[10px]">MOTIF ±7aa</span>');
+          if (v.on_drug) sigs.push('<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-700 font-mono text-[10px]">DRUG/ATP POCKET</span>');
+          if (v.on_ppi) sigs.push('<span class="px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-700 font-mono text-[10px]">PPI 3D</span>');
+          return `
+            <tr class="hover:bg-slate-800/60">
+              <td class="py-2 pr-2 font-bold text-white">${escHtml(d.gene)} <span class="font-mono text-sky-400">${escHtml(v.variant)}</span></td>
+              <td class="py-2 px-2 font-mono">${escHtml(v.plddt ?? '—')}</td>
+              <td class="py-2 px-2 flex flex-wrap gap-1">${sigs.join('')}</td>
+              <td class="py-2 px-2 font-mono ${v.am !== undefined && v.am !== null && v.am < 0.564 ? 'text-rose-300 font-bold' : 'text-slate-300'}">${v.am !== undefined && v.am !== null ? escHtml(v.am) : '—'}</td>
+              <td class="py-2 pl-2 flex gap-1.5">
+                <button onclick="sendToLive3D('${escHtml(d.gene)}','${escHtml(v.variant)}')" class="px-2.5 py-1 rounded bg-sky-500/20 border border-sky-600 text-sky-300 hover:bg-sky-500 hover:text-slate-950 font-semibold">3D</button>
+                <a href="/api/export/af3?gene=${encodeURIComponent(d.gene)}&variant=${encodeURIComponent(v.variant)}&mode=${encodeURIComponent(APP_MODE)}" class="px-2 py-1 rounded bg-violet-500/20 border border-violet-600 text-violet-200 hover:bg-violet-500 hover:text-slate-950 font-semibold">AF3</a>
+              </td>
+            </tr>`;
+        }).join('');
+      } else {
+        vWrap.classList.add('hidden');
+      }
+    }
+
+    function renderLollipopSvg() {
+      const d = EXPLORER_DATA;
+      if (!d) return;
+      const showP = document.getElementById('lf-path').checked;
+      const showV = document.getElementById('lf-vus').checked;
+      const showB = document.getElementById('lf-ben').checked;
+      const funcOnly = document.getElementById('lf-func').checked;
+
+      const W = 980, H = 288, padL = 52, padR = 24, plotW = W - padL - padR;
+      const L = Math.max(1, d.length);
+      const sx = p => padL + ((p - 1) / Math.max(1, L - 1)) * plotW;
+
+      const yBackbone = 148, yPlddtTop = 196, plddtH = 66;
+      const lollis = (d.lollipops || []).filter(lp => {
+        if (funcOnly && !(lp.direct_phos || lp.near_phos || lp.on_ppi || lp.on_drug)) return false;
+        if (lp.top_clinsig === 'Pathogenic' && !showP) return false;
+        if (lp.top_clinsig === 'VUS' && !showV) return false;
+        if (lp.top_clinsig === 'Benign' && !showB) return false;
+        return true;
+      });
+      const maxCnt = Math.max(3, ...lollis.map(x => x.total));
+
+      const parts = [
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="w-full min-w-[760px] h-auto select-none" style="font-family:system-ui,-apple-system,Segoe UI,sans-serif">`,
+        `<rect width="${W}" height="${H}" fill="#020617" rx="10"/>`,
+        `<text x="${padL}" y="20" fill="#f8fafc" font-size="12" font-weight="700">${escHtml(d.gene)} (${escHtml(d.uniprot)}) — ${d.length} aa · ${APP_LANG === 'en' ? 'Click any lollipop to open 3D Viewer' : 'Haz clic en cualquier punto para abrir el Visor 3D'}</text>`,
+        `<text x="${W-padR}" y="20" text-anchor="end" fill="#94a3b8" font-size="10">● Rose: Pathogenic · ● Amber: VUS · ● Green: Benign · ◆ Gold: Phospho · Violet: PPI · Teal: Drug/ATP</text>`,
+      ];
+
+      // Lollipops (top track y=36..136)
+      lollis.forEach(lp => {
+        const x = sx(lp.pos);
+        const h = 14 + (Math.min(lp.total, maxCnt) / maxCnt) * 76;
+        const cy = yBackbone - 14 - h;
+        const col = lp.top_clinsig === 'Pathogenic' ? '#f43f5e' : (lp.top_clinsig === 'VUS' ? '#f59e0b' : (lp.top_clinsig === 'Benign' ? '#10b981' : '#94a3b8'));
+        const isFunc = lp.direct_phos || lp.on_drug || lp.on_ppi;
+        const r = Math.min(7.5, 3.6 + Math.sqrt(lp.total) * 0.9);
+        const tip = `${d.gene} ${lp.top_variant} (${lp.top_clinsig}) | Codon ${lp.ref}${lp.pos} (n=${lp.total}: P=${lp.n_path}, VUS=${lp.n_vus}, B=${lp.n_ben}) | pLDDT=${lp.plddt ?? 'N/A'}${lp.direct_phos ? ' | DIRECT PHOSPHOSITE' : ''}${lp.on_ppi ? ' | PDBe-KB PPI' : ''}${lp.on_drug ? ' | DRUG/ATP POCKET' : ''}`;
+        parts.push(`<g style="cursor:pointer" onclick="sendToLive3D('${escHtml(d.gene)}','${escHtml(lp.top_variant)}')">`);
+        parts.push(`<title>${escHtml(tip)}</title>`);
+        parts.push(`<line x1="${x.toFixed(1)}" y1="${yBackbone-10}" x2="${x.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${col}" stroke-width="1.2" opacity="0.65"/>`);
+        if (isFunc) parts.push(`<circle cx="${x.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r+2.4).toFixed(1)}" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.9"/>`);
+        parts.push(`<circle cx="${x.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" stroke="#020617" stroke-width="0.9"/>`);
+        parts.push(`</g>`);
+      });
+
+      // Protein Backbone bar + UniProt Domains
+      parts.push(`<rect x="${padL}" y="${yBackbone-9}" width="${plotW}" height="18" fill="#1e293b" rx="5"/>`);
+      const domCols = ['#0284c7', '#0d9488', '#7c3aed', '#2563eb', '#0891b2', '#4f46e5'];
+      (d.domains || []).forEach((dom, i) => {
+        const x1 = sx(Math.max(1, dom.start || 1));
+        const x2 = sx(Math.min(L, dom.end || L));
+        const dw = Math.max(4, x2 - x1);
+        parts.push(`<rect x="${x1.toFixed(1)}" y="${yBackbone-10}" width="${dw.toFixed(1)}" height="20" fill="${domCols[i % domCols.length]}" rx="4" opacity="0.9"><title>${escHtml(dom.description || 'Domain')} (${dom.start}-${dom.end})</title></rect>`);
+        if (dw >= 48) {
+          parts.push(`<text x="${(x1+dw/2).toFixed(1)}" y="${yBackbone+3.5}" text-anchor="middle" fill="#ffffff" font-size="9.2" font-weight="700">${escHtml((dom.description || '').slice(0, Math.floor(dw / 5.5)))}</text>`);
+        }
+      });
+
+      // PDBe-KB PPI (violet) & Drug/ATP (emerald) tracks directly underneath backbone
+      (d.ppi_ranges || []).forEach(([s, e]) => {
+        const x1 = sx(s), dw = Math.max(2.5, sx(e) - x1);
+        parts.push(`<rect x="${x1.toFixed(1)}" y="${yBackbone+13}" width="${dw.toFixed(1)}" height="5" fill="#a855f7" rx="2"><title>PDBe-KB 3D Biological PPI (${s}-${e})</title></rect>`);
+      });
+      (d.drug_ranges || []).forEach(([s, e]) => {
+        const x1 = sx(s), dw = Math.max(2.5, sx(e) - x1);
+        parts.push(`<rect x="${x1.toFixed(1)}" y="${yBackbone+20}" width="${dw.toFixed(1)}" height="5" fill="#10b981" rx="2"><title>PDBe-KB 3D Drug/ATP Pocket (${s}-${e})</title></rect>`);
+      });
+
+      // Phosphosite diamond markers & CPTAC Ac-K markers on backbone
+      (d.phosphosites || []).forEach(ps => {
+        const x = sx(ps.pos);
+        const pcol = ps.is_novel ? '#38bdf8' : '#facc15';
+        parts.push(`<polygon points="${x.toFixed(1)},${yBackbone-15} ${(x+3.5).toFixed(1)},${yBackbone-11} ${x.toFixed(1)},${yBackbone-7} ${(x-3.5).toFixed(1)},${yBackbone-11}" fill="${pcol}"><title>Phospho ${ps.aa}${ps.pos} (${escHtml(ps.kinase)}${ps.is_novel ? ', novel' : ''})</title></polygon>`);
+      });
+      (d.acetyl_sites || []).forEach(kp => {
+        const x = sx(kp);
+        parts.push(`<circle cx="${x.toFixed(1)}" cy="${yBackbone+11}" r="3" fill="#fb7185"><title>CPTAC Tumor Ac-K${kp}</title></circle>`);
+      });
+
+      // Bottom Track: AlphaFold DB v6 pLDDT Curve
+      parts.push(`<rect x="${padL}" y="${yPlddtTop}" width="${plotW}" height="${plddtH}" fill="#0f172a" rx="4"/>`);
+      const y70 = yPlddtTop + plddtH * (1 - 0.70);
+      parts.push(`<line x1="${padL}" y1="${y70.toFixed(1)}" x2="${padL+plotW}" y2="${y70.toFixed(1)}" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 3" opacity="0.65"/>`);
+      parts.push(`<text x="${padL-6}" y="${y70+3}" text-anchor="end" fill="#38bdf8" font-size="8.5" font-family="ui-monospace,monospace">pLDDT 70</text>`);
+      parts.push(`<text x="${padL-6}" y="${yPlddtTop+9}" text-anchor="end" fill="#64748b" font-size="8" font-family="ui-monospace,monospace">100</text>`);
+      parts.push(`<text x="${padL-6}" y="${yPlddtTop+plddtH}" text-anchor="end" fill="#64748b" font-size="8" font-family="ui-monospace,monospace">0</text>`);
+      if (d.plddt_curve && d.plddt_curve.length > 1) {
+        const pts = d.plddt_curve.map(([p, v]) => `${sx(p).toFixed(1)},${(yPlddtTop + plddtH * (1 - v / 100)).toFixed(1)}`).join(' ');
+        parts.push(`<polyline points="${pts}" fill="none" stroke="#38bdf8" stroke-width="1.8"/>`);
+      } else {
+        parts.push(`<text x="${padL+plotW/2}" y="${yPlddtTop+plddtH/2+4}" text-anchor="middle" fill="#64748b" font-size="10">Giant &gt;2,700 aa protein (Cryo-EM/X-Ray 3D fallback active on variant inspection)</text>`);
+      }
+
+      // Residue ruler ticks
+      const ticks = 6;
+      for (let i = 0; i <= ticks; i++) {
+        const rp = Math.round(1 + (i / ticks) * (L - 1));
+        const tx = sx(rp);
+        parts.push(`<text x="${tx.toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="ui-monospace,monospace">${rp} aa</text>`);
+      }
+
+      parts.push('</svg>');
+      document.getElementById('lollipop-svg-wrap').innerHTML = parts.join('');
     }
 
     function loadPreset(key) {
@@ -471,7 +832,7 @@
 
     function setConjFilter(f) {
       CONJ_FILTER = f;
-      ['ALL', 'OPEN_FOR_WETLAB', 'CONFIRMED_WETLAB_PS3', 'EXTERNAL_50GENE_DISCOVERY', 'PHOSPHOMIMETIC_LOCK', 'CPTAC_TUMOR_MS_CONFIRMED'].forEach(id => {
+      ['ALL', 'OPEN_FOR_WETLAB', 'CONFIRMED_WETLAB_PS3', 'EXTERNAL_50GENE_DISCOVERY', 'PHOSPHOMIMETIC_LOCK', 'CPTAC_TUMOR_MS_CONFIRMED', 'PDBE_PPI_DRUG_SYNERGY', 'MULTI_PTM_3D_CROSSTALK'].forEach(id => {
         const el = document.getElementById('cf-' + id);
         if (!el) return;
         el.className = id === f
@@ -766,6 +1127,28 @@
           </div>`
         : '';
 
+      const bio = v.biophysics || null;
+      const bioHtml = bio
+        ? `<div class="space-y-1.5 text-xs">
+            <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
+              <div class="rounded-lg bg-slate-950 border border-slate-800 p-2">
+                <div class="text-slate-400 text-[10px]">${APP_LANG === 'en' ? 'Charge (pH 7.4)' : 'Carga (pH 7.4)'}</div>
+                <div class="font-bold ${Math.abs(bio.delta_charge) >= 0.9 ? 'text-rose-300' : 'text-white'}">${bio.charge_wt >= 0 ? '+' : ''}${escHtml(bio.charge_wt)} → ${bio.charge_mut >= 0 ? '+' : ''}${escHtml(bio.charge_mut)} (Δ${bio.delta_charge >= 0 ? '+' : ''}${escHtml(bio.delta_charge)})</div>
+              </div>
+              <div class="rounded-lg bg-slate-950 border border-slate-800 p-2">
+                <div class="text-slate-400 text-[10px]">${APP_LANG === 'en' ? 'Hydropathy KD' : 'Hidrofobicidad KD'}</div>
+                <div class="font-bold ${Math.abs(bio.delta_kd) >= 2.5 ? 'text-amber-300' : 'text-white'}">${escHtml(bio.kd_wt)} → ${escHtml(bio.kd_mut)} (Δ${bio.delta_kd >= 0 ? '+' : ''}${escHtml(bio.delta_kd)})</div>
+              </div>
+              <div class="rounded-lg bg-slate-950 border border-slate-800 p-2">
+                <div class="text-slate-400 text-[10px]">${APP_LANG === 'en' ? 'Volume (Å³)' : 'Volumen (Å³)'}</div>
+                <div class="font-bold ${Math.abs(bio.delta_volume_a3) >= 40 ? 'text-sky-300' : 'text-white'}">${escHtml(bio.volume_wt_a3)} → ${escHtml(bio.volume_mut_a3)} (${bio.delta_volume_a3 >= 0 ? '+' : ''}${escHtml(bio.delta_volume_a3)})</div>
+              </div>
+            </div>
+            ${bio.biophysical_alerts && bio.biophysical_alerts.length ? `<div class="flex flex-wrap gap-1">${bio.biophysical_alerts.map(a => `<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-700/70 text-amber-200 text-[10px]">${escHtml(a)}</span>`).join('')}</div>` : ''}
+            ${bio.shell_neighbors_3d && bio.shell_neighbors_3d.length ? `<div class="text-[11px] text-slate-400 font-mono">3D &lt;5.5 Å: ${bio.shell_neighbors_3d.slice(0, 7).map(n => `<span class="${n.is_sty ? 'text-amber-300 font-bold' : 'text-slate-200'}">${escHtml(n.label)}(${escHtml(n.distance_a)}Å)</span>`).join(' · ')}</div>` : ''}
+          </div>`
+        : '';
+
       drawer.innerHTML = `
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -778,17 +1161,22 @@
 
         <div class="flex flex-wrap items-center gap-1.5 no-print">
           <a href="/api/export/af3?gene=${encodeURIComponent(v.gene)}&variant=${encodeURIComponent(v.variant)}&mode=${encodeURIComponent(APP_MODE)}${v.phosphosite_pos ? `&phosphosite_pos=${encodeURIComponent(v.phosphosite_pos)}` : ''}" class="px-2.5 py-1 rounded-lg bg-violet-600/25 border border-violet-500 text-violet-200 hover:bg-violet-500 hover:text-slate-950 text-[11px] font-semibold">
-            Exportar AlphaFold 3 (.json)
+            AlphaFold 3 (.json)
           </a>
           <a href="/api/export/boltz?gene=${encodeURIComponent(v.gene)}&variant=${encodeURIComponent(v.variant)}&mode=${encodeURIComponent(APP_MODE)}${v.phosphosite_pos ? `&phosphosite_pos=${encodeURIComponent(v.phosphosite_pos)}` : ''}&state=mut" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 border border-emerald-500 text-emerald-200 hover:bg-emerald-500 hover:text-slate-950 text-[11px] font-semibold">
-            Exportar Boltz-1 (.yaml)
+            Boltz-1 (.yaml)
           </a>
+          <button onclick="quickExploreGene('${escHtml(v.gene)}'); switchTab('explorer');" class="px-2.5 py-1 rounded-lg bg-sky-600/25 border border-sky-500 text-sky-200 hover:bg-sky-500 hover:text-slate-950 text-[11px] font-semibold">
+            ${APP_LANG === 'en' ? '2D Lollipop' : 'Mapa 2D Gen'}
+          </button>
           <button onclick="copyShareLink('${escHtml(v.gene)}', '${escHtml(v.variant)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold">
-            Copiar Enlace
+            ${APP_LANG === 'en' ? 'Copy Link' : 'Copiar Enlace'}
           </button>
         </div>
 
         ${cv2Html}
+
+        ${bioHtml ? `<div class="space-y-1"><div class="text-xs font-semibold uppercase tracking-wider text-slate-400">${APP_LANG === 'en' ? 'WT vs. Mutant Biophysics & 3D Microenvironment (MIT)' : 'Biofísica WT vs. Mutado y Microentorno 3D (MIT)'}</div><div class="subcard rounded-xl p-3">${bioHtml}</div></div>` : ''}
 
         <div class="subcard rounded-xl p-3 space-y-1 text-xs">
           <div class="font-semibold text-white">${escHtml(v.impact_type)} ${v.is_tyrosine_site ? '· TIROSINA (pY)' : ''}</div>
@@ -846,73 +1234,123 @@
         const r = await fetch(`/api/structure/${v.uniprot}?mode=${APP_MODE}&pos=${v.pos}`);
         if (!r.ok) throw new Error('Estructura 3D no disponible');
         const data = await r.json();
+        LAST_3D_DATA = data;
+        LAST_3D_VAR = v;
         document.getElementById('mol-source-note').textContent = `${data.structure_source} (${data.structure_pdb_id}) · ${data.structure_license}`;
         box.innerHTML = '';
         GL_VIEWER = $3Dmol.createViewer(box, { backgroundColor: '#020617' });
         GL_VIEWER.addModel(data.pdb, 'pdb');
-
-        GL_VIEWER.setStyle({}, {
-          cartoon: {
-            colorfunc: atom => {
-              if (atom.b >= 90) return '#0284c7';
-              if (atom.b >= 70) return '#38bdf8';
-              if (atom.b >= 50) return '#f59e0b';
-              return '#f97316';
-            }
-          }
-        });
-
-        const sitePositions = data.phosphosites.map(s => s.pos);
-        if (data.pdbe_ppi_positions && data.pdbe_ppi_positions.length) {
-          GL_VIEWER.addStyle({ resi: data.pdbe_ppi_positions }, { stick: { color: '#a855f7', radius: 0.11, opacity: 0.72 } });
-        }
-        if (data.pdbe_drug_positions && data.pdbe_drug_positions.length) {
-          GL_VIEWER.addStyle({ resi: data.pdbe_drug_positions }, { stick: { color: '#10b981', radius: 0.15, opacity: 0.85 } });
-        }
-        if (sitePositions.length) GL_VIEWER.addStyle({ resi: sitePositions }, { stick: { color: '#facc15', radius: 0.17 } });
-
-        const hasMutAtom = GL_VIEWER.selectedAtoms({ resi: v.pos }).length > 0;
-        const hasPhosAtom = v.phosphosite_pos ? GL_VIEWER.selectedAtoms({ resi: v.phosphosite_pos }).length > 0 : false;
-
-        if (hasMutAtom) {
-          GL_VIEWER.addStyle({ resi: v.pos }, { stick: { color: '#f43f5e', radius: 0.35 }, sphere: { color: '#f43f5e', radius: 0.78, opacity: 0.88 } });
-          GL_VIEWER.addLabel(`${v.variant} (${v.surface_zone})`, {
-            position: { resi: v.pos, atom: 'CA' }, backgroundColor: '#be123c', fontColor: '#ffffff', fontSize: 12
-          });
-        } else {
-          document.getElementById('mol-subtitle').textContent += ` · Nota: residuo ${v.pos} en loop flexible sin densidad atómica en ${data.structure_pdb_id} (rango ${data.covered_range ? data.covered_range.join('–') : 'parcial'}).`;
-        }
-
-        if (hasPhosAtom && v.phosphosite_pos !== v.pos) {
-          GL_VIEWER.addStyle({ resi: v.phosphosite_pos }, { stick: { color: '#fbbf24', radius: 0.32 }, sphere: { color: '#fbbf24', radius: 0.65, opacity: 0.9 } });
-          GL_VIEWER.addLabel(`Phospho ${v.phosphosite_aa}${v.phosphosite_pos}`, {
-            position: { resi: v.phosphosite_pos, atom: 'CA' }, backgroundColor: '#b45309', fontColor: '#ffffff', fontSize: 11
-          });
-          // 3D dashed distance connector between mutation CA and phosphosite CA!
-          const mCA = GL_VIEWER.selectedAtoms({ resi: v.pos, atom: 'CA' })[0];
-          const pCA = GL_VIEWER.selectedAtoms({ resi: v.phosphosite_pos, atom: 'CA' })[0];
-          if (mCA && pCA) {
-            GL_VIEWER.addCylinder({
-              start: { x: mCA.x, y: mCA.y, z: mCA.z },
-              end: { x: pCA.x, y: pCA.y, z: pCA.z },
-              radius: 0.14, color: '#38bdf8', dashed: true, fromCap: 1, toCap: 1
-            });
-          }
-        }
-
-        const focusResidues = [];
-        if (hasMutAtom) focusResidues.push(v.pos);
-        if (hasPhosAtom) focusResidues.push(v.phosphosite_pos);
-
-        LAST_3D_FOCUS = hasMutAtom ? v.pos : null;
-        document.getElementById('btn-zoom-site').classList.toggle('hidden', !hasMutAtom);
-        document.getElementById('btn-png-3d').classList.remove('hidden');
-        if (focusResidues.length) GL_VIEWER.zoomTo({ resi: focusResidues }, 450);
-        else GL_VIEWER.zoomTo({}, 450);
-        GL_VIEWER.render();
+        document.getElementById('mol-toolbar').classList.remove('hidden');
+        apply3DStyles(true);
       } catch (e) {
         box.innerHTML = `<div class="flex items-center justify-center h-full text-xs text-rose-400 p-4">${escHtml(e.message)}</div>`;
       }
+    }
+
+    function toggle3DLayer(layer) {
+      VIEW3D_STATE[layer] = !VIEW3D_STATE[layer];
+      const activeCls = {
+        surface: 'px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 font-bold',
+        ppi: 'px-2.5 py-1 rounded-lg bg-violet-600/40 border border-violet-400 text-violet-100 font-bold',
+        drug: 'px-2.5 py-1 rounded-lg bg-emerald-600/40 border border-emerald-400 text-emerald-100 font-bold',
+        pocket: 'px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold',
+        spin: 'px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 font-bold',
+      };
+      const offCls = 'px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 font-semibold';
+      const btn = document.getElementById('tog-' + layer);
+      if (btn) btn.className = VIEW3D_STATE[layer] ? activeCls[layer] : offCls;
+      if (layer === 'spin' && GL_VIEWER) {
+        GL_VIEWER.spin(VIEW3D_STATE.spin ? 'y' : false, 0.55);
+        GL_VIEWER.render();
+        return;
+      }
+      if (GL_VIEWER && LAST_3D_DATA && LAST_3D_VAR) {
+        apply3DStyles(layer === 'pocket');
+      }
+    }
+
+    function apply3DStyles(shouldZoom) {
+      if (!GL_VIEWER || !LAST_3D_DATA || !LAST_3D_VAR) return;
+      const data = LAST_3D_DATA;
+      const v = LAST_3D_VAR;
+      GL_VIEWER.removeAllSurfaces();
+      GL_VIEWER.removeAllLabels();
+      GL_VIEWER.removeAllShapes();
+
+      const plddtColor = atom => {
+        if (atom.b >= 90) return '#0284c7';
+        if (atom.b >= 70) return '#38bdf8';
+        if (atom.b >= 50) return '#f59e0b';
+        return '#f97316';
+      };
+
+      GL_VIEWER.setStyle({}, { cartoon: { colorfunc: plddtColor, opacity: VIEW3D_STATE.pocket ? 0.28 : 1.0 } });
+
+      if (VIEW3D_STATE.surface) {
+        GL_VIEWER.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.42, colorfunc: plddtColor }, {});
+      }
+      if (VIEW3D_STATE.ppi && data.pdbe_ppi_positions && data.pdbe_ppi_positions.length) {
+        GL_VIEWER.addStyle({ resi: data.pdbe_ppi_positions }, { stick: { color: '#a855f7', radius: 0.12, opacity: 0.78 } });
+      }
+      if (VIEW3D_STATE.drug && data.pdbe_drug_positions && data.pdbe_drug_positions.length) {
+        GL_VIEWER.addStyle({ resi: data.pdbe_drug_positions }, { stick: { color: '#10b981', radius: 0.16, opacity: 0.88 } });
+      }
+      const sitePositions = (data.phosphosites || []).map(s => s.pos);
+      if (sitePositions.length) GL_VIEWER.addStyle({ resi: sitePositions }, { stick: { color: '#facc15', radius: 0.17 } });
+
+      const hasMutAtom = GL_VIEWER.selectedAtoms({ resi: v.pos }).length > 0;
+      const hasPhosAtom = v.phosphosite_pos ? GL_VIEWER.selectedAtoms({ resi: v.phosphosite_pos }).length > 0 : false;
+
+      if (VIEW3D_STATE.pocket && hasMutAtom) {
+        const nbrs = (v.biophysics && v.biophysics.shell_neighbors_3d) ? v.biophysics.shell_neighbors_3d.map(n => n.pos) : [];
+        if (nbrs.length) {
+          GL_VIEWER.addStyle({ resi: nbrs }, { stick: { colorscheme: 'Jmol', radius: 0.22 } });
+          (v.biophysics.shell_neighbors_3d || []).slice(0, 6).forEach(n => {
+            GL_VIEWER.addLabel(`${n.label} (${n.distance_a}Å)`, {
+              position: { resi: n.pos, atom: 'CA' }, backgroundColor: '#1e293b', fontColor: '#e2e8f0', fontSize: 9.5, backgroundOpacity: 0.82
+            });
+          });
+        }
+      }
+
+      if (hasMutAtom) {
+        GL_VIEWER.addStyle({ resi: v.pos }, { stick: { color: '#f43f5e', radius: 0.35 }, sphere: { color: '#f43f5e', radius: 0.78, opacity: 0.88 } });
+        GL_VIEWER.addLabel(`${v.variant} (${v.surface_zone})`, {
+          position: { resi: v.pos, atom: 'CA' }, backgroundColor: '#be123c', fontColor: '#ffffff', fontSize: 12
+        });
+      }
+
+      if (hasPhosAtom && v.phosphosite_pos !== v.pos) {
+        GL_VIEWER.addStyle({ resi: v.phosphosite_pos }, { stick: { color: '#fbbf24', radius: 0.32 }, sphere: { color: '#fbbf24', radius: 0.65, opacity: 0.9 } });
+        GL_VIEWER.addLabel(`Phospho ${v.phosphosite_aa}${v.phosphosite_pos}`, {
+          position: { resi: v.phosphosite_pos, atom: 'CA' }, backgroundColor: '#b45309', fontColor: '#ffffff', fontSize: 11
+        });
+        const mCA = GL_VIEWER.selectedAtoms({ resi: v.pos, atom: 'CA' })[0];
+        const pCA = GL_VIEWER.selectedAtoms({ resi: v.phosphosite_pos, atom: 'CA' })[0];
+        if (mCA && pCA) {
+          GL_VIEWER.addCylinder({
+            start: { x: mCA.x, y: mCA.y, z: mCA.z },
+            end: { x: pCA.x, y: pCA.y, z: pCA.z },
+            radius: 0.14, color: '#38bdf8', dashed: true, fromCap: 1, toCap: 1
+          });
+        }
+      }
+
+      const focusResidues = [];
+      if (hasMutAtom) focusResidues.push(v.pos);
+      if (hasPhosAtom) focusResidues.push(v.phosphosite_pos);
+      if (VIEW3D_STATE.pocket && v.biophysics && v.biophysics.shell_neighbors_3d) {
+        v.biophysics.shell_neighbors_3d.slice(0, 6).forEach(n => focusResidues.push(n.pos));
+      }
+
+      LAST_3D_FOCUS = hasMutAtom ? v.pos : null;
+      document.getElementById('btn-zoom-site').classList.toggle('hidden', !hasMutAtom);
+      if (shouldZoom) {
+        if (focusResidues.length) GL_VIEWER.zoomTo({ resi: focusResidues }, 400);
+        else GL_VIEWER.zoomTo({}, 400);
+      }
+      if (VIEW3D_STATE.spin) GL_VIEWER.spin('y', 0.55);
+      GL_VIEWER.render();
     }
 
     function recenter3D() {
@@ -1142,19 +1580,28 @@
       }
     }
 
-    // Boot with URL Deep-Linking (?gene=ERBB2&var=R816H&mode=academic or ?tab=conjectures)
+    // Boot with URL Deep-Linking (?gene=ERBB2&var=R816H&mode=academic&lang=en or ?tab=explorer&gene=STK11)
     const _qp = new URLSearchParams(window.location.search);
+    const _savedLang = (() => { try { return localStorage.getItem('kinome_lang'); } catch (_) { return null; } })();
+    const _initLang = (_qp.get('lang') === 'en' || _qp.get('lang') === 'es')
+      ? _qp.get('lang')
+      : (_savedLang || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en'));
     const _initMode = (_qp.get('mode') === 'commercial' || _qp.get('mode') === 'academic') ? _qp.get('mode') : 'academic';
     const _initTab = _qp.get('tab') || 'byod';
+    setLang(_initLang);
     setAppMode(_initMode);
     loadExperiments();
     if (_qp.get('gene') && _qp.get('var')) {
       document.getElementById('variants-input').value = `${_qp.get('gene')} ${_qp.get('var')}`;
       switchTab('byod');
       runLiveAnalysis();
+    } else if (_initTab === 'explorer' && _qp.get('gene')) {
+      document.getElementById('gene-search-input').value = _qp.get('gene').toUpperCase();
+      document.getElementById('variants-input').value = PRESETS.wetlab;
+      switchTab('explorer');
     } else {
       document.getElementById('variants-input').value = PRESETS.wetlab;
-      switchTab(['byod','catalog','stats','figures','conjectures'].includes(_initTab) ? _initTab : 'byod');
+      switchTab(['byod','explorer','catalog','stats','figures','conjectures'].includes(_initTab) ? _initTab : 'byod');
     }
   </script>
 </body>

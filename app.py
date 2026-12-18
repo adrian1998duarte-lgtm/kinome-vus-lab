@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 from src.core.analyzer import build_unified_phosphosites
 from src.core.clients_commercial import fetch_uniprot_protein
 from src.core.complex_export import build_complex_export_bundle
+from src.core.gene_explorer import build_gene_lollipop_payload
 from src.core.live_variant_engine import analyze_user_variants, parse_variant_text_lines
 from src.core.pdbe_kb_client import fetch_pdbe_kb_3d_sites
 from src.core.pdf_report import build_variant_report_pdf
@@ -39,8 +40,8 @@ FIG_DIR = ROOT / "figures"
 
 app = FastAPI(
     title="Kinome-VUS Lab Web Platform",
-    description="3D Structural Proteogenomics, Clinical Survival (>21k Tumors), Multi-PTM Crosstalk, PDBe-KB PPI/Drug, Calibrated Bayesian ACMG v2.1 & 1-Click AF3/Boltz Export",
-    version="2.1.0",
+    description="3D Structural Proteogenomics, 20k-Gene Lollipop Explorer, Pro 3D Viewer, Biophysics, Survival, Multi-PTM, Bayesian ACMG v2.2 & AF3/Boltz Export",
+    version="2.2.0",
 )
 
 
@@ -67,11 +68,13 @@ def serve_home() -> HTMLResponse:
 def health() -> dict:
     return {
         "status": "ok",
-        "version": "2.1.0",
+        "version": "2.2.0",
         "service": "Kinome-VUS Web Platform",
         "mavedb_genes": ["PTEN", "TP53", "MSH2", "CHEK2", "BRCA1", "VHL"],
         "pdf_report_enabled": True,
         "af3_boltz_export_enabled": True,
+        "gene_explorer_20k_enabled": True,
+        "bilingual_ui_enabled": True,
         "conjectures_ready": (PROC_DIR / "open_conjectures.json").exists(),
         "external_replication_ready": (PROC_DIR / "experiment_d_external_replication_50.json").exists(),
         "cptac_ms_ready": (PROC_DIR / "experiment_e_cptac_tumor_phosphoproteomics.json").exists(),
@@ -211,6 +214,34 @@ async def api_upload(
         result["errors"] = vcf_warnings + result.get("errors", [])
     result["input_format"] = "VCF" if vcf_mode else "CSV/TEXT"
     return JSONResponse(result)
+
+
+@app.get("/preprint")
+def serve_preprint_pdf() -> FileResponse:
+    """Serve the latest compiled academic preprint PDF directly inline for one-click reading."""
+    for name in ("Kinome_VUS_Lab_Preprint_v2_1.pdf", "Kinome_VUS_Lab_Preprint_v2_0.pdf", "Kinome_VUS_Lab_Preprint_v1_3.pdf"):
+        p = ROOT / "manuscript" / name
+        if p.exists():
+            return FileResponse(str(p), media_type="application/pdf", filename=name, content_disposition_type="inline")
+    raise HTTPException(status_code=404, detail="Preprint PDF not found.")
+
+
+@app.get("/api/gene/{symbol}")
+def api_gene_explorer(
+    symbol: str,
+    mode: Literal["commercial", "academic"] = Query("academic"),
+) -> JSONResponse:
+    """Proteome-wide 2D Lollipop & Domain/Phosphosite/PPI/Drug Explorer for ANY human gene (20,000+ Swiss-Prot)."""
+    sym = symbol.strip().upper()
+    if not re.match(r"^[A-Z0-9_-]{1,20}$", sym):
+        raise HTTPException(status_code=400, detail=f"Invalid gene symbol format: '{symbol}'.")
+    try:
+        payload = build_gene_lollipop_payload(sym, mode=mode, raw_dir=RAW_DIR)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except requests.RequestException as exc:
+        raise HTTPException(status_code=502, detail=f"Upstream UniProt/ClinVar API error: {exc}") from exc
+    return JSONResponse(payload)
 
 
 @app.get("/api/structure/{uniprot}")

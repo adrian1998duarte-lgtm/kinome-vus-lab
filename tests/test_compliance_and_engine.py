@@ -1,12 +1,12 @@
-"""Comprehensive Automated Verification & Regression Suite for Kinome-VUS Lab v1.1:
+"""Comprehensive Automated Verification & Regression Suite for Kinome-VUS Lab v2.2:
 1. Strict dual-license isolation (Commercial mode MUST NEVER leak CC BY-NC fields in core OR FastAPI endpoints).
 2. Canonical sequence coordinate verification & motif disruption logic.
 3. 3D Euclidean distance (< 8 A), Durham Surface Exposure (NV / CN_10A), and De Novo phosphosite detection.
 4. SQLite WAL thread-safe persistent cache + TTL expiration.
-5. Commercial-Safe (MIT) Quantitative Delta-Motif Predictor (Ser/Thr + Tyrosine pY).
+5. Commercial-Safe (MIT) Quantitative Delta-Motif Predictor (Ser/Thr + Tyrosine pY) & WT vs. Mutant Biophysics Comparator.
 6. Live MaveDB wet-lab PS3/BS3 client & cBioPortal MSK-IMPACT somatic tumor recurrence client.
 7. Sequence-verified Giant Protein (>2,700 aa) 3D Cryo-EM/X-Ray fallback (ATM, NF1, APC, BRCA2).
-8. Full FastAPI TestClient end-to-end contract & edge-case tests (invalid gene, bad ref AA, OOB pos, corrupt/oversized upload, VCF, SVG figures).
+8. Full FastAPI TestClient end-to-end contract & edge-case tests (20k-Gene Proteome Explorer, /preprint PDF, AF3/Boltz, PDBe-KB, Bayesian v2, invalid gene, bad ref AA, OOB pos, corrupt/oversized upload, VCF, SVG figures).
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ from fastapi.testclient import TestClient
 
 from app import app
 from src.core.analyzer import _classify_motif_disruption, build_unified_phosphosites
+from src.core.biophysics import compute_wt_vs_mut_biophysics
 from src.core.cache_db import cache_get, cache_set, close_cache_connections
 from src.core.cbioportal_client import lookup_somatic_tumor_recurrence
 from src.core.commercial_motif_predictor import compute_commercial_delta_motif
@@ -236,19 +237,68 @@ def test_live_mavedb_and_cbioportal():
     assert s_unk["exact_variant_tumors"] == 0
 
 
+def test_wt_vs_mut_biophysics():
+    coords = {
+        89: {"ca": (0.0, 0.0, 0.0), "cb": (0.0, 0.0, 0.0), "plddt": 91.6},
+        120: {"ca": (4.2, 0.0, 0.0), "cb": (4.2, 0.0, 0.0), "plddt": 90.0},
+        160: {"ca": (18.0, 0.0, 0.0), "cb": (18.0, 0.0, 0.0), "plddt": 88.0},
+    }
+    seq = "A" * 88 + "Y" + "A" * 30 + "R" + "A" * 39 + "L"
+    bio_pm = compute_wt_vs_mut_biophysics("Y", "D", 89, seq, coords=coords)
+    assert bio_pm["delta_charge"] == -1.0
+    assert bio_pm["delta_volume_a3"] < -70.0
+    assert any("Phosphomimetic" in a for a in bio_pm["biophysical_alerts"])
+    assert len(bio_pm["shell_neighbors_3d"]) == 1
+    assert bio_pm["shell_neighbors_3d"][0]["pos"] == 120
+    assert bio_pm["shell_neighbors_3d"][0]["aa"] == "R"
+    assert bio_pm["license"] == "MIT (Commercial-Safe)"
+
+    bio_ack = compute_wt_vs_mut_biophysics("K", "R", 66, "A" * 65 + "K" + "A" * 20, coords=None)
+    assert bio_ack["delta_charge"] == 0.0
+    assert any("Acetyl-dead" in a for a in bio_ack["biophysical_alerts"])
+
+
 def test_fastapi_endpoints_and_commercial_isolation():
-    # Health, Home, Overview, Audit, Experiments, SVG Figures
+    # Health, Home, Preprint PDF, Overview, Audit, Experiments, SVG Figures
     r_home = CLIENT.get("/")
-    assert r_home.status_code == 200 and "Kinome-VUS Web Platform v2.1" in r_home.text
+    assert r_home.status_code == 200 and "Kinome-VUS Web Platform v2.2" in r_home.text
+    assert "data-i18n=" in r_home.text and "setLang(" in r_home.text
+    assert "renderLollipopSvg" in r_home.text and "toggle3DLayer" in r_home.text
 
     r_health = CLIENT.get("/api/health")
     assert r_health.status_code == 200
     h = r_health.json()
-    assert h["version"] == "2.1.0" and h["experiments_ready"] is True and h["pdf_report_enabled"] is True
+    assert h["version"] == "2.2.0" and h["experiments_ready"] is True and h["pdf_report_enabled"] is True
     assert h["af3_boltz_export_enabled"] is True and h["clinical_survival_ready"] is True and h["ptm_crosstalk_ready"] is True
     assert h["conjectures_ready"] is True and h["external_replication_ready"] is True and h["cptac_ms_ready"] is True
     assert h["pdbe_kb_ready"] is True and h["calibrated_model_v2_ready"] is True
+    assert h["gene_explorer_20k_enabled"] is True and h["bilingual_ui_enabled"] is True
     assert "BRCA1" in h["mavedb_genes"] and "VHL" in h["mavedb_genes"]
+
+    # v2.2 Preprint PDF direct route
+    r_pre = CLIENT.get("/preprint")
+    assert r_pre.status_code == 200
+    assert r_pre.headers["content-type"] == "application/pdf"
+    assert r_pre.content.startswith(b"%PDF-") and len(r_pre.content) > 50_000
+
+    # v2.2 20,000-Gene Proteome Explorer & 2D Lollipop API — STRICT dual-license isolation!
+    r_gene_com = CLIENT.get("/api/gene/ERBB2?mode=commercial")
+    assert r_gene_com.status_code == 200
+    g_com = r_gene_com.json()
+    assert g_com["uniprot"] == "P04626" and g_com["length"] == 1255
+    assert "COMMERCIAL_SAFE" in g_com["license_tier"]
+    assert len(g_com["lollipops"]) > 50 and len(g_com["plddt_curve"]) > 50
+    assert all(not s["is_novel"] for s in g_com["phosphosites"]), "COMMERCIAL /api/gene LEAKED NOVEL KINOME SITE!"
+    for lp in g_com["lollipops"]:
+        assert all("am" not in v for v in lp["variants"]), "COMMERCIAL /api/gene LEAKED ALPHAMISSENSE IN LOLLIPOP!"
+    assert all("am" not in fv for fv in g_com["top_functional_vus"]), "COMMERCIAL /api/gene LEAKED ALPHAMISSENSE IN TOP VUS!"
+
+    r_gene_aca = CLIENT.get("/api/gene/STK11?mode=academic")
+    assert r_gene_aca.status_code == 200
+    g_aca = r_gene_aca.json()
+    assert g_aca["uniprot"] == "Q15831" and len(g_aca["ppi_ranges"]) > 0 and len(g_aca["phosphosites"]) > 0
+    assert CLIENT.get("/api/gene/FAKEGENE999?mode=commercial").status_code == 404
+    assert CLIENT.get("/api/gene/BAD!!SYM?mode=commercial").status_code == 400
 
     # v2.1 Open Conjectures endpoint — STRICT dual-license isolation + PDBe-KB + Multi-PTM + Calibrated v2 check!
     r_cj_com = CLIENT.get("/api/conjectures?mode=commercial")
@@ -323,6 +373,8 @@ def test_fastapi_endpoints_and_commercial_isolation():
         assert "COMMERCIAL_SAFE" in item["license_tier"]
         assert item["pdbe_kb_3d"] is not None
         assert item["calibrated_v2"] is not None and "COMMERCIAL_SAFE" in item["calibrated_v2"]["license_tier"]
+        assert item["biophysics"] is not None and item["biophysics"]["license"] == "MIT (Commercial-Safe)"
+        assert "delta_charge" in item["biophysics"] and "delta_volume_a3" in item["biophysics"]
         if item["gene"] == "NF1":
             assert item["has_3d_pdb"] is True
             assert item["target_pos_resolved_3d"] is True
@@ -408,10 +460,11 @@ if __name__ == "__main__":
         test_acmg_tags_signature_and_levels,
         test_vcf_detection,
         test_live_mavedb_and_cbioportal,
+        test_wt_vs_mut_biophysics,
         test_fastapi_endpoints_and_commercial_isolation,
     ]
     for fn in tests:
         print(f"Running {fn.__name__}...", end=" ", flush=True)
         fn()
         print("PASS")
-    print(f"\nALL {len(tests)} COMPREHENSIVE v2.1 UNIT, COMPLIANCE, 3D, AF3/BOLTZ, SURVIVAL, MULTI-PTM, PDBe-KB, BAYESIAN-V2 & PDF API TESTS PASSED!")
+    print(f"\nALL {len(tests)} COMPREHENSIVE v2.2 UNIT, COMPLIANCE, BIOPHYSICS, 20K-EXPLORER, 3D, AF3/BOLTZ, SURVIVAL, MULTI-PTM, PDBe-KB, BAYESIAN-V2 & PDF API TESTS PASSED!")
