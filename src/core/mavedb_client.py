@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 import os
 import re
 import threading
@@ -194,6 +195,8 @@ def _load_assay_map(urn: str, raw_dir: Path, db_path: Path, cds_enst: str | None
                 sc = float(raw_sc)
             except ValueError:
                 continue
+            if not math.isfinite(sc):
+                continue
 
             vkey = None
             hgvs = (row.get("hgvs_pro") or "").strip()
@@ -234,8 +237,9 @@ def _load_assay_map(urn: str, raw_dir: Path, db_path: Path, cds_enst: str | None
             vals_sorted = sorted(vals)
             score_map[k] = round(vals_sorted[len(vals_sorted) // 2], 4)
 
-        cache_set(db_path, "mavedb_scores", cache_key, score_map)
-        _MEM_ASSAYS[cache_key] = score_map
+        if score_map:
+            cache_set(db_path, "mavedb_scores", cache_key, score_map)
+            _MEM_ASSAYS[cache_key] = score_map
         return score_map
 
 

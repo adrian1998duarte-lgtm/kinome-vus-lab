@@ -249,21 +249,21 @@ def api_gene_explorer(
 def api_structure(
     uniprot: str,
     mode: Literal["commercial", "academic"] = Query("academic"),
-    pos: int | None = Query(None),
+    pos: int | None = Query(None, ge=1),
 ) -> JSONResponse:
     acc = uniprot.strip().upper()
     if not re.match(r"^[A-Z0-9_-]{4,16}$", acc):
         raise HTTPException(status_code=400, detail=f"Invalid UniProt accession format: '{acc}'.")
     try:
         up = fetch_uniprot_protein(acc, RAW_DIR)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     except requests.HTTPError as exc:
         code = exc.response.status_code if exc.response is not None else 502
-        status = 404 if code == 404 else 502
+        status = 404 if code in (400, 404) else 502
         raise HTTPException(status_code=status, detail=f"UniProt lookup failed for '{acc}' ({exc}).") from exc
     except requests.RequestException as exc:
         raise HTTPException(status_code=502, detail=f"Upstream UniProt API unreachable ({exc}).") from exc
-    except Exception as exc:
-        raise HTTPException(status_code=404, detail=f"UniProt accession '{acc}' not found ({exc}).") from exc
 
     struct = fetch_best_3d_structure(acc, RAW_DIR, target_pos=pos, canonical_seq=up["sequence"])
     if not struct["has_3d"] or not struct["pdb_text"]:
@@ -353,7 +353,7 @@ def api_export_af3(
     variant: str = Query(...),
     mode: Literal["commercial", "academic"] = Query("commercial"),
     partner: str | None = Query(None),
-    phosphosite_pos: int | None = Query(None),
+    phosphosite_pos: int | None = Query(None, ge=1),
 ) -> Response:
     """Download 1-click drag-and-drop AlphaFold 3 Server JSON (WT Unphos + WT Phospho PTM + Mutant)."""
     try:
@@ -380,7 +380,7 @@ def api_export_boltz(
     variant: str = Query(...),
     mode: Literal["commercial", "academic"] = Query("commercial"),
     partner: str | None = Query(None),
-    phosphosite_pos: int | None = Query(None),
+    phosphosite_pos: int | None = Query(None, ge=1),
     state: Literal["wt", "mut"] = Query("mut"),
 ) -> Response:
     """Download 1-click Boltz-1 YAML complex definition ready for Colab T4 / GPU docking."""

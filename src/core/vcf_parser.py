@@ -14,8 +14,9 @@ import requests
 
 from src.core.spatial_and_clinical import AA3_TO_AA1
 
-HEADERS = {"User-Agent": "KinomeVUSWeb/1.0 (VCF Genomic Annotator)"}
+HEADERS = {"User-Agent": "KinomeVUSWeb/2.2 (VCF Genomic Annotator)"}
 HGVSP_3_RE = re.compile(r"p\.([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})$")
+HGVSP_1_RE = re.compile(r"p\.([ACDEFGHIKLMNPQRSTVWY])(\d+)([ACDEFGHIKLMNPQRSTVWY])$")
 
 
 def is_vcf_content(text: str, filename: str = "") -> bool:
@@ -144,11 +145,18 @@ def parse_vcf_to_protein_variants(
 
         matched = None
         for cand in prot_candidates:
-            m = HGVSP_3_RE.search(cand)
-            if m:
-                r3, p_str, a3 = m.groups()
+            c_clean = cand.strip()
+            m3 = HGVSP_3_RE.search(c_clean)
+            if m3:
+                r3, p_str, a3 = m3.groups()
                 if r3 in AA3_TO_AA1 and a3 in AA3_TO_AA1 and r3 != a3:
                     matched = (gene, AA3_TO_AA1[r3], int(p_str), AA3_TO_AA1[a3])
+                    break
+            m1 = HGVSP_1_RE.search(c_clean)
+            if m1:
+                r1, p_str, a1 = m1.groups()
+                if r1 != a1:
+                    matched = (gene, r1, int(p_str), a1)
                     break
 
         if matched and matched not in seen:

@@ -410,6 +410,8 @@ def test_fastapi_endpoints_and_commercial_isolation():
     assert nf1_st["target_pos_resolved"] is True and "Experimental PDB" in nf1_st["structure_source"]
 
     assert CLIENT.get("/api/structure/INVALID!!ACC").status_code == 400
+    assert CLIENT.get("/api/structure/ZZZZ999999?mode=commercial").status_code == 404
+    assert CLIENT.get("/api/structure/P04626?mode=commercial&pos=-5").status_code == 422
 
     # Edge cases: empty input, wrong ref AA, out-of-bounds pos, unknown gene
     assert CLIENT.post("/api/analyze", json={"variants_text": "not valid text", "mode": "commercial"}).status_code == 400
@@ -455,6 +457,21 @@ def test_fastapi_endpoints_and_commercial_isolation():
     assert r_pdf_aca.status_code == 200 and r_pdf_aca.content.startswith(b"%PDF-")
 
     assert CLIENT.post("/api/report/pdf", json={"mode": "commercial", "results": []}).status_code == 400
+
+    # Commercial PDF defensive check: injected academic calibrated_v2 must never leak into commercial PDF!
+    r_pdf_guard = CLIENT.post(
+        "/api/report/pdf",
+        json={
+            "mode": "commercial",
+            "sample_label": "Guard Δ Å Test",
+            "results": [{
+                "gene": "TP53", "variant": "T140A",
+                "calibrated_v2": {"license_tier": "ACADEMIC_RESEARCH_CC_BY_NC_4.0", "p_pathogenic": 0.991, "lr_plus": 88.88, "bayesian_points": 4},
+            }],
+        },
+    )
+    assert r_pdf_guard.status_code == 200 and r_pdf_guard.content.startswith(b"%PDF-")
+    assert b"88.88" not in r_pdf_guard.content, "COMMERCIAL PDF LEAKED INJECTED ACADEMIC calibrated_v2!"
 
 
 if __name__ == "__main__":

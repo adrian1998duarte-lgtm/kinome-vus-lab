@@ -9,14 +9,17 @@ Strictly restricted to permissive / commercial-safe public sources:
 from __future__ import annotations
 
 import json
+import os
 import re
+import threading
 import time
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
 import requests
 
-HEADERS = {"User-Agent": "KinomeVUSLab/1.0 (Open Science Oncology Pipeline)"}
+HEADERS = {"User-Agent": "KinomeVUSLab/2.2 (Open Science Oncology Pipeline)"}
 
 AA3_TO_AA1 = {
     "Ala": "A", "Arg": "R", "Asn": "N", "Asp": "D", "Cys": "C",
@@ -28,18 +31,27 @@ AA3_TO_AA1 = {
 MISSENSE_RE = re.compile(r":p\.([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})$")
 
 
+def _atomic_write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.tmp.{os.getpid()}.{threading.get_ident()}")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def _get_json_cached(url: str, cache_path: Path, timeout: int = 30) -> Any:
     if cache_path.exists():
-        return json.loads(cache_path.read_text(encoding="utf-8"))
+        try:
+            return json.loads(cache_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            pass
     for attempt in range(3):
         try:
             resp = requests.get(url, headers=HEADERS, timeout=timeout)
-            if resp.status_code == 404:
+            if resp.status_code in (400, 404):
                 return None
             resp.raise_for_status()
             data = resp.json()
-            cache_path.parent.mkdir(parents=True, exist_ok=True)
-            cache_path.write_text(json.dumps(data), encoding="utf-8")
+            _atomic_write_text(cache_path, json.dumps(data))
             return data
         except requests.RequestException:
             if attempt == 2:
@@ -52,17 +64,19 @@ def fetch_uniprot_protein(uniprot: str, cache_dir: Path) -> dict[str, Any]:
     """Fetch canonical sequence, curated phosphosites, and domains from UniProtKB (CC BY 4.0)."""
     url = f"https://rest.uniprot.org/uniprotkb/{uniprot}.json"
     data = _get_json_cached(url, cache_dir / f"uniprot_{uniprot}.json")
+    if not isinstance(data, dict) or not (data.get("sequence") or {}).get("value"):
+        raise ValueError(f"UniProtKB accession '{uniprot}' not found or has no canonical sequence.")
     seq = data["sequence"]["value"]
 
     curated_phosphosites: dict[int, dict[str, Any]] = {}
     domains: list[dict[str, Any]] = []
 
-    for feat in data.get("features", []):
+    for feat in data.get("features") or []:
         ftype = feat.get("type", "")
         desc = feat.get("description", "")
-        loc = feat.get("location", {})
-        start = loc.get("start", {}).get("value")
-        end = loc.get("end", {}).get("value")
+        loc = feat.get("location") or {}
+        start = (loc.get("start") or {}).get("value")
+        end = (loc.get("end") or {}).get("value")
         if start is None:
             continue
 
@@ -82,12 +96,13 @@ def fetch_uniprot_protein(uniprot: str, cache_dir: Path) -> dict[str, Any]:
                 "end": int(end),
             })
 
-    protein_name = (
-        data.get("proteinDescription", {})
-        .get("recommendedName", {})
-        .get("fullName", {})
-        .get("value", uniprot)
-    )
+    pdesc = data.get("proteinDescription") or {}
+    rec_name = ((pdesc.get("recommendedName") or {}).get("fullName") or {}).get("value")
+    if not rec_name:
+        sub_names = pdesc.get("submissionNames") or pdesc.get("alternativeNames") or []
+        if sub_names and isinstance(sub_names[0], dict):
+            rec_name = (sub_names[0].get("fullName") or {}).get("value")
+    protein_name = rec_name or uniprot
 
     return {
         "uniprot": uniprot,
@@ -143,7 +158,10 @@ def fetch_clinvar_missense(
     """Fetch ClinVar missense variants via MyVariant.info and strictly verify canonical UniProt coordinates."""
     cache_path = cache_dir / f"clinvar_missense_{gene}.json"
     if cache_path.exists():
-        return json.loads(cache_path.read_text(encoding="utf-8"))
+        try:
+            return json.loads(cache_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            pass
 
     fields = (
         "clinvar.variant_id,clinvar.hgvs.protein,"
@@ -156,7 +174,7 @@ def fetch_clinvar_missense(
     # Filter directly to records with protein HGVS + use fast cursor scrolling (fetch_all=true)
     base_url = (
         f"https://myvariant.info/v1/query"
-        f"?q=clinvar.gene.symbol:{gene}%20AND%20_exists_:clinvar.hgvs.protein"
+        f"?q=clinvar.gene.symbol:{urllib.parse.quote_plus(gene)}%20AND%20_exists_:clinvar.hgvs.protein"
         f"&fields={fields}&size=1000&fetch_all=true"
     )
     fetched = 0
@@ -164,7 +182,7 @@ def fetch_clinvar_missense(
 
     while fetched < max_records:
         url = (
-            f"https://myvariant.info/v1/query?scroll_id={scroll_id}"
+            f"https://myvariant.info/v1/query?scroll_id={urllib.parse.quote_plus(str(scroll_id))}"
             if scroll_id
             else base_url
         )
@@ -182,7 +200,7 @@ def fetch_clinvar_missense(
             if not isinstance(cv, dict):
                 continue
 
-            prot_hgvs = cv.get("hgvs", {}).get("protein")
+            prot_hgvs = (cv.get("hgvs") or {}).get("protein")
             if isinstance(prot_hgvs, str):
                 prot_list = [prot_hgvs]
             elif isinstance(prot_hgvs, list):
@@ -274,6 +292,5 @@ def fetch_clinvar_missense(
         rec.pop("raw_sigs", None)
         results.append(rec)
 
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    cache_path.write_text(json.dumps(results), encoding="utf-8")
+    _atomic_write_text(cache_path, json.dumps(results))
     return results
